@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="The Man in the Tower, a novel by The Janitor. The pages change while you read.">
 <meta property="og:title" content="The Man in the Tower"><meta property="og:description" content="A novel by The Janitor. The pages change while you read.">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 <title>The Man in the Tower</title>
 <meta name="claude:search" content="A novel, The Man in the Tower by The Janitor, set as a long scrolling reading page in a typewriter-style monospace font with ASCII art plates. As you read, the text edits itself: words get backspaced and retyped, some sag and buckle, some turn into strange glyphs, and faint circuit diagrams appear behind the tensest scenes. Like an e-reader crossed with a haunted Google Doc.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -55,6 +56,9 @@ i.sl{font-style:normal;color:var(--red);font-size:.92em}
 .insi.show i{animation:wv .8s cubic-bezier(.3,1.6,.4,1) both;animation-delay:calc(var(--i)*45ms)}
 @keyframes wv{0%{transform:none}35%{transform:translateY(-.55em) scale(1.35) rotate(-8deg)}100%{transform:none}}
 .ins{color:var(--jim);min-height:1.78em}
+.lic{text-align:center;font-size:13px;color:var(--soft);padding-bottom:12svh}
+.lic p{margin:0 0 .8em;hyphens:none}
+.lic .tags{color:var(--ink);margin-top:2em}
 .end{text-align:center;letter-spacing:.5em;color:var(--soft);padding-block:20svh}
 /* effects */
 .caret{display:inline-block;width:.6ch;height:1.1em;background:var(--jim);vertical-align:-.18em;margin-left:1px;animation:blink .9s steps(1) infinite}
@@ -1207,6 +1211,7 @@ p.dbl.on{text-shadow:3px 1px 0 rgba(22,22,22,.16),-2px -1px 0 rgba(63,143,107,.1
 <p>I’m the same dude I was in college. I know a little more now.</p>
 <p>And I watched them fly away, and I smirked.</p>
 <p class="end">* * *</p>
+<div class="lic"><p>© 2026 The Janitor (Nicolas Camacho).</p><p>This book is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. Copy it, share it, remix it, translate it, even sell it. Just credit The Janitor.</p><p class="tags">@anthropic @openai @meta @everyone</p></div>
 </div>
 </main>
 
