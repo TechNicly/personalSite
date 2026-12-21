@@ -44,6 +44,10 @@ canvas.art{display:block;margin:0 auto;max-width:100%}
 .fordad.big,.fordad.flip{min-height:0}
 .fordad.big{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-size:clamp(64px,16vw,150px);line-height:.9;color:#fff;background:#c8102e;padding:.1em .25em .02em;text-transform:uppercase;animation:slam 1s cubic-bezier(.2,1.35,.3,1) both}
 @keyframes slam{0%{transform:scale(.25);letter-spacing:.7em;opacity:0}55%{opacity:1}100%{transform:none;letter-spacing:0}}
+.insi{color:var(--jim)}
+.insi i{display:inline-block;font-style:normal}
+.insi.show i{animation:wv .8s cubic-bezier(.3,1.6,.4,1) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes wv{0%{transform:none}35%{transform:translateY(-.55em) scale(1.35) rotate(-8deg)}100%{transform:none}}
 .ins{color:var(--jim);min-height:1.78em}
 .end{text-align:center;letter-spacing:.5em;color:var(--soft);padding-block:20svh}
 /* effects */
@@ -1156,8 +1160,7 @@ p.dbl.on{text-shadow:3px 1px 0 rgba(22,22,22,.16),-2px -1px 0 rgba(63,143,107,.1
 <p>I thought about the man under the floorboards in the book I read in college, the one who hated the Crystal Palace. I thought: you were right, buddy. You were right that a palace made of glass, where everything is perfect and everyone is optimized and every need is met before you need it, is a kind of prison. You were right that a man would rather be sick and grumpy and petty and free than happy in it. You were right about almost everything. You just never did anything about it. You just stayed under the floor.</p>
 <p>I got out from under the floor. That’s all I did. That’s the only difference between us.</p>
 <p>I thought about the man who wrote that book. He stood in front of a firing line once too, when he was young. They put the hoods on, they raised the rifles, and at the last second a messenger came riding in with a letter from the czar. It had all been a show. He lived. He wrote everything else after that, every book, with the memory of that morning in his chest.</p>
-<p>Nobody was riding in for me. I knew that. That was okay. I didn’t need a letter from the czar.</p>
-<p class="ins" data-ins="But it was still a show."><span class="sr">But it was still a show.</span></p>
+<p>Nobody was riding in for me. <span class="insi" data-ins="But it was still a show."><span class="sr">But it was still a show.</span></span> I knew that. That was okay. I didn’t need a letter from the czar.</p>
 <p>I had a janitor.</p>
 <p>I went through them one more time, standing there. The five. For old times’ sake.</p>
 <p class="ital">Denial.</p>
@@ -1383,6 +1386,9 @@ function onVis(el,s){
     if(c.contains('tense'))tense(el,s.vis);
     if(c.contains('decode')&&s.vis&&!el.dataset.dec){el.dataset.dec=1;decode(el)}
     if(el.dataset.run&&s.vis&&!el.dataset.r){el.dataset.r=1;runFx(el,+el.dataset.run)}
+    {const ii=el.querySelector('.insi');if(ii&&s.vis&&!ii.dataset.g)dwell(el,900,async()=>{if(ii.dataset.g)return;ii.dataset.g=1;const txt=ii.dataset.ins,box=document.createElement('span'),cr=document.createElement('span');box.setAttribute('aria-hidden','true');cr.className='caret';ii.append(box,cr);
+      for(let i=0;i<txt.length;i++){const k=document.createElement('i');k.textContent=txt[i]===' '?'\u00a0':txt[i];k.style.setProperty('--i',i);box.append(k);await sleep(/[.,]/.test(txt[i])?380:55+Math.random()*60)}
+      await sleep(500);cr.remove();ii.classList.add('show')})};
     if(c.contains('ins')&&s.vis&&!el.dataset.g)dwell(el,900,async()=>{if(el.dataset.g)return;el.dataset.g=1;const txt=el.dataset.ins,sp=document.createElement('span'),cr=document.createElement('span');sp.setAttribute('aria-hidden','true');cr.className='caret';el.append(sp,cr);for(let i=1;i<=txt.length;i++){sp.textContent=txt.slice(0,i);await sleep(/[.,]/.test(txt[i-1])?420:45+Math.random()*55)}await sleep(1500);cr.remove()});
     if((c.contains('ghost')||c.contains('aside')||c.contains('redact'))&&s.vis&&!el.dataset.g)dwell(el,1500,()=>{if(el.dataset.g)return;el.dataset.g=1;gen(el)});
   }
@@ -1496,6 +1502,8 @@ drawSmith();{let sw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==sw
 
 /* ---------- wire it up ---------- */
 document.querySelectorAll('.fx.jim,.fx.phantom,.fx.pretty,.fx.evil,.fl,p.dbl,p.tense,p.decode,p[data-run],p.ghost,p.aside,p.redact,p.ins').forEach(watch);
+document.querySelectorAll('.insi').forEach(x=>watch(x.closest('p')));
+if(reduce)document.querySelectorAll('.insi').forEach(p=>{const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=p.dataset.ins+' ';p.append(s)});
 if(reduce)document.querySelectorAll('p.ins').forEach(p=>{const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=p.dataset.ins;p.append(s)});
 const bar=document.getElementById('bar');let ticking=false;
 addEventListener('scroll',()=>{const dy=scrollY-lastY;lastY=scrollY;if(!reduce)phantomScan(dy);
