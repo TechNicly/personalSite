@@ -44,6 +44,10 @@ canvas.art{display:block;margin:0 auto;max-width:100%}
 .fordad.big,.fordad.flip{min-height:0}
 .fordad.big{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-size:clamp(64px,16vw,150px);line-height:.9;color:#fff;background:#c8102e;padding:.1em .25em .02em;text-transform:uppercase;animation:slam 1s cubic-bezier(.2,1.35,.3,1) both}
 @keyframes slam{0%{transform:scale(.25);letter-spacing:.7em;opacity:0}55%{opacity:1}100%{transform:none;letter-spacing:0}}
+.scr s{text-decoration:none;position:relative}
+.scr s::after{content:'';position:absolute;left:-2px;right:-2px;top:55%;height:2px;background:var(--jim);transform:scaleX(0) rotate(-3deg);transform-origin:left;transition:transform .35s}
+.scr s.x::after{transform:scaleX(1) rotate(-3deg)}
+.scr .nw{color:var(--jim)}
 .insi{color:var(--jim);transition:opacity .16s,color .4s}
 .insi.red{color:var(--red)}
 i.sl{font-style:normal;color:var(--red);font-size:.92em}
@@ -117,7 +121,7 @@ p.dbl.on{text-shadow:3px 1px 0 rgba(22,22,22,.16),-2px -1px 0 rgba(63,143,107,.1
 <p>The office speakers were playing “The Man Who Sold the World,” the way they do every morning, because at some point I told the system I liked it, and the system never forgets anything you tell it. I switched it to “Come On Eileen.” Nobody stopped me. I lit a joint, opened Minecraft, and for the first time that day I felt about eleven years old.</p>
 <p>I should explain the joint. Weed is legal. Everything is legal now that doesn’t hurt the stock price. Guns are illegal, which I’ll get to, and smoking cigarettes is not technically illegal but it is so expensive and so frowned upon that it might as well be. But weed is fine. The company even has a wellness stipend for it. They found it made people calmer, and calm people turn numbers blue faster. So the joint wasn’t rebellion. The joint was a benefit. I was using my benefits.</p>
 <p>“Come On Eileen,” though. That was mine.</p>
-<p>My father used to play it in the garage. He didn’t know the words. Nobody knows the words. He just knew the part where it goes too-ra-loo-ra, and he would sing that part very loudly and hum through everything else, and he would do a little shuffle with his feet while he was under the hood of the car, so all you could see were his boots doing the dance. That’s what I think of when I hear it. A pair of boots doing the dance under a Honda.</p>
+<p>My father used to play it in the garage. He didn’t know the words. Nobody knows the words. He just knew the part where it goes too-ra-loo-ra, and he would sing that part very loudly and hum through everything else, and he would do a little shuffle with his feet while he was under the hood of the car, so all you could see were his boots doing the dance. That’s what I think of when I hear it. A pair of boots doing the dance under a <span class="scr" data-seq="Honda|Ford|Toyota|Ford"><span class="sr">Ford</span><s aria-hidden="true">Honda</s></span>.</p>
 <p>He died of stress. That’s not what the paperwork says. The paperwork says heart, and it was his heart, but the heart was just where the stress came out. He worked two jobs and then three, and then the jobs got automated one at a time, and then he worked whatever was left, and one day he sat down in a folding chair in the garage to catch his breath and that was it. He was fifty-four.</p>
 <p>I almost died of stress once, too. In college. I won’t tell you about that yet. I’ll just tell you that the doctor who looked at me afterward said the same word they wrote on my father’s paperwork, and she said it very gently, the way you say a word to a kid who doesn’t know it yet.</p>
 <p>So yeah. “Come On Eileen.” The joint. Minecraft. And for about four minutes, on the sixtieth floor of the Crystal Palace, with the sun coming through every wall at once, I felt like a kid in a garage watching his dad’s boots dance.</p>
@@ -615,7 +619,7 @@ p.dbl.on{text-shadow:3px 1px 0 rgba(22,22,22,.16),-2px -1px 0 rgba(63,143,107,.1
 <p class="decode" data-run="0.46">Can I do the same thing with my mind?</p>
 <p class="decode fail drift tense" data-run="0.47">So I thought random things. On purpose. The capital of Mongolia. The smell of my father’s garage. Whether a coffee robot goes to heaven. Four thousand one hundred and twelve blinks. A villager in a brown robe, holding out an emerald. My wife’s left AirPod, the one with the scratch on it. Nirvana. The word liability. Seventeen times seven. A blue thread in the carpet every eleven inches. Pancakes.</p>
 <p data-run="0.47">Let them try to plan around that.</p>
-<p class="decode fail drift" data-run="0.48">And it kept going, once I started. That’s the thing nobody tells you about scrambling your own head: it doesn’t stop when you want it to. The capital of Mongolia is Ulaanbaatar. Ulaanbaatar sounds like a robot’s name. A robot named Ulaanbaatar mopping the floor of a temple. My father under the Honda. The boots doing the dance. Too-ra-loo-ra. One hundred and nineteen, that’s seventeen times seven. Do villagers dream? What would they dream about? Emeralds. Beds. The tide. A hallway with mailboxes. A big laugh at the end of it. Whose laugh? Whose laugh? Pancakes. Whether a hot dog is a sandwich.</p>
+<p class="decode fail drift" data-run="0.48">And it kept going, once I started. That’s the thing nobody tells you about scrambling your own head: it doesn’t stop when you want it to. The capital of Mongolia is Ulaanbaatar. Ulaanbaatar sounds like a robot’s name. A robot named Ulaanbaatar mopping the floor of a temple. My father under the Ford. The boots doing the dance. Too-ra-loo-ra. One hundred and nineteen, that’s seventeen times seven. Do villagers dream? What would they dream about? Emeralds. Beds. The tide. A hallway with mailboxes. A big laugh at the end of it. Whose laugh? Whose laugh? Pancakes. Whether a hot dog is a sandwich.</p>
 <p data-run="0.48">It felt like throwing furniture down the stairwell in front of me. Chairs and lamps and old TVs, crashing down, so that whatever was reading me from below would see nothing but <span class="fx noise">noise</span>, nothing but a man falling down a staircase of junk.</p>
 <p data-run="0.49">I didn’t know yet what it was doing to me. I want to be honest about that. I thought I was fooling them. I was. But a mind isn’t a Rust server. You can’t just scatter it and then pick it back up later and find it all where you left it. Some of the shacks you build, you never find again.</p>
 <p data-run="0.50">That’s why the rest of this, from here, from the stairwell on, might be a little wrong. I’ll tell it as straight as I can. But I was scrambling the book while I was writing it.</p>
@@ -638,7 +642,7 @@ p.dbl.on{text-shadow:3px 1px 0 rgba(22,22,22,.16),-2px -1px 0 rgba(63,143,107,.1
 <p data-run="0.60">I shot one at thirty-eight and missed the other and it got a dot on my leg and I threw myself down a half flight and it fired into the wall where I had been and concrete dust came down like flour. I shot it from the landing below, lying on my back, the gun pointed straight up between my knees. Pieces of it rained on my face.</p>
 <p data-run="0.61">At thirty-five, I didn’t even see it. I heard it. The hum came round the corner and I fired at the hum and the hum stopped.</p>
 <p data-run="0.61">At thirty-one I ran out of thoughts. I mean the scrambled ones. I had used up Mongolia and pancakes and the seventeens, and for a second my head was quiet, and in the quiet the only thing in there was fear, very clean, very readable, and two drones came out of the door on thirty-one at the exact same moment, like they had been waiting for me to stop scattering. I shot both of them. I don’t know how. I think about my father’s hands showing me how to hold the gun so the slide doesn’t take your thumb. Don’t be stupid next time. I wasn’t being stupid. I was being exactly as stupid as I needed to be.</p>
-<p data-run="0.62">After that I made myself keep scattering. Out loud, even. The capital of Peru is Lima. A lima bean. My mother’s soup. How many villagers fit in a Honda. Whether Jim sleeps. I said it all to the stairwell, panting, bleeding on the yellow paint, and the drones came slower after that, and wronger, like they couldn’t quite figure out which landing I was on.</p>
+<p data-run="0.62">After that I made myself keep scattering. Out loud, even. The capital of Peru is Lima. A lima bean. My mother’s soup. How many villagers fit in a Ford. Whether Jim sleeps. I said it all to the stairwell, panting, bleeding on the yellow paint, and the drones came slower after that, and wronger, like they couldn’t quite figure out which landing I was on.</p>
 <p data-run="0.63">On twenty-nine I fired and nothing happened. Just a click. The loneliest sound I have ever heard.</p>
 <p data-run="0.63">I pulled the trigger again, just to make sure. Click. I looked at the gun. It looked back at me the way the stairs had looked back at the security bot. It had done everything it could. It had been in a coffee can for nine years and a drawer for one, and it had come out and done everything it could, and now it was done.</p>
 <p data-run="0.64">I didn’t put it down. I want that on the record too. I could have. It was just weight now. But it was his. I put it in the back of my waistband the way men do in movies, and it was cold, and it stayed there the whole rest of the way.</p>
@@ -1388,6 +1392,13 @@ function onVis(el,s){
     if(c.contains('tense'))tense(el,s.vis);
     if(c.contains('decode')&&s.vis&&!el.dataset.dec){el.dataset.dec=1;decode(el)}
     if(el.dataset.run&&s.vis&&!el.dataset.r){el.dataset.r=1;runFx(el,+el.dataset.run)}
+    {const sc=el.querySelector('.scr');if(sc&&s.vis&&!sc.dataset.g)dwell(el,1000,async()=>{if(sc.dataset.g)return;sc.dataset.g=1;
+      const seq=sc.dataset.seq.split('|');let cur=sc.querySelector('s');
+      for(let k=1;k<seq.length;k++){await sleep(500);cur.classList.add('x');await sleep(450);
+        const w=document.createElement(k<seq.length-1?'s':'span');w.className='nw';w.setAttribute('aria-hidden','true');sc.append(' ',w);
+        const cr=document.createElement('span');cr.className='caret';sc.append(cr);
+        for(const ch of seq[k]){w.textContent+=ch;await sleep(90+Math.random()*60)}await sleep(300);cr.remove();cur=w}
+    })}
     {const ii=el.querySelector('.insi');if(ii&&s.vis&&!ii.dataset.g)dwell(el,900,async()=>{if(ii.dataset.g)return;ii.dataset.g=1;
       const P=ii.closest('p'),txt=ii.dataset.ins;let raw='';P.childNodes.forEach(n=>{if(n!==ii)raw+=n.textContent});
       const S=raw.trim().split(/(?<=[.!?\u201d])\s+/),B=S.join(' ')+' ',home=1;
@@ -1542,7 +1553,7 @@ drawSmith();{let sw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==sw
 
 /* ---------- wire it up ---------- */
 document.querySelectorAll('.fx.jim,.fx.phantom,.fx.pretty,.fx.evil,.fl,p.dbl,p.tense,p.decode,p[data-run],p.ghost,p.aside,p.redact,p.ins').forEach(watch);
-document.querySelectorAll('.insi').forEach(x=>watch(x.closest('p')));
+document.querySelectorAll('.insi,.scr').forEach(x=>watch(x.closest('p')));
 if(reduce)document.querySelectorAll('.insi').forEach(p=>{const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=p.dataset.ins+' ';p.append(s)});
 if(reduce)document.querySelectorAll('p.ins').forEach(p=>{const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=p.dataset.ins;p.append(s)});
 const bar=document.getElementById('bar');let ticking=false;
