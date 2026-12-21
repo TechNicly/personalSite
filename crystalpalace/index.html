@@ -1308,13 +1308,15 @@ const MAKERS={
       lines.forEach((l,y)=>g.fillText(l.join(''),0,y*lh))}};
   },
   qr(cv){
-    const N=25;let st;const init=()=>{st=setup(cv,1,N*2,true)};init();
-    let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-    const M=Array.from({length:N},()=>Array.from({length:N},()=>rnd()<.5));
-    const fd=(ox,oy)=>{for(let i=-1;i<8;i++)for(let j=-1;j<8;j++)if(oy+i>=0&&oy+i<N&&ox+j>=0&&ox+j<N)M[oy+i][ox+j]=(i>=0&&i<7&&j>=0&&j<7)&&(i===0||i===6||j===0||j===6||(i>=2&&i<=4&&j>=2&&j<=4))};
-    fd(0,0);fd(N-7,0);fd(0,N-7);const F=['}{','><',')(','}{','||'];let t=0;
-    return {init,base:1,draw(dt,acc){t+=dt*acc;const {g,lh,w,h}=st;g.clearRect(0,0,w,h);g.fillStyle='#161616';
-      M.forEach((row,y)=>{g.fillText(row.map((v,x)=>v?F[((t*3+x*.7+y*.4)|0)%F.length]:'  ').join(''),0,y*lh)})}};
+    const M=["111111100001100010110101001111111", "100000100100001110001110101000001", "101110101110001000101100001011101", "101110101010010101001010101011101", "101110101000000011111101001011101", "100000101100010111001100101000001", "111111101010101010101010101111111", "000000001011101000110111000000000", "101111100011011111000011001111100", "110110011110010010111101001101111", "100010110011011110101110000010100", "110000000010101100010111101011110", "010010110001100101001010110011000", "100000001100110011111011101000111", "110011110000010111001110011010010", "100011011001001100100101111010100", "111111110110100101010010010111001", "111011011111001011111111001101111", "001011100011111100001010001110100", "011011010100000110100100111111110", "110100101000010001001001010111011", "100101010110110011011101001000101", "101001110110010100100100100011010", "101110010011111110010101111000101", "100011101010010001000010111110011", "000000001101101010111001100010101", "111111100000011110100011101010110", "100000101101111010101111100011110", "101110101111010001011010111111000", "101110101111011010111100010011011", "101110101001010111101100111100000", "100000100101001100010111010011100", "111111101010001101000011110101010"],N=M.length,q=4;let g,s,W;
+    const init=()=>{const box=cv.parentElement.getBoundingClientRect().width||500;W=Math.min(box,520);s=W/(N+2*q);const dpr=Math.min(devicePixelRatio||1,2.5);
+      cv.width=W*dpr;cv.height=W*dpr;cv.style.width=W+'px';cv.style.height=W+'px';g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+      g.font=`700 ${s*.95}px "Roboto Mono",ui-monospace,Menlo,monospace`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=s*.36;g.fillStyle=g.strokeStyle='#161616'};
+    init();let t=0;const fin=(x,y)=>[[0,0],[N-7,0],[0,N-7]].some(([a,b])=>x>=a&&x<a+7&&y>=b&&y<b+7);
+    return {init,base:1,draw(dt,acc){t+=dt*acc;g.fillStyle='#fff';g.fillRect(0,0,W,W);g.fillStyle='#161616';
+      for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(M[y][x]!=='1')continue;
+        const c=fin(x,y)?'##':(((t*2.2+((x*7+y*13)%10)/10*3)|0)%2?'><':'}{');
+        const X=(x+q+.5)*s,Y=(y+q+.55)*s;g.strokeText(c,X,Y);g.fillText(c,X,Y)}}};
   }
 };
 function startArt(){
