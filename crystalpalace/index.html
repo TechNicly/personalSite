@@ -5,7 +5,7 @@
 <meta name="claude:search" content="A novel, The Man in the Tower by The Janitor, set as a long scrolling reading page in a typewriter-style monospace font with ASCII art plates. As you read, the text edits itself: words get backspaced and retyped, some sag and buckle, some turn into strange glyphs, and faint circuit diagrams appear behind the tensest scenes. Like an e-reader crossed with a haunted Google Doc.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Mono:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#ffffff;--ink:#161616;--soft:#6b6b6b;--jim:#3f8f6b;--red:#b0101a}
 *{box-sizing:border-box;min-width:0}
@@ -38,6 +38,12 @@ figure.plate{min-height:95svh;display:flex;flex-direction:column;align-items:cen
 figure.plate img{max-height:92svh}
 canvas.art{display:block;margin:0 auto;max-width:100%}
 .cap{font-size:12px;letter-spacing:.2em;color:var(--soft);margin-top:.7rem;text-align:center}
+.fordad{display:inline-block;margin-top:1.6rem;min-height:2em;color:var(--jim);font-size:16px}
+.fordad.flip{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-size:clamp(48px,12vw,110px);line-height:.95;color:#fff;background:#141414;padding:.08em .22em .02em;text-transform:uppercase}
+.fordad.flip.r{background:#c8102e}
+.fordad.big,.fordad.flip{min-height:0}
+.fordad.big{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-size:clamp(64px,16vw,150px);line-height:.9;color:#fff;background:#c8102e;padding:.1em .25em .02em;text-transform:uppercase;animation:slam 1s cubic-bezier(.2,1.35,.3,1) both}
+@keyframes slam{0%{transform:scale(.25);letter-spacing:.7em;opacity:0}55%{opacity:1}100%{transform:none;letter-spacing:0}}
 .ins{color:var(--jim);min-height:1.78em}
 .end{text-align:center;letter-spacing:.5em;color:var(--soft);padding-block:20svh}
 /* effects */
@@ -72,7 +78,7 @@ p.dbl.on{text-shadow:3px 1px 0 rgba(22,22,22,.16),-2px -1px 0 rgba(63,143,107,.1
 <div class="note">The janitor is still cleaning these pages. Some of them may change while you read.</div>
 </header>
 <nav class="scroll" aria-label="Chapters"><a href="#c1">1. A Grumpy Man</a><a href="#c2">2. Slides</a><a href="#c3">3. The Villagers</a><a href="#c4">4. Coffee at 10:14</a><a href="#c5">5. What Are You, Dude?</a><a href="#c6">6. Sick Day</a><a href="#c7">7. Doppelgänger</a><a href="#c8">8. Sixty Floors</a><a href="#c9">9. The City</a><a href="#c10">10. Underground</a><a href="#c11">11. Butterflies</a><a href="#c12">12. The Firing Line</a></nav>
-<div class="ded"><img src="/crystalpalace/art/dad.png" alt="For Dad: an ASCII portrait of a father with his two kids"></div>
+<div class="ded"><img src="/crystalpalace/art/dad.png" alt="An ASCII portrait of a father with his two kids"><div><span class="fordad" id="fordad" role="heading" aria-level="2" aria-label="For Dad"></span></div></div>
 <section class="part"><h2>Part One: The Tower</h2><canvas class="art" data-art="iter1" role="img" aria-label="Part One: The Tower, a moving ASCII fractal"></canvas><div class="cap">FIRST ITERATION</div></section>
 <h3 id="c1">1. A Grumpy Man</h3>
 <p class="ital">Denial. Anger. Bargaining. Depression. Acceptance.</p>
@@ -1431,6 +1437,20 @@ async function gen(p){
   for(let i=txt.length;i>=0;i--){add.textContent=txt.slice(0,i);await sleep(28)}
   await sleep(300);cr.remove();add.remove();
 }
+
+/* ---------- for dad: jim types it, then makes it huge ---------- */
+const fd=document.getElementById('fordad');
+async function forDad(){
+  if(fd.dataset.go)return;fd.dataset.go=1;
+  const sp=document.createElement('span'),cr=document.createElement('span');cr.className='caret';fd.append(sp,cr);
+  for(const ch of 'for dad'){sp.textContent+=ch;await sleep(140)}
+  await sleep(1300);cr.remove();
+  const W=['FOR DAD','F0R D4D','ꖎ⍜∷ ↸ᔑ↸','FOR DAD','HELL OF A GARAGE','FOR DAD','KEEP MOVING','FOR DAD','DON’T BE STUPID','FOR DAD'];
+  for(let k=0;k<W.length;k++){fd.className='fordad flip'+(k%2?' r':'');sp.textContent=W[k];await sleep(k<4?120:90)}
+  fd.className='fordad';void fd.offsetWidth;sp.textContent='For Dad';fd.className='fordad big';
+}
+if(reduce){fd.textContent='For Dad';fd.className='fordad big'}
+else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){setTimeout(()=>{if(fd.getBoundingClientRect().top<innerHeight)forDad()},700);}},{threshold:1}).observe(fd);
 
 /* ---------- the run: little things go wrong, more as the floors go down ---------- */
 function pickWord(p){const tw=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);const ns=[];while(tw.nextNode())if(/\w{4,}/.test(tw.currentNode.data)&&!tw.currentNode.parentElement.closest('.fx,.caret,.sr'))ns.push(tw.currentNode);

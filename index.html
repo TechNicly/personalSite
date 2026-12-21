@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nicolas Camacho</title>
+<meta name="description" content="Nicolas Camacho: mechanical engineer at UCLA. Robots, engines, instruments, the software that designs them, and a novel.">
+<meta property="og:title" content="Nicolas Camacho">
+<meta property="og:description" content="Robots, engines, instruments, the software that designs them, and a novel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--soft:#6a6a6a;--line:#e3e3e3;--hot:#ff4f00}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Roboto Mono",ui-monospace,Menlo,monospace;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,8vw,84px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,4vw,40px);font-weight:800;margin-bottom:1.4rem}
+h3{font-size:19px;font-weight:800}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center;min-height:min(88svh,820px)}
+.hero p.lede{font-size:clamp(16px,2vw,19px);max-width:34ch;margin:1.2rem 0 1.6rem}
+.hero .links{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border:2px solid var(--ink);text-decoration:none;font-weight:700}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:#fff}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#gear{width:100%;display:block}
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.now div{background:var(--bg);padding:1.2rem}
+.now b{display:block;color:var(--hot);font-size:13px;margin-bottom:.3rem}
+.chips{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.4rem;margin-bottom:1.4rem}
+.chip{flex:none;min-height:44px;padding:0 1rem;border:1.5px solid var(--ink);background:none;font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.4rem}
+.card{display:flex;flex-direction:column;gap:.6rem}
+.ph{aspect-ratio:4/3;border:1.5px dashed #bdbdbd;display:grid;place-items:center;color:#9a9a9a;font-size:12px;background:repeating-linear-gradient(135deg,#fafafa 0 10px,#f2f2f2 10px 20px)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.meta{font-size:12px;color:var(--soft);display:flex;gap:.8rem;flex-wrap:wrap}
+.meta .st{color:var(--hot)}
+.card p{margin:0;font-size:14px}
+.book{background:var(--ink);color:#f4f4f4}
+.book .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem;align-items:center}
+.book h2{color:#fff}
+.book p{max-width:44ch}
+.book canvas{width:100%;display:block}
+.book .btn{border-color:#fff}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem}
+.about p{margin:0 0 1rem}
+.kit{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.kit li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.kit li span:last-child{color:var(--soft);text-align:right}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+footer .in{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(max-width:760px){.hero,.book .in,.about{grid-template-columns:minmax(0,1fr)}.now{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="in hero">
+  <div>
+    <h1>Nicolas Camacho</h1>
+    <p class="lede">Mechanical engineer at UCLA. I build robots, engines and instruments, and the software that designs them. Sometimes I write.</p>
+    <div class="links">
+      <a class="btn hot" href="#work">See the work</a>
+      <a class="btn" href="/crystalpalace/">Read the novel</a>
+      <a class="btn" href="https://github.com/TechNicly">GitHub</a>
+    </div>
+  </div>
+  <canvas id="gear" role="img" aria-label="Two ASCII gears meshing and turning"></canvas>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <div class="now">
+    <div><b>Building</b>A solar flash-steam engine, the syringe version first.</div>
+    <div><b>Writing</b>The Man in the Tower, a Dostoevsky-inspired cyberpunk novel.</div>
+    <div><b>Next</b>A garage or small warehouse near UCLA to build bigger things in.</div>
+  </div>
+</div></section>
+
+<section class="band" id="work"><div class="in">
+  <h2>Work</h2>
+  <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band book" id="writing"><div class="in">
+  <canvas id="tower" role="img" aria-label="A moving ASCII Sierpinski tower full of turning spirals"></canvas>
+  <div>
+    <h2>The Man in the Tower</h2>
+    <p>A novel, written as The Janitor. A man at the top of a glass tower run by AI shreds one report, shoots his coffee robot, and runs down sixty floors with a janitor who isn’t what he seems.</p>
+    <p>It’s built to be read on the web: the pages edit themselves while you read.</p>
+    <a class="btn hot" href="/crystalpalace/">Start reading</a>
+  </div>
+</div></section>
+
+<section class="band" id="about"><div class="in about">
+  <div>
+    <h2>About</h2>
+    <p>I started tinkering at seven, jailbreaking an iPod Touch the month I got it. At eight I was running my own Rust server on a laptop because I didn’t like the public ones.</p>
+    <p>Now I study mechanical engineering at UCLA, where I ran combat robotics in the 3 lb class. I interned at a solar company, where I co-built TrussGen, an AI-assisted truss and bridge generator.</p>
+    <p>I do almost everything in Python with Claude: Blender headless from the command line, CAD through Onshape FeatureScript. I only work by hand when I’m drawing.</p>
+  </div>
+  <div>
+    <h2>Kit</h2>
+    <ul class="kit">
+      <li><span>Code</span><span>Python, C++, JavaScript</span></li>
+      <li><span>CAD</span><span>Onshape + FeatureScript</span></li>
+      <li><span>3D</span><span>Blender, scripted</span></li>
+      <li><span>Analysis</span><span>FEA, topology optimization</span></li>
+      <li><span>Shop</span><span>Add your machines here</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <span>Nicolas Camacho</span>
+  <span><a href="https://github.com/TechNicly">github.com/TechNicly</a> · add your email</span>
+</div></footer>
+
+<script>
+{
+const P=[
+ {t:"Combat robotics",c:"Robots",s:"UCLA",d:"3 lb battlebots. Ran the team: design, machining, and a lot of broken parts."},
+ {t:"Flapping-wing robot",c:"Robots",s:"In progress",d:"A fly-inspired flapper. Picking the scale, then working out how to fabricate wings that small."},
+ {t:"Fluid-ring wheel",c:"Robots",s:"Concept",d:"An RC toy: a hollow wheel with fluid circulating around the rim, rollerons for stability, steering by channel, and a jump."},
+ {t:"Self-assembling unit cells",c:"Robots",s:"Concept",d:"Modular robots that lock together with interlocking cells and magnetic tips, aiming small."},
+ {t:"Model ship battles",c:"Robots",s:"Concept",d:"Scale warships with mini laser CIWS turrets, fighting in an enclosed arena."},
+ {t:"Solar rotational molding",c:"Energy",s:"Ongoing",d:"Rotomolding plastic parts with concentrated sunlight instead of a gas oven."},
+ {t:"Noodle cycle",c:"Energy",s:"Building",d:"A solar flash-steam engine. The first one runs on syringes."},
+ {t:"Two-gear",c:"Energy",s:"CAD + analysis",d:"A fission-fusion hybrid reactor concept for remote sites and Mars: CAD, a feasibility analysis, and a video."},
+ {t:"Passive smoke filter",c:"Energy",s:"Concept",d:"A cigarette-smoke filter with charcoal and a CO catalyst, no power needed."},
+ {t:"DIY XRF, then SEM",c:"Instruments",s:"Building",d:"An X-ray fluorescence analyzer with a PIN diode, then a membrane-window SEM that images samples at atmosphere."},
+ {t:"Weather balloon radio",c:"Instruments",s:"Flown",d:"A balloon carrying a radio receiver. It came back with a strange transmission."},
+ {t:"HM-10K Aegis",c:"Instruments",s:"Design",d:"A radiation-shielding suit design, still being improved."},
+ {t:"TrussGen",c:"Software",s:"Internship",d:"An AI-assisted truss and bridge generator, co-built with a fellow intern at a solar company."},
+ {t:"Topology optimizer",c:"Software",s:"C++",d:"Started as FeatureScript, now a standalone C++ suite following Verbart (2015)."},
+ {t:"Onshape FeatureScripts",c:"Software",s:"Tools",d:"Custom CAD features: a minimal hull profile, offset entities, an auto-web generator, and a way to pass data between features."},
+ {t:"gridcalc",c:"Software",s:"App",d:"A gear simulator: pick materials and thickness, then watch the stress distribution animate in 3D."},
+ {t:"TARS",c:"Software",s:"Local LLM",d:"A Minecraft companion that plays alongside me and learns from chat."},
+ {t:"Julia-chunk engine",c:"Software",s:"Research",d:"A non-LLM learning model that runs on a laptop, with four virtual ASICs."},
+ {t:"Spaceship fairy",c:"Software",s:"Python",d:"Turns audio into MIDI into synth: a sci-fi comms remixer with its own benchmark."},
+ {t:"Offline maps phone",c:"Software",s:"In progress",d:"My own phone project, starting with offline maps built on open data."},
+ {t:"Trailer build",c:"Builds",s:"Planning",d:"A cheap travel trailer to sleep in and use as a workshop, towed by a Corolla Cross. Maybe a flat-pack kit company after."},
+ {t:"The Man in the Tower",c:"Stories",s:"Novel",d:"A Dostoevsky-inspired cyberpunk novel that edits itself while you read.",href:"/crystalpalace/"},
+ {t:"Wormhole film",c:"Stories",s:"Done",d:"A science film made entirely in Python, in the style of Melodysheep.",href:"https://github.com/TechNicly/wormholes-truth-is-out-there"},
+ {t:"Don’t Look Away",c:"Stories",s:"12:35",d:"A documentary essay, built in Python, in four acts."},
+ {t:"Jacuzzi Transforms",c:"Stories",s:"Album",d:"An alt hip hop album."},
+ {t:"Blueprint",c:"Stories",s:"Game",d:"A game about long walks carrying a backpack, and what you carry that nobody sees."}
+];
+const C=["All",...new Set(P.map(p=>p.c))];let cur="All";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chips=document.getElementById('chips'),grid=document.getElementById('grid');
+function render(){
+  chips.innerHTML=C.map(c=>`<button class="chip" id="f-${c}" aria-pressed="${c===cur}">${c}</button>`).join('');
+  grid.innerHTML=P.filter(p=>cur==="All"||p.c===cur).map(p=>{const t=p.href?`<a href="${esc(p.href)}">${esc(p.t)}</a>`:esc(p.t);
+    return `<article class="card"><div class="ph">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.t)}">`:'add a photo'}</div><h3>${t}</h3><div class="meta"><span>${esc(p.c)}</span><span class="st">${esc(p.s)}</span></div><p>${esc(p.d)}</p></article>`}).join('');
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.textContent;render()});
+render();
+
+/* ASCII gears and tower */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fit(cv,aspect,cols){const w=cv.clientWidth||500,cw=w/cols,fs=cw/0.6,lh=fs*1.18,rows=Math.round(cols*aspect*0.5),dpr=Math.min(devicePixelRatio||1,2.5);
+  cv.width=w*dpr;cv.height=rows*lh*dpr;cv.style.height=rows*lh+'px';const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.font=`${fs}px "Roboto Mono",monospace`;g.textBaseline='top';return{g,cols,rows,lh,w,h:rows*lh}}
+const R=" .:-=+*#%@";
+function gearChar(x,y,cx,cy,r,teeth,ang){const dx=(x-cx)*0.6,dy=(y-cy)*1.18,d=Math.hypot(dx,dy);if(d>r*1.16)return null;
+  const a=Math.atan2(dy,dx)-ang,tooth=Math.cos(a*teeth)>0.15;
+  if(d>r&&!tooth)return null;if(d>r*.96)return tooth?'#':'%';if(d<r*.18)return d<r*.09?' ':'@';
+  if(d<r*.26)return'O';const spoke=Math.abs(Math.sin((a)*3))<.12;if(spoke&&d<r*.78)return'=';if(d>r*.78)return'*';return' '}
+function gears(){const cv=document.getElementById('gear');let st=fit(cv,.95,96),t=0,last=performance.now();
+  const draw=()=>{const{g,cols,rows,lh,w,h}=st;g.clearRect(0,0,w,h);const r1=rows*.33*1.18,r2=r1*.62,c1x=cols*.36,c1y=rows*.42,
+    c2x=c1x+(r1+r2*1.02)/0.6*.72,c2y=c1y+(r1+r2*1.02)/1.18*.69;
+    for(let y=0;y<rows;y++){let s='',hs='';for(let x=0;x<cols;x++){const a=gearChar(x,y,c1x,c1y,r1,16,t);const b=a?null:gearChar(x,y,c2x,c2y,r2,10,-t*1.6+.16);s+=a||' ';hs+=b||' '}
+      g.fillStyle='#141414';g.fillText(s,0,y*lh);g.fillStyle='#ff4f00';g.fillText(hs,0,y*lh)}};
+  const loop=n=>{t+=(n-last)/1000*.35;last=n;draw();requestAnimationFrame(loop)};
+  draw();if(!reduce)requestAnimationFrame(loop);
+  addEventListener('resize',()=>{st=fit(cv,.95,96);draw()})}
+function tower(){const cv=document.getElementById('tower');const SW=" .`-:~=+*x%#@";let st=fit(cv,1.25,110),depth=5,ph=0,last=performance.now(),age=0,M;
+  const build=()=>{const{cols,rows}=st,N=1<<depth;M=[];for(let y=0;y<rows;y++){const fy=(y+.5)/rows,half=fy*.5;for(let x=0;x<cols;x++){const fx=(x+.5)/cols-.5;if(Math.abs(fx)>half){M.push(null);continue}
+    const Rr=fy*N,r=Math.min(Rr|0,N-1),u=(fx+half)/(2*half+1e-9)*(r+1),c=Math.min(u|0,r);if((r&c)!==c){M.push(null);continue}const lu=u-c-.5,lv=Rr-r-.5;
+    M.push(lv>.38?'_':Math.abs(lu)>.44?(lu<0?'/':'\\'):[Math.atan2(lv,lu),Math.log(Math.hypot(lu,lv)+1e-6)])}}};build();
+  const draw=()=>{const{g,cols,rows,lh,w,h}=st;g.clearRect(0,0,w,h);g.fillStyle='#f4f4f4';
+    for(let y=0;y<rows;y++){let s='';for(let x=0;x<cols;x++){const m=M[y*cols+x];if(!m){s+=' ';continue}if(typeof m==='string'){s+=m;continue}
+      const v=(Math.sin(m[0]*3+12*m[1]+ph)+1)/2;s+=SW[(v**.8*(SW.length-1))|0]}g.fillText(s,0,y*lh)}};
+  let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+  const loop=n=>{const dt=(n-last)/1000;last=n;if(vis){age+=dt;ph+=dt*1.4*Math.min(10,1+age*.2);draw()}requestAnimationFrame(loop)};
+  draw();if(!reduce)requestAnimationFrame(loop);addEventListener('resize',()=>{st=fit(cv,1.25,110);build();draw()})}
+gears();tower();
+}
+</script>
+</body>
+</html>
