@@ -61,9 +61,9 @@ i.sl{font-style:normal;color:var(--red);font-size:.92em}
 .fx.evil.on{color:var(--red);font-weight:700;display:inline-block;animation:sneer 2.4s ease-in-out infinite}
 @keyframes sneer{0%,100%{transform:none}45%{transform:translateY(1px) skewX(-6deg)}55%{transform:translateX(-1px) skewX(4deg)}}
 p.evilp{color:#5a1013;transition:color 3s}
-.sag{display:inline-block;white-space:nowrap}
-.sag i,.noise i{font-style:normal;display:inline-block;transition:opacity .4s}
-.sag.it i{font-style:italic}
+.sag{display:inline-block;white-space:nowrap;position:relative;vertical-align:baseline}
+.noise i{font-style:normal;display:inline-block;transition:opacity .4s}
+.sag i{font-style:normal;display:inline-block;will-change:transform,opacity}
 p.dbl{transition:text-shadow 2s,color 2s}
 p.dbl.on{text-shadow:3px 1px 0 rgba(22,22,22,.16),-2px -1px 0 rgba(63,143,107,.12)}
 .w{display:inline-block}
@@ -1439,13 +1439,23 @@ function phantomScan(dy){
 const hash=i=>((i*2654435761)>>>0)%1000/1000;
 function split(el){const t=el.textContent;el.setAttribute('aria-label',t);el.textContent='';[...t].forEach(ch=>{const i=document.createElement('i');i.textContent=ch;i.dataset.c=ch;i.setAttribute('aria-hidden','true');el.append(i)})}
 const sags=[...document.querySelectorAll('.sag')],noises=[...document.querySelectorAll('.noise')];
+const sagVis=new Set();const sio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?sagVis.add(e.target):sagVis.delete(e.target)));sags.forEach(s=>sio.observe(s));
+const CYC=6.5,sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+function sagLoop(now){
+  for(const el of sagVis){const L=el.children,n=L.length,t=(now/1000)%CYC/CYC;
+    const lean=sm(t/.12),droop=sm((t-.08)/.32),buck=sm((t-.42)/.2),fall=sm((t-.6)/.22),back=sm((t-.9)/.1);
+    for(let k=0;k<n;k++){const x=n>1?k/(n-1):0,h=hash(k+5),s=L[k].style;
+      const dy=(Math.sin(Math.PI*x)*.38*droop+buck*.12*h+fall*(.6+h*.8))*(1-back);
+      const rot=((x-.5)*70*buck+(h-.5)*80*fall)*(1-back);
+      const gone=fall*(h<.5?1:.55)+(hash(k+11)<.35?droop*.6:0);
+      s.transform=`translateY(${dy.toFixed(3)}em) rotate(${rot.toFixed(1)}deg) skewX(${(-12*lean*(1-back)).toFixed(1)}deg)`;
+      s.opacity=Math.max(0,1-gone*(1-back)-(1-back)*0).toFixed(3)}}
+  requestAnimationFrame(sagLoop)}
+if(!reduce)requestAnimationFrame(sagLoop);
 sags.forEach(split);noises.forEach(split);
 function prog(el){const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,(vh()*.82-r.top)/(vh()*.62)))}
 function frame(){
   if(reduce)return;
-  for(const el of sags){const p=prog(el),L=el.children,n=L.length;el.classList.toggle('it',p>.08);
-    for(let k=0;k<n;k++){const x=n>1?k/(n-1):0,droop=Math.sin(Math.PI*x)*p*p*22,buck=Math.max(0,p-.62)/.38,rot=(x-.5)*buck*140+(hash(k)-.5)*buck*60;
-      const s=L[k].style;s.transform=`translateY(${droop+buck*buck*(30+hash(k+3)*40)}px) rotate(${rot}deg)`;s.opacity=(hash(k+11)<p*.55?0:1)*(1-Math.max(0,(p-.8)/.2))}}
   for(const el of noises){const p=prog(el);for(let k=0;k<el.children.length;k++){const i=el.children[k];const g=hash(k+7)<p*1.15;i.textContent=g?(Math.random()<.08?rg():(SGA[i.dataset.c.toLowerCase()]||i.dataset.c)):i.dataset.c;i.style.color=g?'var(--jim)':''}}
 }
 
