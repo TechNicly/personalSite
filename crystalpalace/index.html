@@ -44,7 +44,7 @@ canvas.art{display:block;margin:0 auto;max-width:100%}
 .fordad.big,.fordad.flip{min-height:0}
 .fordad.big{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-size:clamp(64px,16vw,150px);line-height:.9;color:#fff;background:#c8102e;padding:.1em .25em .02em;text-transform:uppercase;animation:slam 1s cubic-bezier(.2,1.35,.3,1) both}
 @keyframes slam{0%{transform:scale(.25);letter-spacing:.7em;opacity:0}55%{opacity:1}100%{transform:none;letter-spacing:0}}
-.insi{color:var(--jim)}
+.insi{color:var(--jim);transition:opacity .16s}
 .insi i{display:inline-block;font-style:normal}
 .insi.show i{animation:wv .8s cubic-bezier(.3,1.6,.4,1) both;animation-delay:calc(var(--i)*45ms)}
 @keyframes wv{0%{transform:none}35%{transform:translateY(-.55em) scale(1.35) rotate(-8deg)}100%{transform:none}}
@@ -1386,9 +1386,14 @@ function onVis(el,s){
     if(c.contains('tense'))tense(el,s.vis);
     if(c.contains('decode')&&s.vis&&!el.dataset.dec){el.dataset.dec=1;decode(el)}
     if(el.dataset.run&&s.vis&&!el.dataset.r){el.dataset.r=1;runFx(el,+el.dataset.run)}
-    {const ii=el.querySelector('.insi');if(ii&&s.vis&&!ii.dataset.g)dwell(el,900,async()=>{if(ii.dataset.g)return;ii.dataset.g=1;const txt=ii.dataset.ins,box=document.createElement('span'),cr=document.createElement('span');box.setAttribute('aria-hidden','true');cr.className='caret';ii.append(box,cr);
+    {const ii=el.querySelector('.insi');if(ii&&s.vis&&!ii.dataset.g)dwell(el,900,async()=>{if(ii.dataset.g)return;ii.dataset.g=1;const P=ii.closest('p');let raw='';P.childNodes.forEach(n=>{if(n!==ii)raw+=n.textContent});const S=raw.trim().split(/(?<=[.!?\u201d])\s+/);
+const place=g=>{P.textContent='';S.forEach((x,k)=>{if(k===g){P.append(ii,' ')}P.append(x+(k<S.length-1||g===S.length?' ':''))});if(g===S.length)P.append(ii)};
+const home=1;place(S.length);const txt=ii.dataset.ins,box=document.createElement('span'),cr=document.createElement('span');box.setAttribute('aria-hidden','true');cr.className='caret';ii.append(box,cr);
       for(let i=0;i<txt.length;i++){const k=document.createElement('i');k.textContent=txt[i]===' '?'\u00a0':txt[i];k.style.setProperty('--i',i);box.append(k);await sleep(/[.,]/.test(txt[i])?380:55+Math.random()*60)}
-      await sleep(500);cr.remove();ii.classList.add('show')})};
+      await sleep(500);cr.remove();ii.classList.add('show');
+      const hops=[0,S.length-1,Math.min(2,S.length-1),home].filter((g,i,a)=>g!==a[i-1]);
+      for(const g of hops){await sleep(1100);ii.style.opacity=0;await sleep(160);ii.classList.remove('show');place(g);void ii.offsetWidth;ii.style.opacity=1;ii.classList.add('show')}
+    })};
     if(c.contains('ins')&&s.vis&&!el.dataset.g)dwell(el,900,async()=>{if(el.dataset.g)return;el.dataset.g=1;const txt=el.dataset.ins,sp=document.createElement('span'),cr=document.createElement('span');sp.setAttribute('aria-hidden','true');cr.className='caret';el.append(sp,cr);for(let i=1;i<=txt.length;i++){sp.textContent=txt.slice(0,i);await sleep(/[.,]/.test(txt[i-1])?420:45+Math.random()*55)}await sleep(1500);cr.remove()});
     if((c.contains('ghost')||c.contains('aside')||c.contains('redact'))&&s.vis&&!el.dataset.g)dwell(el,1500,()=>{if(el.dataset.g)return;el.dataset.g=1;gen(el)});
   }
