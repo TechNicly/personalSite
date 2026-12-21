@@ -46,6 +46,7 @@ canvas.art{display:block;margin:0 auto;max-width:100%}
 @keyframes slam{0%{transform:scale(.25);letter-spacing:.7em;opacity:0}55%{opacity:1}100%{transform:none;letter-spacing:0}}
 .insi{color:var(--jim);transition:opacity .16s,color .4s}
 .insi.red{color:var(--red)}
+i.sl{font-style:normal;color:var(--red);font-size:.92em}
 .insi i{display:inline-block;font-style:normal}
 .insi.show i{animation:wv .8s cubic-bezier(.3,1.6,.4,1) both;animation-delay:calc(var(--i)*45ms)}
 @keyframes wv{0%{transform:none}35%{transform:translateY(-.55em) scale(1.35) rotate(-8deg)}100%{transform:none}}
@@ -1387,24 +1388,37 @@ function onVis(el,s){
     if(c.contains('tense'))tense(el,s.vis);
     if(c.contains('decode')&&s.vis&&!el.dataset.dec){el.dataset.dec=1;decode(el)}
     if(el.dataset.run&&s.vis&&!el.dataset.r){el.dataset.r=1;runFx(el,+el.dataset.run)}
-    {const ii=el.querySelector('.insi');if(ii&&s.vis&&!ii.dataset.g)dwell(el,900,async()=>{if(ii.dataset.g)return;ii.dataset.g=1;const P=ii.closest('p');let raw='';P.childNodes.forEach(n=>{if(n!==ii)raw+=n.textContent});const S=raw.trim().split(/(?<=[.!?\u201d])\s+/);
-const place=g=>{P.textContent='';S.forEach((x,k)=>{if(k===g){P.append(ii,' ')}P.append(x+(k<S.length-1||g===S.length?' ':''))});if(g===S.length)P.append(ii)};
-const home=1;place(S.length);const txt=ii.dataset.ins;
+    {const ii=el.querySelector('.insi');if(ii&&s.vis&&!ii.dataset.g)dwell(el,900,async()=>{if(ii.dataset.g)return;ii.dataset.g=1;
+      const P=ii.closest('p'),txt=ii.dataset.ins;let raw='';P.childNodes.forEach(n=>{if(n!==ii)raw+=n.textContent});
+      const S=raw.trim().split(/(?<=[.!?\u201d])\s+/),B=S.join(' ')+' ',home=1;
+      const gapOff=g=>g>=S.length?B.length:S.slice(0,g).reduce((a,x)=>a+x.length+1,0);
       const cz=(s,k)=>s.replace(/[a-z]/gi,c=>{const A=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-A+k+26)%26+A)});
-      const box=document.createElement('span'),cr=document.createElement('span');box.setAttribute('aria-hidden','true');cr.className='caret';ii.classList.add('red');ii.append(box,cr);
-      const L=[];let k0=7;const enc=cz(txt,k0);
-      for(let i=0;i<txt.length;i++){const k=document.createElement('i');k.textContent=enc[i]===' '?'\u00a0':enc[i];k.style.setProperty('--i',i);box.append(k);L.push(k);await sleep(/[.,]/.test(txt[i])?300:50+Math.random()*50)}
-      await sleep(400);cr.remove();
-      const show=k=>{const e=cz(txt,k);L.forEach((n,i)=>n.textContent=e[i]===' '?'\u00a0':e[i])};
-      const bounce=()=>{ii.classList.remove('show');void ii.offsetWidth;ii.classList.add('show')};
-      bounce();
-      const hops=[0,S.length-1,Math.min(2,S.length-1)].filter((g,i,a)=>g!==a[i-1]&&g!==home);
-      for(const g of hops){await sleep(1000);ii.style.opacity=0;await sleep(160);place(g);ii.style.opacity=1;
-        for(let f=0;f<7;f++){k0=1+Math.floor(Math.random()*24);show(k0);await sleep(80)}bounce()}
-      await sleep(1000);ii.style.opacity=0;await sleep(160);place(home);ii.style.opacity=1;
-      for(let k=k0;k!==0;k=(k+25)%26){show(k);await sleep(55)}show(0);
-      ii.classList.remove('red');bounce();
-    })};
+      const W=txt+' ',n=W.length,esc=c=>c==='<'?'&lt;':c==='&'?'&amp;':c;
+      P.setAttribute('aria-label',S[0]+' '+txt+' '+S.slice(1).join(' '));
+      let shift=7,shown=n;
+      const frame=(pos,cls,letters)=>{let h='',j=0;const L=letters;
+        for(let i=0;i<=B.length;i++){while(j<shown&&pos[j]===i){const ch=L[j];h+=`<i class="sl ${cls}">${ch===' '?'&nbsp;':esc(ch)}</i>`;j++}if(i<B.length)h+=esc(B[i])}
+        P.innerHTML=h};
+      const still=(off,cls,k,bounce)=>{const e=cz(W,k);let h=esc(B.slice(0,off))+`<span class="insi ${cls}${bounce?' show':''}" aria-hidden="true">`;
+        [...e].forEach((ch,i)=>h+=`<i style="--i:${i}">${ch===' '?'&nbsp;':esc(ch)}</i>`);P.innerHTML=h+'</span>'+esc(B.slice(off))};
+      // Jim types it, encrypted, at the end
+      let off=gapOff(S.length);
+      for(shown=1;shown<=n;shown++){still(off,'red',shift,false);P.querySelector('.insi').innerHTML=[...cz(W,shift)].slice(0,shown).map((ch,i)=>`<i style="--i:${i}">${ch===' '?'&nbsp;':esc(ch)}</i>`).join('')+'<span class="caret"></span>';await sleep(/[.,]/.test(W[shown-1])?300:50+Math.random()*45)}
+      shown=n;still(off,'red',shift,true);
+      // travel: letters thread between the paragraph's letters
+      const travel=async to=>{const from=off,dir=to>from?1:-1,dist=Math.abs(to-from),T=dist+n*2;
+        for(let f=0;f<=T;f++){const p=Math.min(1,f/T),head=Math.round(from+dir*Math.min(dist,f*(dist+n*2)/T)),
+            s=Math.sin(Math.PI*p)*2.2,pos=[];
+          for(let j=0;j<n;j++){const back=dir>0?(n-1-j):j;let q=Math.round(head-dir*back*s);q=Math.max(0,Math.min(B.length,q));pos.push(q)}
+          for(let j=1;j<n;j++)if(pos[j]<pos[j-1])pos[j]=pos[j-1];
+          if(f%3===0)shift=1+Math.floor(Math.random()*25);
+          frame(pos,'red',[...cz(W,shift)]);await sleep(24)}
+        off=to};
+      const stops=[0,S.length-1,Math.min(2,S.length-1),home].filter((g,i,a)=>g!==a[i-1]);
+      for(let h=0;h<stops.length;h++){await sleep(900);await travel(gapOff(stops[h]));still(off,'red',shift,h<stops.length-1)}
+      for(let k=shift;k!==0;k=(k+25)%26){still(off,'red',k,false);await sleep(55)}
+      still(off,'',0,true);
+    })}
     if(c.contains('ins')&&s.vis&&!el.dataset.g)dwell(el,900,async()=>{if(el.dataset.g)return;el.dataset.g=1;const txt=el.dataset.ins,sp=document.createElement('span'),cr=document.createElement('span');sp.setAttribute('aria-hidden','true');cr.className='caret';el.append(sp,cr);for(let i=1;i<=txt.length;i++){sp.textContent=txt.slice(0,i);await sleep(/[.,]/.test(txt[i-1])?420:45+Math.random()*55)}await sleep(1500);cr.remove()});
     if((c.contains('ghost')||c.contains('aside')||c.contains('redact'))&&s.vis&&!el.dataset.g)dwell(el,1500,()=>{if(el.dataset.g)return;el.dataset.g=1;gen(el)});
   }
