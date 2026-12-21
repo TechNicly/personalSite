@@ -1207,7 +1207,7 @@ const SW=" .`-:~=+*x%#@";
 const PURP=['#4b1d6e','#5e2585','#7230a0','#8a3fbf','#a35bd6'];
 function setup(cv,aspect,colsWanted,fixed){
   const box=cv.parentElement.getBoundingClientRect().width||600;
-  const maxH=innerHeight*0.86;
+  const maxH=(window.__vh||(window.__vh=innerHeight))*0.86;
   let w=Math.min(box,640,maxH/(aspect*0.98));
   const cols=fixed?colsWanted:Math.max(70,Math.min(colsWanted,Math.round(w/3.4)));
   const cw=w/cols, fs=cw/0.6, lh=fs*1.18;
@@ -1333,7 +1333,7 @@ function startArt(){
       for(const a of ARTS)if(a.vis){a.age+=acc;const speed=Math.min(14,(1+a.age*.18)*(1+read*2.5));a.m.draw(acc,speed)}acc=0}
     requestAnimationFrame(loop)};
   requestAnimationFrame(loop);
-  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>ARTS.forEach(a=>{a.m.init();a.m.draw(.016,1)}),200)});
+  let rt,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>ARTS.forEach(a=>{a.m.init();a.m.draw(.016,1)}),200)});
   document.fonts&&document.fonts.ready.then(()=>ARTS.forEach(a=>{a.m.init();a.m.draw(.016,1)}));
 }
 
@@ -1489,7 +1489,7 @@ function drawSmith(){
     s+=`<path d="${d}" ${st} stroke-width=".7" opacity=".7"/><circle cx="${x|0}" cy="${y|0}" r="3" fill="#3f8f6b" opacity=".7"/>`}
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
 }
-drawSmith();addEventListener('resize',drawSmith);
+drawSmith();{let sw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==sw){sw=innerWidth;drawSmith()}})}
 
 /* ---------- wire it up ---------- */
 document.querySelectorAll('.fx.jim,.fx.phantom,.fx.pretty,.fx.evil,.fl,p.dbl,p.tense,p.decode,p[data-run],p.ghost,p.aside,p.redact,p.ins').forEach(watch);

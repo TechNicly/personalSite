@@ -177,7 +177,7 @@ function gears(){const cv=document.getElementById('gear');let st=fit(cv,.95,96),
       g.fillStyle='#141414';g.fillText(s,0,y*lh);g.fillStyle='#ff4f00';g.fillText(hs,0,y*lh)}};
   const loop=n=>{t+=(n-last)/1000*.35;last=n;draw();requestAnimationFrame(loop)};
   draw();if(!reduce)requestAnimationFrame(loop);
-  addEventListener('resize',()=>{st=fit(cv,.95,96);draw()})}
+  {let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth===w0)return;w0=innerWidth;st=fit(cv,.95,96);draw()})}}
 function tower(){const cv=document.getElementById('tower');const SW=" .`-:~=+*x%#@";let st=fit(cv,1.25,110),depth=5,ph=0,last=performance.now(),age=0,M;
   const build=()=>{const{cols,rows}=st,N=1<<depth;M=[];for(let y=0;y<rows;y++){const fy=(y+.5)/rows,half=fy*.5;for(let x=0;x<cols;x++){const fx=(x+.5)/cols-.5;if(Math.abs(fx)>half){M.push(null);continue}
     const Rr=fy*N,r=Math.min(Rr|0,N-1),u=(fx+half)/(2*half+1e-9)*(r+1),c=Math.min(u|0,r);if((r&c)!==c){M.push(null);continue}const lu=u-c-.5,lv=Rr-r-.5;
@@ -187,7 +187,7 @@ function tower(){const cv=document.getElementById('tower');const SW=" .`-:~=+*x%
       const v=(Math.sin(m[0]*3+12*m[1]+ph)+1)/2;s+=SW[(v**.8*(SW.length-1))|0]}g.fillText(s,0,y*lh)}};
   let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
   const loop=n=>{const dt=(n-last)/1000;last=n;if(vis){age+=dt;ph+=dt*1.4*Math.min(10,1+age*.2);draw()}requestAnimationFrame(loop)};
-  draw();if(!reduce)requestAnimationFrame(loop);addEventListener('resize',()=>{st=fit(cv,1.25,110);build();draw()})}
+  draw();if(!reduce)requestAnimationFrame(loop);{let w1=innerWidth;addEventListener('resize',()=>{if(innerWidth===w1)return;w1=innerWidth;st=fit(cv,1.25,110);build();draw()})}}
 gears();tower();
 }
 </script>
