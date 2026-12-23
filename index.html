@@ -175,6 +175,37 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 
 </article>
 
+<article id="references" data-sec="References"><div class="num">Before we start</div><h2>References</h2>
+<p>Here's where all of this came from.</p>
+<h3>Where I learned it: UCLA</h3>
+<ul>
+<li>Mat Sci 104</li>
+<li>Thermodynamics with Professor Amar</li>
+<li>Relativity and electromagnetism</li>
+</ul>
+<ul class="unc">
+<li>MAE 101 · Statics and Strength of Materials</li>
+<li>MAE 102 · Dynamics of Particles and Rigid Bodies</li>
+<li>MAE 103 · Elementary Fluid Mechanics</li>
+<li>MAE 105A · Introduction to Engineering Thermodynamics</li>
+<li>MAE 105D · Transport Phenomena</li>
+<li>MAE 156A · Advanced Strength of Materials</li>
+<li>MAE 162A · Introduction to Mechanisms and Mechanical Systems</li>
+</ul>
+<h3>Textbooks</h3>
+<ul class="unc">
+<li>Budynas &amp; Nisbett, <i>Shigley's Mechanical Engineering Design</i>, the book this one is a 2.0 of</li>
+<li>Hibbeler, <i>Engineering Mechanics: Statics</i> and <i>Dynamics</i></li>
+<li>Gere &amp; Goodno, <i>Mechanics of Materials</i></li>
+<li>Callister &amp; Rethwisch, <i>Materials Science and Engineering: An Introduction</i></li>
+<li>Çengel &amp; Boles, <i>Thermodynamics: An Engineering Approach</i></li>
+<li>Bergman, Lavine, Incropera &amp; DeWitt, <i>Fundamentals of Heat and Mass Transfer</i></li>
+</ul>
+<h3>Standards</h3>
+<ul class="unc"><li>AGMA gear rating standards, used in GridCalc's gear module</li></ul>
+<div class="todo">Nicolas: the textbooks you actually used, and anything else that shaped this book.</div>
+</article>
+
 <article id="c0" data-sec="Read this first"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">0</div><h2>What an engineer is</h2>
 <p>Honestly? I don't fully know. Most people don't. That's part of why I'm writing this.</p>
 <p>Here's what I do know. An engineer knows some stuff, and knows how to use tools that scientists built. A lot of us don't feel like scientists. We don't prove things. We apply them.</p>
@@ -419,36 +450,6 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<section id="references" style="margin-top:4rem;border-top:6px solid var(--ink);padding-top:1rem">
-<h2>References</h2>
-<h3>Where I learned it: UCLA</h3>
-<ul>
-<li>Mat Sci 104</li>
-<li>Thermodynamics with Professor Amar</li>
-<li>Relativity and electromagnetism</li>
-</ul>
-<ul class="unc">
-<li>MAE 101 · Statics and Strength of Materials</li>
-<li>MAE 102 · Dynamics of Particles and Rigid Bodies</li>
-<li>MAE 103 · Elementary Fluid Mechanics</li>
-<li>MAE 105A · Introduction to Engineering Thermodynamics</li>
-<li>MAE 105D · Transport Phenomena</li>
-<li>MAE 156A · Advanced Strength of Materials</li>
-<li>MAE 162A · Introduction to Mechanisms and Mechanical Systems</li>
-</ul>
-<h3>Textbooks</h3>
-<ul class="unc">
-<li>Budynas &amp; Nisbett, <i>Shigley's Mechanical Engineering Design</i>, the book this one is a 2.0 of</li>
-<li>Hibbeler, <i>Engineering Mechanics: Statics</i> and <i>Dynamics</i></li>
-<li>Gere &amp; Goodno, <i>Mechanics of Materials</i></li>
-<li>Callister &amp; Rethwisch, <i>Materials Science and Engineering: An Introduction</i></li>
-<li>Çengel &amp; Boles, <i>Thermodynamics: An Engineering Approach</i></li>
-<li>Bergman, Lavine, Incropera &amp; DeWitt, <i>Fundamentals of Heat and Mass Transfer</i></li>
-</ul>
-<h3>Standards</h3>
-<ul class="unc"><li>AGMA gear rating standards, used in GridCalc's gear module</li></ul>
-<div class="todo">Nicolas: the textbooks you actually used, and anything else that shaped this book.</div>
-</section>
 </div></main>
 
 <section class="band" id="roadmap" style="border-top:2px solid var(--ink)"><div class="in">
@@ -613,7 +614,7 @@ let seen=false;const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting&&
 document.querySelector('.eds').addEventListener('click',e=>{const b=e.target.closest('button[data-ed]');if(b)set(b.dataset.ed)});let k0='all';try{k0=localStorage.getItem('eb-ed')||'all'}catch(e){}set(k0);}
 /* contents */
 const toc=document.getElementById('toc');
-toc.innerHTML=[...document.querySelectorAll('article')].map(a=>`<li><a href="#${a.id}">${a.id==='pre'?'':a.querySelector('.num').textContent+'. '}${a.querySelector('h2').textContent}</a></li>`).join('')+'<li><a href="#writing">A. The Man in the Tower</a></li><li><a href="#about">B. About the author</a></li><li><a href="#references">References</a></li><li><a href="#engine">The engine: GridCalc</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#support">Keep the book going</a></li><li><a href="#terms">Terms and conditions</a></li>';
+toc.innerHTML=[...document.querySelectorAll('article')].map(a=>`<li><a href="#${a.id}">${a.id==='pre'||a.id==='references'?'':a.querySelector('.num').textContent+'. '}${a.querySelector('h2').textContent}</a></li>`).join('')+'<li><a href="#writing">A. The Man in the Tower</a></li><li><a href="#about">B. About the author</a></li><li><a href="#engine">The engine: GridCalc</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#support">Keep the book going</a></li><li><a href="#terms">Terms and conditions</a></li>';
 
 /* community edits: approved rewrites replace the quoted text */
 fetch('/api/approved').then(r=>r.ok?r.json():[]).then(list=>{
