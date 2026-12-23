@@ -1,0 +1,11 @@
+<style>body{margin:0;background:#fff;color:#000;font:15px monospace;touch-action:none;user-select:none;text-align:center}#b{display:grid;grid-template-columns:repeat(3,1fr);max-width:270px;margin:10px auto}#b div{aspect-ratio:1;border:2px solid #000;display:flex;align-items:center;justify-content:center;font-size:44px;margin:-1px}</style>
+<p id=m>you are X. the computer is not very good.</p><div id=b></div><p id=s>you 0 · it 0 · ties 0</p><script>
+let B,over,sc=[0,0,0];const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],$=i=>document.getElementById(i);
+const win=p=>L.some(l=>l.every(i=>B[i]==p));function reset(){B=Array(9).fill('');over=false;draw()}
+function ai(){const e=B.map((v,i)=>v?-1:i).filter(i=>i>=0);if(!e.length)return;let m=null;if(Math.random()<.6){for(const p of['O','X'])for(const i of e){B[i]=p;const w=win(p);B[i]='';if(w&&m==null)m=i}}if(m==null)m=e[Math.floor(Math.random()*e.length)];B[m]='O'}
+function play(i){if(over){reset();return}if(B[i])return;B[i]='X';if(!win('X')&&B.includes(''))ai();
+ if(win('X')){over=true;sc[0]++;$('m').textContent='you win. it is sulking. tap';window.inbed&&inbed.score(sc[0])}else if(win('O')){over=true;sc[1]++;$('m').textContent='it got lucky. tap'}else if(!B.includes('')){over=true;sc[2]++;$('m').textContent='tie. tap'}
+ $('s').textContent='you '+sc[0]+' · it '+sc[1]+' · ties '+sc[2];draw()}
+function draw(){$('b').innerHTML='';B.forEach((v,i)=>{const d=document.createElement('div');d.textContent=v;d.onpointerdown=()=>play(i);$('b').appendChild(d)})}
+addEventListener('keydown',e=>{const i='789456123'.indexOf(e.key);if(i>=0)play(i)});reset();
+</script>

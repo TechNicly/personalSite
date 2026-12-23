@@ -1,0 +1,11 @@
+<canvas id=c style="display:block;width:100vw;height:100vh;touch-action:none"></canvas><script>
+const G=/*G*/{"pal": ["#f4f1ea", "#1a1a1a", "#3f8f6b", "#c0392b"], "grav": 0.18, "flap": 9, "gap": 175.239, "speed": 4.041, "every": 77.04, "bird": "circle"}/*G*/;
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches?.75:1;let y,v,P,t,sc,dead,on;function reset(){y=H/2;v=0;P=[];t=0;sc=0;dead=false;on=false}reset();
+function flap(){if(dead){reset();return}on=true;v=-G.flap}addEventListener('pointerdown',flap);addEventListener('keydown',e=>{if(e.key==' '||e.key=='ArrowUp'){e.preventDefault();flap()}});
+function loop(){if(on&&!dead){t++;v+=G.grav*R;y+=v*R;if(t%Math.round(G.every/R)==0)P.push({x:W+30,g:60+Math.random()*(H-120-G.gap),s:0});
+ for(const p of P){p.x-=G.speed*R;if(!p.s&&p.x<W/3){p.s=1;sc++}if(Math.abs(p.x-W/3)<26&&(y<p.g+10||y>p.g+G.gap-10))dead=true}P=P.filter(p=>p.x>-40);if(y>H||y<0)dead=true;if(dead)window.inbed&&inbed.score(sc)}
+ g.fillStyle=G.pal[0];g.fillRect(0,0,W,H);g.fillStyle=G.pal[3];for(const p of P){g.fillRect(p.x-18,0,36,p.g);g.fillRect(p.x-18,p.g+G.gap,36,H)}
+ g.fillStyle=G.pal[2];g.beginPath();if(G.bird=='circle')g.arc(W/3,y,11,0,7);else g.rect(W/3-11,y-11,22,22);g.fill();
+ g.fillStyle=G.pal[1];g.font='15px monospace';g.fillText(dead?'bonk. '+sc+' · tap to retry':on?String(sc):'tap or space to hop',12,24);requestAnimationFrame(loop)}loop();
+</script>

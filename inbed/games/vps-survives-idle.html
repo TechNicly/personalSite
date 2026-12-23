@@ -1,0 +1,14 @@
+<style>body{margin:0;background:#000;color:#0f0;font:14px monospace;touch-action:none;user-select:none;text-align:center}pre{margin:12px 0 4px;line-height:1.1}button{-webkit-appearance:none;display:block;width:88%;max-width:340px;margin:6px auto;padding:9px;border:1px solid #0f0;background:#001400;font:inherit;color:#0f0}button:disabled{opacity:.35}</style>
+<div id=n>0 users served</div><div id=ps>0/s</div><pre id=d>+--------+
+| [====] |
+| [====] |
+| [==  ] |
++--------+
+ tap to reboot</pre><div id=u></div><script>
+let n=0,per=1,auto=0,mult=1,last=performance.now(),lastSc=0;const U=[['restart nginx',12,'c',1,0],['add swap',60,'a',1,0],['cloudflare cache',320,'a',7,0],['ask family for a bigger box',1700,'a',30,0],['it actually took off',8000,'m',2,0]];
+const $=i=>document.getElementById(i),cost=i=>Math.floor(U[i][1]*Math.pow(1.6,U[i][4]));
+function ui(){$('n').textContent=Math.floor(n)+' users served';$('ps').textContent=(auto*mult).toFixed(0)+'/s · '+per*mult+' per reboot';$('u').querySelectorAll('button').forEach((b,i)=>b.disabled=n<cost(i))}
+U.forEach((u,i)=>{const b=document.createElement('button');b.onclick=e=>{e.stopPropagation();if(n<cost(i))return;n-=cost(i);u[4]++;if(u[2]=='c')per+=u[3];else if(u[2]=='a')auto+=u[3];else mult*=u[3];b.innerHTML=u[0]+' ×'+u[4]+'<br>'+cost(i);ui()};b.innerHTML=u[0]+'<br>'+cost(i);$('u').appendChild(b)});
+$('d').onpointerdown=()=>{n+=per*mult;ui()};function tick(){const now=performance.now(),dt=Math.min(3600,(now-last)/1000);last=now;if(auto){n+=auto*mult*dt;ui()}if(now-lastSc>15000){lastSc=now;window.inbed&&inbed.score(Math.floor(n))}}
+setInterval(tick,100);document.addEventListener('visibilitychange',tick);addEventListener('keydown',e=>{if(e.key==' '){e.preventDefault();$('d').onpointerdown()}});ui();
+</script>

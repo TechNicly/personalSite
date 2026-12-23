@@ -1,0 +1,10 @@
+<pre id=o style="margin:0;padding:10px;font:15px/1.1 monospace;color:#123;background:#f4fbff;height:100vh;box-sizing:border-box;touch-action:none"></pre><script>
+const o=document.getElementById('o'),W=24,H=16;let px,R,t,sc,dead,dir=0;
+function reset(){px=12;R=[];for(let i=0;i<H;i++)R.push(Array(W).fill(' '));t=0;sc=0;dead=false}reset();
+function steer(d){if(dead){reset();return}dir=d}
+addEventListener('pointerdown',e=>{const r=o.getBoundingClientRect();steer(e.clientX<r.left+r.width/2?-1:1)});addEventListener('pointerup',()=>dir=0);
+addEventListener('keydown',e=>{if(e.key=='ArrowLeft')steer(-1);if(e.key=='ArrowRight')steer(1);if(e.key==' '&&dead)reset()});addEventListener('keyup',()=>dir=0);
+setInterval(()=>{if(!dead){t++;sc++;px=Math.max(0,Math.min(W-1,px+dir));R.shift();const row=Array(W).fill(' ');const n=1+Math.floor(t/150);for(let i=0;i<n;i++)if(Math.random()<.5)row[Math.floor(Math.random()*W)]=Math.random()<.2?'O':'^';if(Math.random()<.1)row[Math.floor(Math.random()*W)]='*';R.push(row);
+ const c=R[3][px];if(c=='^'||c=='O'){dead=true;window.inbed&&inbed.score(sc)}if(c=='*'){sc+=25;R[3][px]=' '}}
+ const g=R.map(r=>[...r]);g[3][px]=dead?'X':dir<0?'/':dir>0?'\\':'|';o.textContent=' '+sc+'m  (* = +25)\n'+g.map(r=>r.join('')).join('\n')+'\n'+(dead?' wiped out. tap':' hold left/right side to steer')},90);
+</script>

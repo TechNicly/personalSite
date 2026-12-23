@@ -1,0 +1,12 @@
+<canvas id=c style="display:block;width:100vw;height:100vh;touch-action:none"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+let F=[],T=[],sc=0,miss=0,t=0,down=false,lx,ly;const K=['🍉','🍊','🍋','🍓','🍍','🌭'];
+function cut(x1,y1,x2,y2){for(const f of F){if(f.cut)continue;const dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy||1,u=Math.max(0,Math.min(1,((f.x-x1)*dx+(f.y-y1)*dy)/l));if(Math.hypot(x1+u*dx-f.x,y1+u*dy-f.y)<26){f.cut=1;if(f.b){miss=3}else sc++}}}
+addEventListener('pointerdown',e=>{if(miss>=3){F=[];sc=0;miss=0;t=0;return}down=true;lx=e.clientX;ly=e.clientY});addEventListener('pointermove',e=>{if(!down)return;cut(lx,ly,e.clientX,e.clientY);T.push({x1:lx,y1:ly,x2:e.clientX,y2:e.clientY,a:1});lx=e.clientX;ly=e.clientY});addEventListener('pointerup',()=>down=false);
+addEventListener('keydown',e=>{if(e.key==' '){e.preventDefault();const f=F.find(f=>!f.cut&&!f.b);if(f)cut(f.x-30,f.y,f.x+30,f.y)}});
+function loop(){if(miss<3){t++;if(t%Math.max(25,55-Math.floor(t/200))==0){const b=Math.random()<.12;F.push({x:40+Math.random()*(W-80),y:H+20,vx:(Math.random()-.5)*3,vy:-(9+Math.random()*4)*Math.sqrt(H/700),b,e:b?'💣':K[Math.floor(Math.random()*K.length)]})}
+ for(const f of F){f.x+=f.vx;f.y+=f.vy;f.vy+=.2*Math.sqrt(H/700)}F=F.filter(f=>{if(f.y>H+40){if(!f.cut&&!f.b)miss++;return false}return true});if(miss>=3)window.inbed&&inbed.score(sc)}
+ g.fillStyle='#3d2c1e';g.fillRect(0,0,W,H);g.font='38px serif';g.textAlign='center';g.textBaseline='middle';for(const f of F){g.globalAlpha=f.cut?.3:1;g.fillText(f.e,f.x,f.y)}g.globalAlpha=1;
+ g.strokeStyle='#fff';g.lineWidth=4;for(const s of T){g.globalAlpha=s.a;g.beginPath();g.moveTo(s.x1,s.y1);g.lineTo(s.x2,s.y2);g.stroke();s.a-=.1}g.globalAlpha=1;T=T.filter(s=>s.a>0);
+ g.textAlign='left';g.textBaseline='alphabetic';g.fillStyle='#fff';g.font='15px monospace';g.fillText(miss>=3?'done. sliced '+sc+' · tap':'swipe to slice · '+sc+' · dropped '+miss+'/3 · not the bomb',12,24);requestAnimationFrame(loop)}loop();
+</script>

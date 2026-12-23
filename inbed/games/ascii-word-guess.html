@@ -1,0 +1,12 @@
+<style>body{margin:0;background:#111;color:#eee;font:15px monospace;touch-action:none;user-select:none;text-align:center}pre{margin:10px 0;line-height:1.1}#k{max-width:360px;margin:auto}#k button{-webkit-appearance:none;width:11%;margin:2px;padding:8px 0;font:inherit;border:1px solid #555;background:#222;color:#eee}#k button:disabled{opacity:.25}</style>
+<pre id=p></pre><div id=w></div><p id=m>guess the word</p><div id=k></div><script>
+const WD=['janitor','mop','bucket','tower','butterfly','pizza','corndog','engineer','truss','roomba','inbed','palace','crystal','solar','rust','dasher','wormhole','bagel'];
+const ST=['','  O','  O\n  |','  O\n /|','  O\n /|\\','  O\n /|\\\n /','  O\n /|\\\n / \\'];let w,g,bad,streak=0;const $=i=>document.getElementById(i);
+function reset(){w=WD[Math.floor(Math.random()*WD.length)];g=new Set();bad=0;$('k').querySelectorAll('button').forEach(b=>b.disabled=false);draw()}
+function guess(ch){if(over()){reset();return}if(g.has(ch))return;g.add(ch);if(!w.includes(ch))bad++;$('k').querySelector('[data-c="'+ch+'"]').disabled=true;draw()}
+const won=()=>[...w].every(c=>g.has(c)),over=()=>won()||bad>=6;
+function draw(){$('p').textContent=' +---+\n'+(ST[bad]||'').split('\n').map(l=>' |'+l.slice(1)).join('\n')+'\n'.repeat(4-(ST[bad]||'').split('\n').length+1)+'=====';$('w').textContent=[...w].map(c=>g.has(c)||bad>=6?c:'_').join(' ');
+ if(won()){streak++;$('m').textContent='yes. streak '+streak+' · tap a letter';window.inbed&&inbed.score(streak)}else if(bad>=6){$('m').textContent='it was "'+w+'" · tap a letter';streak=0}else $('m').textContent=6-bad+' wrong guesses left'}
+'abcdefghijklmnopqrstuvwxyz'.split('').forEach(c=>{const b=document.createElement('button');b.textContent=c;b.dataset.c=c;b.onclick=()=>guess(c);$('k').appendChild(b)});
+addEventListener('keydown',e=>{if(/^[a-z]$/.test(e.key))guess(e.key)});reset();
+</script>

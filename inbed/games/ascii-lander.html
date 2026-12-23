@@ -1,0 +1,10 @@
+<pre id=o style="margin:0;padding:10px;font:14px/1.05 monospace;color:#fff;background:#000;height:100vh;box-sizing:border-box;touch-action:none"></pre><script>
+const o=document.getElementById('o'),W=30,H=18;let x,y,vx,vy,fuel,pad,state,ground,thr=0,side=0,landed=0;
+function reset(){x=4;y=1;vx=.25;vy=0;fuel=100;state='fly';pad=8+Math.floor(Math.random()*16);ground=[...Array(W)].map((_,i)=>i>=pad&&i<pad+4?H-2:H-2-Math.floor(Math.random()*3))}reset();
+addEventListener('pointerdown',e=>{if(state!='fly'){if(state=='land')landed++;else landed=0;reset();return}const r=o.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width;thr=1;side=fx<.33?-1:fx>.66?1:0});addEventListener('pointerup',()=>{thr=0;side=0});
+addEventListener('keydown',e=>{if(e.key=='ArrowUp'||e.key==' ')thr=1;if(e.key=='ArrowLeft')side=-1;if(e.key=='ArrowRight')side=1;if(e.key=='Enter'&&state!='fly')reset()});addEventListener('keyup',()=>{thr=0;side=0});
+setInterval(()=>{if(state=='fly'){vy+=.035;if(thr&&fuel>0){vy-=.075;fuel-=.8}if(side&&fuel>0){vx+=side*.02;fuel-=.4}x+=vx;y+=vy;x=(x+W)%W;
+ const gx=Math.floor(x);if(y>=ground[gx]-1){if(gx>=pad&&gx<pad+4&&vy<.35&&Math.abs(vx)<.2){state='land';window.inbed&&inbed.score(landed+1)}else state='crash'}if(y<0){y=0;vy=0}}
+ const g=[];for(let r=0;r<H;r++)g.push(Array(W).fill(' '));ground.forEach((h,i)=>{for(let r=h;r<H;r++)g[r][i]=i>=pad&&i<pad+4&&r==h?'=':'#'});const gx=Math.floor(x),gy=Math.max(0,Math.min(H-1,Math.floor(y)));g[gy][gx]=state=='crash'?'*':'A';if(thr&&fuel>0&&state=='fly'&&gy+1<H)g[gy+1][gx]='v';
+ o.textContent=' fuel '+Math.max(0,fuel|0)+'  vy '+vy.toFixed(2)+'  landings '+landed+'\n'+g.map(r=>r.join('')).join('\n')+'\n'+(state=='land'?' landed! tap':state=='crash'?' crashed. tap':' hold = thrust · left/right thirds steer · land on ====')},60);
+</script>

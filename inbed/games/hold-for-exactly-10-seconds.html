@@ -1,0 +1,7 @@
+<style>body{margin:0;background:#ffef00;color:#000;font:16px "Comic Sans MS",cursive;touch-action:none;user-select:none;text-align:center}button{-webkit-appearance:none;width:170px;height:170px;border-radius:50%;border:6px solid #000;background:#ff006e;color:#fff;font:inherit;font-size:22px;margin:16px}</style>
+<p>hold the button for EXACTLY 10 seconds.<br>there is no timer. good luck.</p><button id=b>HOLD</button><p id=r></p><script>
+let t0=null;const b=document.getElementById('b'),r=document.getElementById('r'),J=['the button is proud of you','a clock somewhere is disappointed','you have the internal clock of a houseplant','spiritually 10','close enough for government work'];
+function down(e){e&&e.preventDefault();t0=performance.now();b.textContent='...';r.textContent=''}
+function up(){if(t0==null)return;const s=(performance.now()-t0)/1000;t0=null;b.textContent='HOLD';const off=Math.abs(10-s);r.textContent=s.toFixed(2)+'s · off by '+off.toFixed(2)+' · '+J[Math.min(4,Math.floor(off*2))%5];window.inbed&&inbed.score(Math.max(0,Math.round(1000-off*100)))}
+b.addEventListener('pointerdown',down);addEventListener('pointerup',up);addEventListener('pointercancel',up);addEventListener('keydown',e=>{if(e.key==' '&&t0==null&&!e.repeat){e.preventDefault();down()}});addEventListener('keyup',e=>{if(e.key==' ')up()});
+</script>

@@ -1,0 +1,10 @@
+<canvas id=c style="display:block;width:100vw;height:100vh;touch-action:none;background:#fff"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+let fx,fy,tx,ty,t,sc,on=false,dead=false,held=false;function reset(){tx=W/2;ty=H/2;fx=tx;fy=ty;t=0;sc=0;dead=false}reset();
+addEventListener('pointerdown',e=>{if(dead)reset();held=true;on=true;fx=e.clientX;fy=e.clientY});addEventListener('pointermove',e=>{if(held){fx=e.clientX;fy=e.clientY}});addEventListener('pointerup',()=>{held=false;if(on&&!dead){dead=true;window.inbed&&inbed.score(sc)}});
+const K={};addEventListener('keydown',e=>{K[e.key]=1;on=true});addEventListener('keyup',e=>K[e.key]=0);
+function loop(){if(on&&!dead){t++;const s=.006+t/90000;tx=W/2+Math.sin(t*s*1.3)*W*.3+Math.sin(t*s*3.1)*W*.08;ty=H/2+Math.cos(t*s)*H*.25;
+ if(K.ArrowLeft)fx-=4;if(K.ArrowRight)fx+=4;if(K.ArrowUp)fy-=4;if(K.ArrowDown)fy+=4;const r=Math.max(16,44-t/60);if(Math.hypot(fx-tx,fy-ty)>r){dead=true;window.inbed&&inbed.score(sc)}else sc=Math.floor(t/6)}
+ const r=Math.max(16,44-t/60);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.strokeStyle='#000';g.lineWidth=2;g.beginPath();g.arc(tx,ty,r,0,7);g.stroke();g.fillStyle='#000';g.beginPath();g.arc(fx,fy,5,0,7);g.fill();
+ g.font='15px monospace';g.fillText(dead?'slipped. '+sc+' · tap':on?String(sc):'hold your finger in the circle. don\'t let go.',12,24);requestAnimationFrame(loop)}loop();
+</script>
