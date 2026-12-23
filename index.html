@@ -39,7 +39,8 @@ h3{font-size:18px;font-weight:800;margin:1.6rem 0 .6rem}
 .toc a{display:block;padding:.45rem 0;text-decoration:none;border-bottom:1px solid var(--line)}
 .toc a:hover,.toc a:focus-visible{color:var(--hot)}
 article{border-top:2px solid var(--ink);padding-top:1.4rem;margin-top:3.5rem}
-article{position:relative}.uline{font-size:13px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.45rem 0;margin:0 0 1rem}.uline b{margin-right:.5rem}
+article{position:relative}@media(max-width:760px){.cite{position:static;max-width:none;text-align:left;margin-bottom:.4rem}}
+.uline{font-size:13px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.45rem 0;margin:0 0 1rem}.uline b{margin-right:.5rem}
 .cite{position:absolute;top:1.4rem;right:0;font-size:11px;color:var(--soft);text-align:right;max-width:48%;line-height:1.35}.cite b{color:var(--ink)}
 article .num{font-size:13px;color:var(--hot);font-weight:700}
 article p{margin:0 0 1.1em}
@@ -198,6 +199,8 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <tr><td>P = <span class="k-force">F</span>·<span class="k-motion">v</span> = T·<span class="k-motion">ω</span></td><td>Power, energy per second. 1 W = 1 J/s. 1 hp = 745.7 W.</td></tr>
 <tr><td>Conversions</td><td>1 lbf = 4.448 N · 1 psi = 6.895 kPa · 1 ksi = 6.895 MPa · 1 in = 25.4 mm</td></tr>
 </table>
+<p>One of my professors once said Einstein might have low-key figured out E = mc² from unit analysis alone. <span class="unc" style="display:inline">Energy is measured in kg·m²/s². That's a mass times a speed squared. And there's only one speed the whole universe agrees on: the speed of light.</span></p>
+<div class="todo">Nicolas: the few solid forms you'll introduce the book with.</div>
 <p class="unc"><b>The rule:</b> carry the units through every step. If the units come out wrong, so does the answer. It's the fastest way to catch an AI that's confidently wrong.</p>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
