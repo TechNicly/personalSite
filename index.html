@@ -183,7 +183,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <li>Mat Sci 104</li>
 <li>MAE 105A and 133A, thermodynamics with Professor Ravnesh Amar</li>
 <li>Relativity and electromagnetism</li>
-<li>ECE 100, circuits, with Professor Aydin Babakhani</li>
+<li>ECE 100, circuits, with Professor Aydin Babakhani, and every recorded lecture from <span class="unc" style="display:inline">Professor Behzad Razavi</span></li>
 <li>P20, programming, with a professor who taught me to code</li>
 </ul>
 <ul class="unc">
@@ -439,6 +439,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 
 <article id="circuits" data-sec="Circuits"><div class="cite">Learned in<br><b>ECE 100 with Professor Aydin Babakhani</b></div><div class="num">20</div><h2>Circuits</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>V (volts) · A (amps) · Ω (ohms) · W (watts)</div>
+<p class="yap">EE 100 was probably the hardest class I ever took. I watched every single lecture from a famous UCLA professor, <span class="unc" style="display:inline">Behzad Razavi</span>, and took notes on every one. I learned it mostly from him.</p>
 <p class="yap">Circuits are important, and I'm still bad at them. So this is the chapter where I need the most help. If you know circuits, highlight anything here and fix it.</p>
 <div class="unc"><p>Think of water in pipes. Voltage is the pressure pushing it. Current is how much flows. Resistance is how narrow the pipe is. They're tied together by one rule: V = I × R.</p>
 <p>Power is voltage times current: P = V × I. That's the number that decides whether a wire gets warm, a motor spins, or a battery dies by lunch.</p></div>
@@ -646,7 +647,7 @@ let seen=false;const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting&&
 const set=on=>{st.textContent=on?'':'body .yap{display:none!important}';b.setAttribute('aria-pressed',on);b.textContent=on?'On':'Off';try{localStorage.setItem('eb-yap',on?'1':'0')}catch(e){}};
 let on=true;try{on=localStorage.getItem('eb-yap')!=='0'}catch(e){}set(on);b.addEventListener('click',()=>set(b.getAttribute('aria-pressed')!=='true'));}
 /* editions */
-{const st=document.createElement('style');document.head.appendChild(st);const set=k=>{st.textContent=k==='all'?'':`body [data-for~="${k}"]{display:block}`;document.querySelectorAll('.eds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ed===k));try{localStorage.setItem('eb-ed',k)}catch(e){}};
+{const st=document.createElement('style');document.head.appendChild(st);const set=k=>{st.textContent=k==='all'?'':`body [data-for~="${k}"]{display:block}`;document.querySelectorAll('.eds button[data-ed]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ed===k));try{localStorage.setItem('eb-ed',k)}catch(e){}};
 document.querySelector('.eds').addEventListener('click',e=>{const b=e.target.closest('button[data-ed]');if(b)set(b.dataset.ed)});let k0='all';try{k0=localStorage.getItem('eb-ed')||'all'}catch(e){}set(k0);}
 /* contents */
 const toc=document.getElementById('toc');
