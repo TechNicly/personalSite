@@ -25,6 +25,14 @@ main{position:relative;z-index:1}
 .scroll{display:flex;gap:.4rem 1.2rem;overflow-x:auto;padding:1rem 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd;font-size:13px;white-space:nowrap}
 .scroll a{flex:none;color:var(--soft);text-decoration:none;padding:.6rem 0}
 .scroll a:hover,.scroll a:focus-visible{color:var(--jim)}
+.term{margin:2.5rem 0 0;background:#141414;color:#d9e8df;padding:1.3rem 1.2rem;font-size:14px;line-height:1.6}
+.term p{margin:0 0 .9rem;hyphens:none}
+.term .cmd{display:flex;gap:.5rem;align-items:stretch;background:#000;border:1px solid #2c2c2c;margin-bottom:.9rem}
+.term code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;padding:.7rem .8rem;color:#7fd3a5;font:13px "Roboto Mono",monospace}
+.term button{flex:none;min-height:44px;padding:0 1rem;background:#3f8f6b;color:#fff;border:0;font:inherit;cursor:pointer}
+.term .dl{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:1.5px solid #7fd3a5;color:#7fd3a5;text-decoration:none;font-weight:700}
+.term .dl:focus-visible,.term button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.term .rush{margin:1rem 0 0;color:#9aa;font-style:italic;font-size:13px}
 .ded{padding-block:14svh;text-align:center}
 .ded img{width:100%;max-width:560px}
 .part{min-height:90svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding-block:10svh;text-align:center}
@@ -92,6 +100,12 @@ p.dbl.on{text-shadow:3px 1px 0 rgba(22,22,22,.16),-2px -1px 0 rgba(63,143,107,.1
 <div class="note">The janitor is still cleaning these pages. Some of them may change while you read.</div>
 </header>
 <nav class="scroll" aria-label="Chapters"><a href="#c1">1. A Grumpy Man</a><a href="#c2">2. Slides</a><a href="#c3">3. The Villagers</a><a href="#c4">4. Coffee at 10:14</a><a href="#c5">5. What Are You, Dude?</a><a href="#c6">6. Sick Day</a><a href="#c7">7. Doppelgänger</a><a href="#c8">8. Sixty Floors</a><a href="#c9">9. The City</a><a href="#c10">10. Underground</a><a href="#c11">11. Butterflies</a><a href="#c12">12. The Firing Line</a></nav>
+<section class="term" aria-label="Download the book as Markdown">
+<p>Yo, the Janitor here. Download the .md here with this button or from the command line. You could AI summarize the whole story. Or actually read it.</p>
+<div class="cmd"><code id="cmdtxt">curl -O https://crystalpalace.nicolascam123.workers.dev/crystalpalace/the-man-in-the-tower.md</code><button type="button" id="cpy">Copy</button></div>
+<a class="dl" href="the-man-in-the-tower.md" download>Download the .md</a>
+<p class="rush">Not choosing is still a choice. Rush said it better, in “Freewill.”</p>
+</section>
 <div class="ded"><img src="/crystalpalace/art/dad.png" alt="An ASCII portrait of a father with his two kids"><div><span class="fordad" id="fordad" role="heading" aria-level="2" aria-label="For Dad"></span></div></div>
 <section class="part"><h2>Part One: The Tower</h2><canvas class="art" data-art="iter1" role="img" aria-label="Part One: The Tower, a moving ASCII fractal"></canvas><div class="cap">FIRST ITERATION</div></section>
 <h3 id="c1">1. A Grumpy Man</h3>
@@ -1566,6 +1580,7 @@ addEventListener('scroll',()=>{const dy=scrollY-lastY;lastY=scrollY;if(!reduce)p
   if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;frame();bar.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%'})}},{passive:true});
 frame();
 startArt();
+{const b=document.getElementById('cpy');b&&b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('cmdtxt').textContent);b.textContent='Copied'}catch(e){b.textContent='Select it'}setTimeout(()=>b.textContent='Copy',1600)})}
 }
 </script>
 </body></html>

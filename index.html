@@ -3,34 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nicolas Camacho</title>
-<meta name="description" content="Nicolas Camacho: mechanical engineer at UCLA. Robots, engines, instruments, the software that designs them, and a novel.">
-<meta property="og:title" content="Nicolas Camacho">
-<meta property="og:description" content="Robots, engines, instruments, the software that designs them, and a novel.">
+<title>Nicolas Camacho · The Engineering Book</title>
+<meta name="description" content="Machine design for anyone, in the age of AI. No calculus, no trig. Live wireframe simulations, and you can fix it: highlight anything wrong and send a better version.">
+<meta property="og:title" content="The Engineering Book">
+<meta property="og:description" content="Machine design for anyone, in the age of AI. Highlight anything wrong and send a better version.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Roboto+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#141414;--soft:#6a6a6a;--line:#e3e3e3;--hot:#ff4f00}
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--soft:#666;--line:#e4e4e4;--hot:#ff4f00;--edit:#1f7a55}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Roboto Mono",ui-monospace,Menlo,monospace;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Roboto Mono",ui-monospace,Menlo,monospace;overflow-x:clip}
 a{color:inherit}
-.band{padding-block:clamp(28px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.in{max-width:1180px;margin:0 auto}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
-h1{font-size:clamp(40px,8vw,84px);font-weight:800;letter-spacing:-.02em}
-h2{font-size:clamp(26px,4vw,40px);font-weight:800;margin-bottom:1.4rem}
-h3{font-size:19px;font-weight:800}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center;min-height:min(88svh,820px)}
-.hero p.lede{font-size:clamp(16px,2vw,19px);max-width:34ch;margin:1.2rem 0 1.6rem}
-.hero .links{display:flex;flex-wrap:wrap;gap:.6rem}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1100px;margin:0 auto}
+.col{max-width:44rem;margin:0 auto}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(38px,7vw,76px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3.6vw,34px);font-weight:800;margin:0 0 1.2rem}
+h3{font-size:18px;font-weight:800;margin:1.6rem 0 .6rem}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center}
+.lede{font-size:clamp(16px,2vw,18px);max-width:36ch;margin:1.1rem 0 1.4rem}
+.by{font-size:13px;color:var(--soft)}
+.home{font-size:13px;text-decoration:none;color:var(--soft)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.how div{background:#fff;padding:1.1rem;font-size:14px}
+.how b{display:block;color:var(--hot);margin-bottom:.2rem}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.2rem 1.5rem;padding:0;margin:0;list-style:none;font-size:14px}
+.toc a{display:block;padding:.45rem 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.toc a:hover,.toc a:focus-visible{color:var(--hot)}
+article{border-top:2px solid var(--ink);padding-top:1.4rem;margin-top:3.5rem}
+article .num{font-size:13px;color:var(--hot);font-weight:700}
+article p{margin:0 0 1.1em}
+.todo{border:1.5px dashed #c9c9c9;padding:.9rem 1rem;color:var(--soft);font-size:14px;margin:1.2rem 0}
+.sim{margin:1.6rem 0;border:1px solid var(--line);padding:1rem}
+.sim canvas{width:100%;display:block;touch-action:pan-y}
+.sim .ctl{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;font-size:13px;margin-top:.6rem}
+.sim label{display:flex;gap:.6rem;align-items:center}
+.sim input[type=range]{width:160px;accent-color:var(--hot);min-height:44px}
+.sim .read{font-weight:700}
+.sim .cap{font-size:12px;color:var(--soft);margin-top:.4rem}
+.community{background:linear-gradient(transparent 62%,#c9f0dc 62%);cursor:help}
+#flag{position:fixed;z-index:20;display:none;min-height:44px;padding:0 1rem;background:var(--ink);color:#fff;border:0;font:700 14px "Roboto Mono",monospace;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+#flag:focus-visible{outline:3px solid var(--hot)}
+dialog{border:2px solid var(--ink);padding:0;max-width:min(560px,92vw);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog form{padding:1.2rem}
+dialog h3{margin-top:0}
+dialog blockquote{margin:.4rem 0 1rem;padding:.5rem .8rem;border-left:3px solid var(--hot);background:#fafafa;font-size:14px;max-height:9em;overflow:auto}
+dialog label{display:block;font-size:13px;font-weight:700;margin:.8rem 0 .3rem}
+dialog textarea,dialog input{width:100%;font:16px "Roboto Mono",monospace;padding:.6rem;border:1.5px solid #bbb}
+dialog textarea{min-height:5.5em}
+.row{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem}
+.btn{min-height:44px;padding:0 1.1rem;border:2px solid var(--ink);background:#fff;font:700 14px "Roboto Mono",monospace;cursor:pointer}
+.btn.go{background:var(--hot);border-color:var(--hot);color:#fff}
+.hp{position:absolute;left:-9999px}
+.msg{font-size:13px;margin-top:.6rem}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border:2px solid var(--ink);text-decoration:none;font-weight:700}
 .btn.hot{background:var(--hot);border-color:var(--hot);color:#fff}
 .btn:focus-visible,.chip:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-#gear{width:100%;display:block}
-.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.now div{background:var(--bg);padding:1.2rem}
-.now b{display:block;color:var(--hot);font-size:13px;margin-bottom:.3rem}
 .chips{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.4rem;margin-bottom:1.4rem}
 .chip{flex:none;min-height:44px;padding:0 1rem;border:1.5px solid var(--ink);background:none;font:inherit;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -52,36 +86,118 @@ h3{font-size:19px;font-weight:800}
 .kit{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
 .kit li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
 .kit li span:last-child{color:var(--soft);text-align:right}
-footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
-footer .in{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-@media(max-width:760px){.hero,.book .in,.about{grid-template-columns:minmax(0,1fr)}.now{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto}}
+@media(max-width:760px){.book .in,.about{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 
-<section class="band"><div class="in hero">
-  <div>
-    <h1>Nicolas Camacho</h1>
-    <p class="lede">Mechanical engineer at UCLA. I build robots, engines and instruments, and the software that designs them. Sometimes I write.</p>
-    <div class="links">
-      <a class="btn hot" href="#work">See the work</a>
-      <a class="btn" href="/crystalpalace/">Read the novel</a>
-      <a class="btn" href="https://github.com/TechNicly">GitHub</a>
+<section class="band"><div class="in">
+  <div class="home">Nicolas Camacho · maker · mechanical engineering, UCLA · <a href="#work">things I built</a> · <a href="/crystalpalace/">my novel</a> · <a href="https://github.com/TechNicly">GitHub</a></div>
+  <div class="hero" style="margin-top:1.2rem">
+    <div>
+      <h1>The Engineering Book</h1>
+      <p class="lede">How machines are designed, written for anyone. No calculus. No trig. Just how things push, bend, wear out and break, and how to check the answer when an AI hands you one.</p>
+      <div class="by">by Nicolas Camacho · working draft · <a href="#how">you can fix it</a></div>
     </div>
+    <div class="sim" style="margin:0;border:0;padding:0"><canvas id="hero" height="320" aria-label="A wireframe gear pair turning"></canvas></div>
   </div>
-  <canvas id="gear" role="img" aria-label="Two ASCII gears meshing and turning"></canvas>
+</div></section>
+
+<section class="band" id="how" style="padding-top:0"><div class="in">
+  <div class="how">
+    <div><b>Read</b>Every chapter has a live wireframe simulation. Drag the sliders. Break things.</div>
+    <div><b>Highlight</b>See something wrong, unclear or outdated? Select the text and tap “Flag this.”</div>
+    <div><b>Rewrite</b>Say what’s wrong, or write a better version. I read every one, and the good ones go into the book with your name on them.</div>
+  </div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="in">
-  <div class="now">
-    <div><b>Building</b>A solar flash-steam engine, the syringe version first.</div>
-    <div><b>Writing</b>The Man in the Tower, a Dostoevsky-inspired cyberpunk novel.</div>
-    <div><b>Next</b>A garage or small warehouse near UCLA to build bigger things in.</div>
-  </div>
+  <h2>Contents</h2>
+  <ul class="toc" id="toc"></ul>
 </div></section>
 
+<main class="band" style="padding-top:0"><div class="col" id="book">
+
+<article id="c0" data-sec="Read this first"><div class="num">0</div><h2>Read this first</h2>
+<p>This is a book about designing machines: the parts that hold, turn, slide, spring and fasten. It covers roughly what an engineering student learns from the big machine design textbooks, but it assumes you know arithmetic and nothing else.</p>
+<p>It is written for a world where anyone can ask an AI to size a bolt or a beam. The AI will answer fast and sound sure. Sometimes it will be wrong by a factor of a thousand. This book teaches you enough to feel when a number is wrong before you build the thing.</p>
+<div class="todo">Nicolas: why you’re writing this, who it’s for, how to use it with AI.</div>
+</article>
+
+<article id="c1" data-sec="Forces"><div class="num">1</div><h2>Forces: pushes and pulls</h2>
+<p>A force is a push or a pull. Every part in every machine is being pushed and pulled from several directions at once, and if it isn’t moving, all those pushes and pulls cancel out. That one idea, that things standing still are balanced, solves most of the problems in this book.</p>
+<p>A lever shows it. A small weight far from the pivot can balance a big weight close to it, because what matters is the weight times its distance from the pivot.</p>
+<div class="sim"><canvas id="s-lever" height="230" aria-label="A lever with two weights"></canvas>
+<div class="ctl"><label>Left weight <input type="range" id="lw" min="1" max="20" value="10"></label><label>Its distance <input type="range" id="ld" min="1" max="10" value="3"></label><label>Right weight <input type="range" id="rw" min="1" max="20" value="5"></label><span class="read" id="lever-read"></span></div>
+<div class="cap">Balanced when left weight × left distance = right weight × right distance.</div></div>
+<div class="todo">Nicolas: free body diagrams with no trig, just arrows.</div>
+</article>
+
+<article id="c2" data-sec="Stress"><div class="num">2</div><h2>Stress: force spread out</h2>
+<p>Stress is force divided by the area carrying it. Stand on snow in boots and you sink; stand on it in snowshoes and you don’t. Same weight, more area, less stress.</p>
+<p>Materials don’t fail because of force. They fail because of stress. That’s why a thin wire snaps under a load a thick rod shrugs off.</p>
+<div class="sim"><canvas id="s-stress" height="220" aria-label="A rod under load, colored by stress"></canvas>
+<div class="ctl"><label>Load <input type="range" id="sf" min="1" max="100" value="40"></label><label>Thickness <input type="range" id="sa" min="2" max="30" value="12"></label><span class="read" id="stress-read"></span></div>
+<div class="cap">Halve the thickness of a round rod and its area drops to a quarter, so its stress goes up four times.</div></div>
+<div class="todo">Nicolas: units, and why MPa and psi both exist.</div>
+</article>
+
+<article id="c3" data-sec="Materials"><div class="num">3</div><h2>Materials: why steel bends and glass breaks</h2>
+<p>Pull on any material and it stretches a little, then springs back. Pull harder and some materials stay stretched, bending for good. Pull harder still and they break. Steel bends a lot before it breaks, which is a warning. Glass doesn’t bend at all first. It gives you no warning.</p>
+<div class="todo">Nicolas: stiffness vs strength, and a picture of the stretch-vs-pull curve.</div>
+</article>
+
+<article id="c4" data-sec="Bending"><div class="num">4</div><h2>Bending and how far things sag</h2>
+<p>A shelf, a diving board and an airplane wing are all beams. Push on the end of one and it sags. How much it sags depends on the load, the material, and especially the length: make a diving board twice as long and its tip sags eight times as far under the same person.</p>
+<div class="sim"><canvas id="s-beam" height="240" aria-label="A cantilever beam bending under a load"></canvas>
+<div class="ctl"><label>Load <input type="range" id="bp" min="0" max="100" value="40"></label><label>Length <input type="range" id="bl" min="40" max="100" value="70"></label><label>Depth <input type="range" id="bh" min="4" max="20" value="8"></label><span class="read" id="beam-read"></span></div>
+<div class="cap">Sag grows with length × length × length. Make the beam twice as deep and it sags 8 times less.</div></div>
+<div class="todo">Nicolas: why I-beams are shaped like I’s.</div>
+</article>
+
+<article id="c5" data-sec="Failure"><div class="num">5</div><h2>Failure and the safety factor</h2>
+<p>Engineers never design right up to the breaking point. They divide the material’s strength by a safety factor, usually somewhere between 1.5 and 4, and design to that. The factor covers everything you didn’t know: bad material, a surprise load, a calculation mistake, an AI that got the units wrong.</p>
+<div class="todo">Nicolas: how to choose a safety factor.</div>
+</article>
+
+<article id="c6" data-sec="Fatigue"><div class="num">6</div><h2>Fatigue: why paperclips snap</h2>
+<p>Bend a paperclip once and it’s fine. Bend it back and forth twenty times and it snaps, even though no single bend was too much. That’s fatigue, and it breaks more real machines than anything else. Shafts, springs, bolts and wings all live through millions of small loads.</p>
+<div class="todo">Nicolas: cycles, endurance limit, why sharp corners kill parts.</div>
+</article>
+
+<article id="c7" data-sec="Shafts"><div class="num">7</div><h2>Shafts and keys</h2><div class="todo">Nicolas: twisting, keys, and why shafts break at their shoulders.</div></article>
+<article id="c8" data-sec="Bolts"><div class="num">8</div><h2>Bolts and screws</h2><div class="todo">Nicolas: preload, why tight bolts last longer, thread strength.</div></article>
+<article id="c9" data-sec="Welds"><div class="num">9</div><h2>Welds and joints</h2><div class="todo">Nicolas: fillet welds, glue, rivets.</div></article>
+
+<article id="c10" data-sec="Springs"><div class="num">10</div><h2>Springs</h2>
+<p>A spring is a part designed to bend on purpose. Push it twice as hard and it squishes twice as far, up to a point. That straight-line behavior is why springs are everywhere: they turn a force into a distance you can predict.</p>
+<div class="sim"><canvas id="s-spring" height="240" aria-label="A coil spring compressing"></canvas>
+<div class="ctl"><label>Force <input type="range" id="kf" min="0" max="100" value="30"></label><label>Stiffness <input type="range" id="kk" min="1" max="10" value="4"></label><span class="read" id="spring-read"></span></div>
+<div class="cap">Squish = force ÷ stiffness, until the coils touch.</div></div>
+<div class="todo">Nicolas: wire size, coil count, and what makes a spring stiffer.</div>
+</article>
+
+<article id="c11" data-sec="Bearings"><div class="num">11</div><h2>Bearings</h2><div class="todo">Nicolas: balls, rollers, plain bushings, and why bearings have lifetimes.</div></article>
+
+<article id="c12" data-sec="Gears"><div class="num">12</div><h2>Gears</h2>
+<p>Two gears trade speed for force. A small gear driving a big one turns it slower but harder. Count the teeth: a 10-tooth gear driving a 30-tooth gear makes it turn three times slower and three times stronger.</p>
+<div class="sim"><canvas id="s-gears" height="260" aria-label="Two meshing gears"></canvas>
+<div class="ctl"><label>Small gear teeth <input type="range" id="g1" min="8" max="24" value="12"></label><label>Big gear teeth <input type="range" id="g2" min="12" max="48" value="30"></label><span class="read" id="gear-read"></span></div>
+<div class="cap">Speed ratio = big teeth ÷ small teeth. Force goes up by the same ratio, minus a little friction.</div></div>
+<div class="todo">Nicolas: tooth shape, gear trains, and gear stress.</div>
+</article>
+
+<article id="c13" data-sec="Belts and brakes"><div class="num">13</div><h2>Belts, chains, clutches and brakes</h2><div class="todo">Nicolas: friction, grip, and why brakes get hot.</div></article>
+
+<article id="c14" data-sec="Checking the machine"><div class="num">14</div><h2>Checking the machine’s work</h2>
+<p>An AI is a calculator that talks. It never gets tired and it never gets suspicious. You have to be the suspicious one. Before you trust any number, ask three questions: Is it the right size? Are the units right? Would I bet my own hand on it?</p>
+<div class="todo">Nicolas: order-of-magnitude checks, unit checks, and stories of numbers that were wrong.</div>
+</article>
+
+</div></main>
+
 <section class="band" id="work"><div class="in">
-  <h2>Work</h2>
+  <div class="num" style="font-size:13px;color:var(--hot);font-weight:700">Appendix A</div><h2>Things I built</h2><p style="max-width:44rem">Every chapter in this book comes from something I made, broke, or watched break. Here they are.</p>
   <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
   <div class="grid" id="grid"></div>
 </div></section>
@@ -89,7 +205,7 @@ footer .in{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <section class="band book" id="writing"><div class="in">
   <canvas id="tower" role="img" aria-label="A moving ASCII Sierpinski tower full of turning spirals"></canvas>
   <div>
-    <h2>The Man in the Tower</h2>
+    <div class="num" style="font-size:13px;color:#ff8a4d;font-weight:700">Appendix B</div><h2>The Man in the Tower</h2>
     <p>A novel, written as The Janitor. A man at the top of a glass tower run by AI shreds one report, shoots his coffee robot, and runs down sixty floors with a janitor who isn’t what he seems.</p>
     <p>It’s built to be read on the web: the pages edit themselves while you read.</p>
     <a class="btn hot" href="/crystalpalace/">Start reading</a>
@@ -98,7 +214,7 @@ footer .in{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 <section class="band" id="about"><div class="in about">
   <div>
-    <h2>About</h2>
+    <div class="num" style="font-size:13px;color:var(--hot);font-weight:700">Appendix C</div><h2>About the author</h2>
     <p>I started tinkering at seven, jailbreaking an iPod Touch the month I got it. At eight I was running my own Rust server on a laptop because I didn’t like the public ones.</p>
     <p>Now I study mechanical engineering at UCLA, where I ran combat robotics in the 3 lb class. I interned at a solar company, where I co-built TrussGen, an AI-assisted truss and bridge generator.</p>
     <p>I do almost everything in Python with Claude: Blender headless from the command line, CAD through Onshape FeatureScript. I only work by hand when I’m drawing.</p>
@@ -115,11 +231,118 @@ footer .in{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   </div>
 </div></section>
 
-<footer class="band"><div class="in">
-  <span>Nicolas Camacho</span>
-  <span><a href="https://github.com/TechNicly">github.com/TechNicly</a> · add your email</span>
+<footer class="band"><div class="in" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+  <span>© 2026 Nicolas Camacho · working draft · community edits credited in place</span>
+  <a href="https://github.com/TechNicly">GitHub</a>
 </div></footer>
 
+<button id="flag" type="button">Flag this</button>
+<dialog id="dlg"><form id="f" method="dialog">
+  <h3>Something wrong here?</h3>
+  <blockquote id="q"></blockquote>
+  <label for="issue">What’s wrong or unclear?</label>
+  <textarea id="issue" placeholder="It says X, but actually…"></textarea>
+  <label for="rewrite">Better version (optional)</label>
+  <textarea id="rewrite" placeholder="Write it the way it should read."></textarea>
+  <label for="who">Your name, for credit (optional)</label>
+  <input id="who" autocomplete="name">
+  <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="msg" id="msg" role="status"></div>
+  <div class="row"><button class="btn" value="cancel" type="button" id="cancel">Cancel</button><button class="btn go" type="submit" id="send">Send</button></div>
+</form></dialog>
+
+<script>
+{
+/* contents */
+const toc=document.getElementById('toc');
+toc.innerHTML=[...document.querySelectorAll('article')].map(a=>`<li><a href="#${a.id}">${a.querySelector('.num').textContent}. ${a.querySelector('h2').textContent}</a></li>`).join('')+'<li><a href="#work">A. Things I built</a></li><li><a href="#writing">B. The Man in the Tower</a></li><li><a href="#about">C. About the author</a></li>';
+
+/* community edits: approved rewrites replace the quoted text */
+fetch('/api/approved').then(r=>r.ok?r.json():[]).then(list=>{
+  for(const e of list){const art=[...document.querySelectorAll('article')].find(a=>a.dataset.sec===e.section);if(!art)continue;
+    for(const p of art.querySelectorAll('p')){const t=p.textContent,i=t.indexOf(e.quote);if(i<0)continue;
+      const s=document.createElement('span');s.className='community';s.textContent=e.rewrite;s.title='Community edit'+(e.name?' by '+e.name:'');
+      p.textContent='';p.append(t.slice(0,i),s,t.slice(i+e.quote.length));break}}
+}).catch(()=>{});
+
+/* flag a selection */
+const flag=document.getElementById('flag'),dlg=document.getElementById('dlg');let pick=null;
+function sel(){const s=getSelection();if(!s||s.isCollapsed||!s.rangeCount)return null;const t=s.toString().trim();if(t.length<3)return null;
+  const art=s.getRangeAt(0).commonAncestorContainer;const a=(art.nodeType===1?art:art.parentElement).closest('article');if(!a)return null;return{t,a,r:s.getRangeAt(0).getBoundingClientRect()}}
+document.addEventListener('selectionchange',()=>{const s=sel();if(!s){flag.style.display='none';return}pick=s;
+  const touch=matchMedia('(pointer:coarse)').matches;flag.style.display='block';
+  if(touch){flag.style.left='50%';flag.style.transform='translateX(-50%)';flag.style.top='';flag.style.bottom='calc(16px + env(safe-area-inset-bottom,0px))'}
+  else{flag.style.transform='';flag.style.bottom='';flag.style.left=Math.min(innerWidth-140,Math.max(8,s.r.left))+'px';flag.style.top=Math.max(8,s.r.top-52)+'px'}});
+flag.addEventListener('mousedown',e=>e.preventDefault());
+flag.addEventListener('click',()=>{if(!pick)return;document.getElementById('q').textContent=pick.t;document.getElementById('msg').textContent='';
+  ['issue','rewrite'].forEach(i=>document.getElementById(i).value='');try{document.getElementById('who').value=localStorage.getItem('eb-name')||''}catch(e){}
+  flag.style.display='none';dlg.showModal();document.getElementById('issue').focus()});
+document.getElementById('cancel').addEventListener('click',()=>dlg.close());
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const msg=document.getElementById('msg'),send=document.getElementById('send');
+  const body={section:pick.a.dataset.sec,quote:pick.t,issue:document.getElementById('issue').value,rewrite:document.getElementById('rewrite').value,name:document.getElementById('who').value,hp:document.getElementById('hp').value};
+  try{localStorage.setItem('eb-name',body.name)}catch(e){}
+  send.disabled=true;msg.textContent='Sending…';
+  try{const r=await fetch('/api/suggest',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+    if(r.ok){msg.textContent='Sent. Thank you. I read every one.';setTimeout(()=>dlg.close(),1400)}else msg.textContent=j.error||'That didn’t go through. Try again?'}
+  catch(err){msg.textContent='That didn’t go through. Check your connection and try again.'}
+  send.disabled=false});
+
+/* wireframe simulations */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function cv(id){const c=document.getElementById(id);const dpr=Math.min(devicePixelRatio||1,2.5);const w=c.clientWidth,h=+c.getAttribute('height');
+  c.width=w*dpr;c.height=h*dpr;c.style.height=h+'px';const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.lineCap='round';g.lineJoin='round';return{c,g,w,h}}
+const v=id=>+document.getElementById(id).value;const INK='#141414',HOT='#ff4f00',SOFT='#bdbdbd';
+function gear(g,cx,cy,r,n,a,col){g.strokeStyle=col;g.lineWidth=1.4;g.beginPath();const t=r*.16;
+  for(let i=0;i<=n*4;i++){const k=i%4,ang=a+(i/(n*4))*Math.PI*2,rr=(k===1||k===2)?r+t:r-t;const x=cx+Math.cos(ang)*rr,y=cy+Math.sin(ang)*rr;i?g.lineTo(x,y):g.moveTo(x,y)}
+  g.closePath();g.stroke();g.beginPath();g.arc(cx,cy,r*.25,0,7);g.stroke();
+  for(let s=0;s<5;s++){const ang=a+s*Math.PI*2/5;g.beginPath();g.moveTo(cx+Math.cos(ang)*r*.25,cy+Math.sin(ang)*r*.25);g.lineTo(cx+Math.cos(ang)*(r-t*1.6),cy+Math.sin(ang)*(r-t*1.6));g.stroke()}}
+const sims={
+ hero(o,t){const{g,w,h}=o;g.clearRect(0,0,w,h);const r1=h*.3,r2=r1*.6,cx=w*.42,cy=h*.5;const n1=20,n2=12;
+   gear(g,cx,cy,r1,n1,t*.5,INK);gear(g,cx+(r1+r2)*1.03*.8,cy-(r1+r2)*1.03*.6,r2,n2,-t*.5*n1/n2+.13,HOT)},
+ lever(o){const{g,w,h}=o;g.clearRect(0,0,w,h);const L=v('lw'),Ld=v('ld'),R=v('rw'),Rd=5;const tq=L*Ld-R*Rd;const ang=Math.max(-.32,Math.min(.32,-tq*.012));
+   const cx=w/2,cy=h*.62,len=Math.min(w*.42,300);g.strokeStyle=INK;g.lineWidth=1.5;
+   g.beginPath();g.moveTo(cx-18,cy+40);g.lineTo(cx,cy);g.lineTo(cx+18,cy+40);g.closePath();g.stroke();
+   const ex=Math.cos(ang),ey=Math.sin(ang);g.beginPath();g.moveTo(cx-ex*len,cy-ey*len);g.lineTo(cx+ex*len,cy+ey*len);g.stroke();
+   const box=(d,wt,side,col)=>{const p=d/10*len*side;const x=cx+ex*p,y=cy+ey*p;const s=10+wt*1.6;g.strokeStyle=col;g.strokeRect(x-s/2,y-s,s,s);g.fillStyle=col;g.font='12px "Roboto Mono",monospace';g.textAlign='center';g.fillText(wt,x,y-s-6)};
+   box(Ld,L,-1,INK);box(Rd,R,1,HOT);
+   document.getElementById('lever-read').textContent=Math.abs(tq)<1?'Balanced':tq>0?`Left wins: ${L}×${Ld}=${L*Ld} vs ${R}×${Rd}=${R*Rd}`:`Right wins: ${R}×${Rd}=${R*Rd} vs ${L}×${Ld}=${L*Ld}`},
+ stress(o){const{g,w,h}=o;g.clearRect(0,0,w,h);const F=v('sf'),d=v('sa');const area=Math.PI*(d/2)**2,s=F*1000/area;const frac=Math.min(1,s/600);
+   const cx=w/2,top=30,bot=h-30,rw=d*3;g.strokeStyle=INK;g.lineWidth=1.4;g.beginPath();g.moveTo(cx-90,top);g.lineTo(cx+90,top);g.stroke();
+   const lines=Math.max(3,Math.round(d/2));for(let i=0;i<=lines;i++){const x=cx-rw/2+rw*i/lines;g.strokeStyle=i===0||i===lines?INK:SOFT;g.beginPath();g.moveTo(x,top);g.lineTo(x,bot-20);g.stroke()}
+   for(let y=top+12;y<bot-20;y+=12){g.strokeStyle=`rgba(255,79,0,${.15+frac*.85})`;g.beginPath();g.moveTo(cx-rw/2,y);g.lineTo(cx+rw/2,y);g.stroke()}
+   const bw=20+F*.5;g.strokeStyle=HOT;g.lineWidth=1.6;g.strokeRect(cx-bw/2,bot-20,bw,18);
+   g.beginPath();g.moveTo(cx,bot+8);g.lineTo(cx,bot+24);g.stroke();
+   document.getElementById('stress-read').textContent=`${Math.round(s)} MPa ${s>400?'· mild steel would be yielding':s>250?'· getting serious':''}`},
+ beam(o){const{g,w,h}=o;g.clearRect(0,0,w,h);const P=v('bp'),L=v('bl'),H=v('bh');const len=w*.75*L/100,x0=w*.1,y0=h*.35;
+   const defl=Math.min(h*.5,P*(L/70)**3*(8/H)**3*.9);g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(x0-14,y0-40,14,80+H);
+   const N=24,th=H*1.6;for(const off of[0,th]){g.beginPath();for(let i=0;i<=N;i++){const x=i/N,y=defl*x*x*(3-x)/2;const px=x0+x*len,py=y0+off+y;i?g.lineTo(px,py):g.moveTo(px,py)}g.stroke()}
+   g.strokeStyle=SOFT;for(let i=0;i<=N;i+=2){const x=i/N,y=defl*x*x*(3-x)/2;g.beginPath();g.moveTo(x0+x*len,y0+y);g.lineTo(x0+x*len,y0+th+y);g.stroke()}
+   g.strokeStyle=SOFT;g.setLineDash([4,5]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x0+len,y0);g.stroke();g.setLineDash([]);
+   const ex=x0+len,ey=y0+defl;g.strokeStyle=HOT;g.lineWidth=1.8;g.beginPath();g.moveTo(ex,ey-50);g.lineTo(ex,ey-6);g.moveTo(ex-6,ey-14);g.lineTo(ex,ey-6);g.lineTo(ex+6,ey-14);g.stroke();
+   document.getElementById('beam-read').textContent=`Tip sag: ${defl.toFixed(1)} units`},
+ spring(o){const{g,w,h}=o;g.clearRect(0,0,w,h);const F=v('kf'),k=v('kk');const free=h*.72,minL=h*.22;const L=Math.max(minL,free-F/k*6);const cx=w/2,bot=h-14,top=bot-L;
+   const coils=9,r=Math.min(60,w*.12);g.lineWidth=1.4;g.strokeStyle=INK;g.beginPath();g.moveTo(cx-r-20,bot);g.lineTo(cx+r+20,bot);g.stroke();
+   for(let i=0;i<=coils*24;i++){const t=i/(coils*24),ang=t*coils*Math.PI*2,x=cx+Math.cos(ang)*r,y=bot-t*L,back=Math.sin(ang)<0;g.strokeStyle=back?SOFT:INK;
+     if(i){g.beginPath();g.moveTo(px,py);g.lineTo(x,y);g.stroke()}var px=x,py=y}
+   g.strokeStyle=HOT;g.lineWidth=1.8;g.strokeRect(cx-r-12,top-14,2*r+24,12);g.beginPath();g.moveTo(cx,top-60);g.lineTo(cx,top-18);g.moveTo(cx-6,top-26);g.lineTo(cx,top-18);g.lineTo(cx+6,top-26);g.stroke();
+   document.getElementById('spring-read').textContent=L<=minL?'Coils touching: it’s solid now':`Squish: ${(free-L).toFixed(0)} units`},
+ gears(o,t){const{g,w,h}=o;g.clearRect(0,0,w,h);const n1=v('g1'),n2=v('g2');const m=Math.min(w/((n1+n2)*1.25),h/(n2*1.15));const r1=n1*m/2,r2=n2*m/2;const cy=h/2,c1=w/2-(r1+r2)/2,c2=c1+r1+r2;
+   gear(g,c1,cy,r1,n1,t,HOT);gear(g,c2,cy,r2,n2,-t*n1/n2+Math.PI/n2,INK);
+   document.getElementById('gear-read').textContent=`${(n2/n1).toFixed(2)}× slower, ${(n2/n1).toFixed(2)}× more turning force`}
+};
+const map={hero:'hero','s-lever':'lever','s-stress':'stress','s-beam':'beam','s-spring':'spring','s-gears':'gears'};
+const live={};for(const id in map){live[id]=cv(id)}
+const anim=new Set(['hero','s-gears']);let vis=new Set();
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target.id):vis.delete(e.target.id)));
+for(const id in map)io.observe(live[id].c);
+const draw=(id,t)=>sims[map[id]](live[id],t||0);
+for(const id in map)draw(id,0);
+document.querySelectorAll('.sim input').forEach(i=>i.addEventListener('input',()=>{const id=i.closest('.sim').querySelector('canvas').id;draw(id,T)}));
+let T=0,last=performance.now();const loop=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;T+=dt;for(const id of anim)if(vis.has(id))draw(id,T);requestAnimationFrame(loop)};
+if(!reduce)requestAnimationFrame(loop);
+let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth===w0)return;w0=innerWidth;for(const id in map){live[id]=cv(id);draw(id,T)}});
+}
+</script>
 <script>
 {
 const P=[
@@ -188,7 +411,7 @@ function tower(){const cv=document.getElementById('tower');const SW=" .`-:~=+*x%
   let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
   const loop=n=>{const dt=(n-last)/1000;last=n;if(vis){age+=dt;ph+=dt*1.4*Math.min(10,1+age*.2);draw()}requestAnimationFrame(loop)};
   draw();if(!reduce)requestAnimationFrame(loop);{let w1=innerWidth;addEventListener('resize',()=>{if(innerWidth===w1)return;w1=innerWidth;st=fit(cv,1.25,110);build();draw()})}}
-gears();tower();
+tower();
 }
 </script>
 </body>
