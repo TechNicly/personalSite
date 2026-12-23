@@ -206,6 +206,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <li>Çengel &amp; Boles, <i>Thermodynamics: An Engineering Approach</i></li>
 <li>Bergman, Lavine, Incropera &amp; DeWitt, <i>Fundamentals of Heat and Mass Transfer</i></li>
 </ul>
+<ul><li>Tyler Veness, <a href="https://github.com/calcmogul/controls-engineering-in-frc" target="_blank" rel="noopener"><i>Controls Engineering in the FIRST Robotics Competition</i></a>, free under CC BY-SA 4.0</li></ul>
 <h3>Standards</h3>
 <ul class="unc"><li>AGMA gear rating standards, used in GridCalc's gear module</li></ul>
 <div class="todo">Nicolas: the textbooks you actually used, and anything else that shaped this book.</div>
@@ -445,15 +446,23 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
+<article id="statespace" data-sec="State space"><div class="cite">Learned in<br><b>MAE 107 with Professor Robert M'Closkey</b></div><div class="num">21</div><h2>State space and control</h2>
+<div class="uline unc notranslate" translate="no"><b>Units</b>whatever each state is measured in: m, m/s, rad, V</div>
+<div class="unc"><p>Describe a machine with a short list of numbers that tells you everything about it right now: an elevator's position and speed, a pendulum's angle and spin. That list is the state. Picture each number as an axis, like x and y on a graph, and the machine is a single point moving through that space. Control is the art of steering that point where you want it.</p></div>
+<p>A friend of mine, Tyler Veness, wrote the book on this, literally: <a href="https://github.com/calcmogul/controls-engineering-in-frc" target="_blank" rel="noopener"><i>Controls Engineering in the FIRST Robotics Competition</i></a>, graduate-level control theory for high schoolers. It's free.</p>
+<div class="todo">Nicolas: a wireframe sim, and where state space shows up in your builds.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+</article>
+
 <div class="part" id="making"><span>Part II</span><h2>Making</h2><p>Only here if you want it. The theory above stands on its own; this is where it meets a workbench. Pick an edition at the top and it adapts to you: prototyping, hardware, code, or Mom.</p></div>
-<article id="c15" data-sec="CAD programs"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">21</div><h2>CAD programs</h2>
+<article id="c15" data-sec="CAD programs"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">22</div><h2>CAD programs</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>whatever the problem uses: check them all</div>
 <p class="unc">CAD is where a machine exists before it exists. You draw the parts, put them together into assemblies, and test them on screen before cutting any metal.</p>
 <div class="todo">Nicolas: SolidWorks is my main kit. Compare it with Onshape, Fusion, FreeCAD and the rest: what each is good at, what it costs, and where AI fits in.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="motors" data-sec="Motors"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">22</div><h2>Motors: brushed and brushless</h2>
+<article id="motors" data-sec="Motors"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">23</div><h2>Motors: brushed and brushless</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>V · A · W · rpm · N·m · Kv (rpm per volt)</div>
 <div class="unc"><p>A motor turns electricity into turning [[Forces|force]]. Every electric motor works the same way underneath: a magnet and a coil push on each other, and something keeps switching the current so they never settle.</p>
 <p><b>Brushed motors</b> do the switching with carbon brushes rubbing on a spinning copper ring. Two wires, connect a battery, it spins. Cheap and simple, but the brushes wear out and spark.</p>
@@ -464,7 +473,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="software" data-sec="Software"><div class="cite">Learned in<br><b>P20 · professor: Nicolas adds</b></div><div class="num">23</div><h2>Software engineering</h2>
+<article id="software" data-sec="Software"><div class="cite">Learned in<br><b>P20 · professor: Nicolas adds</b></div><div class="num">24</div><h2>Software engineering</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>none, but test everything like it has them</div>
 <p>An Iranian professor taught my P20 class at UCLA and helped me learn to code. Now I do almost everything in Python with AI.</p>
 <div class="unc"><p>Code is just instructions a computer follows exactly. Most of it is four ideas: values you store, decisions (if this, do that), loops (do it again), and functions (name a chunk so you can reuse it).</p>
