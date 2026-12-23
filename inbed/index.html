@@ -182,7 +182,7 @@ footer pre{font-size:10px;line-height:1.2;color:var(--faint);margin:0 0 10px}
 #pcode{min-height:12em;white-space:pre;overflow-x:auto}
 input[type=datetime-local]{margin-top:.5rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
 .sched{border-color:var(--acc);color:var(--acc)}
-.codebox{background:#0b0c0c;aspect-ratio:1/1.08;max-height:520px;width:100%;display:grid}
+.codebox{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#0b0c0c;aspect-ratio:1/1.08;max-height:520px;width:100%;display:grid}
 .codebox iframe{width:100%;height:100%;border:0;display:block;background:#0b0c0c;touch-action:none}
 .playbtn{border:0;background:radial-gradient(circle at 50% 45%,#1b1d1c,#0b0c0c 70%);color:#e8e8e6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;width:100%;height:100%}
 .playbtn .pl{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#5fbf8f;color:#0b0c0c;font-size:24px;padding-left:4px}
@@ -225,7 +225,7 @@ input[type=datetime-local]{margin-top:.5rem;padding:.6rem .8rem;border:1px solid
 .mktabs{display:none}
 .mk-split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .mk-code textarea{width:100%;height:min(62vh,560px);border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px;white-space:pre;overflow:auto;resize:vertical;tab-size:2}
-.mk-frame{height:min(62vh,560px);border-radius:12px;overflow:hidden;background:#0b0c0c;border:1px solid var(--line)}
+.mk-frame{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;height:min(62vh,560px);border-radius:12px;overflow:hidden;background:#0b0c0c;border:1px solid var(--line)}
 .mk-frame iframe{width:100%;height:100%;border:0;display:block;touch-action:none}
 @media (max-width:719px){.mktabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--tint);padding:4px;border-radius:12px;margin-bottom:10px}
  .mktabs button{border:0;background:none;border-radius:9px;min-height:38px;cursor:pointer;color:var(--soft)}
