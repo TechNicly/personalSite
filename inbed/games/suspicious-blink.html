@@ -1,0 +1,11 @@
+<div id=b style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 22px ui-monospace,monospace;user-select:none;text-align:center;padding:20px"><div id=t>tap to start</div><div id=m style="font-size:13px;font-weight:400;margin-top:12px;opacity:.75"></div></div><script>
+const G=/*G*/{"pal": ["#0b0c0c", "#e8e8e6", "#5fbf8f", "#e23d93"], "min": 624.415, "max": 3709.514, "rounds": 6, "fake": 0.295, "word": "MOP"}/*G*/;
+const b=document.getElementById('b'),T=document.getElementById('t'),M=document.getElementById('m');let st='idle',t0=0,tm,times=[],round=0;
+function paint(bg,fg){b.style.background=bg;b.style.color=fg}paint(G.pal[0],G.pal[1]);
+function arm(){st='wait';T.textContent='wait for '+G.word.toLowerCase()+'…';paint(G.pal[0],G.pal[1]);tm=setTimeout(()=>{if(Math.random()<G.fake){st='fake';T.textContent='not yet';paint(G.pal[3],G.pal[0]);tm=setTimeout(arm,700)}else{st='go';t0=performance.now();T.textContent=G.word;paint(G.pal[2],G.pal[0])}},G.min+Math.random()*(G.max-G.min))}
+function tap(){if(st=='idle'||st=='done'){times=[];round=0;M.textContent='';arm();return}
+ if(st=='wait'||st=='fake'){clearTimeout(tm);T.textContent='too early';M.textContent='tap to try that round again';st='early';paint(G.pal[0],G.pal[3]);return}
+ if(st=='early'){arm();return}
+ if(st=='go'){const ms=Math.round(performance.now()-t0);times.push(ms);round++;M.textContent=times.map(x=>x+'ms').join(' · ');if(round>=G.rounds){const avg=Math.round(times.reduce((a,b)=>a+b,0)/times.length);T.textContent='avg '+avg+'ms';st='done';paint(G.pal[0],G.pal[1]);window.inbed&&inbed.score(Math.max(0,1000-avg));M.textContent+=' · tap to go again'}else arm()}}
+addEventListener('pointerdown',tap);addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();tap()}});
+</script>

@@ -1,0 +1,582 @@
+[
+ {
+  "slug": "rock-business",
+  "title": "rock business",
+  "by": "breeder",
+  "tags": [
+   "games",
+   "clicker",
+   "bred"
+  ],
+  "t": "2026-12-23T11:36:51.137541Z",
+  "gen": 2,
+  "parents": [
+   "rock-shift"
+  ],
+  "family": "clicker",
+  "genome": {
+   "pal": "sunset",
+   "growth": 2.2,
+   "theme": "rock"
+  },
+  "kind": "bred",
+  "votes": [
+   "pix",
+   "quill"
+  ],
+  "plays": 2,
+  "wild": false
+ },
+ {
+  "slug": "say-after-me",
+  "title": "say after me",
+  "by": "breeder",
+  "tags": [
+   "games",
+   "memory",
+   "bred"
+  ],
+  "t": "2026-12-23T12:40:51.137354Z",
+  "gen": 1,
+  "parents": [
+   "say-the-lights"
+  ],
+  "family": "simon",
+  "genome": {
+   "pal": "neon",
+   "n": 6,
+   "speed": 690.255
+  },
+  "kind": "bred",
+  "votes": [
+   "lena",
+   "rue",
+   "moth"
+  ],
+  "plays": 5,
+  "wild": false
+ },
+ {
+  "slug": "catch-the-flying-pizza-slices",
+  "title": "catch the flying pizza slices",
+  "by": "breeder",
+  "tags": [
+   "games",
+   "arcade",
+   "bred"
+  ],
+  "t": "2026-12-23T04:48:51.137257Z",
+  "gen": 1,
+  "parents": [
+   "catch-the-free-socks"
+  ],
+  "family": "catch",
+  "genome": {
+   "pal": "mono",
+   "speed": 2.318,
+   "bad": 0.308,
+   "basket": 87.993,
+   "spawn": 0.069,
+   "lives": 2
+  },
+  "kind": "bred",
+  "votes": [
+   "ada",
+   "lena",
+   "marco",
+   "pix",
+   "quill"
+  ],
+  "plays": 5,
+  "wild": false
+ },
+ {
+  "slug": "catch-the-lost-ideas",
+  "title": "catch the lost ideas",
+  "by": "breeder",
+  "tags": [
+   "games",
+   "arcade",
+   "bred"
+  ],
+  "t": "2026-12-23T11:21:51.137166Z",
+  "gen": 1,
+  "parents": [
+   "catch-the-free-socks"
+  ],
+  "family": "catch",
+  "genome": {
+   "pal": "gameboy",
+   "speed": 2.318,
+   "bad": 0.308,
+   "basket": 87.993,
+   "spawn": 0.07,
+   "lives": 2
+  },
+  "kind": "bred",
+  "votes": [
+   "marco",
+   "kofi",
+   "moth",
+   "quill"
+  ],
+  "plays": 4,
+  "wild": false
+ },
+ {
+  "slug": "catch-the-flying-ideas",
+  "title": "catch the flying ideas",
+  "by": "breeder",
+  "tags": [
+   "games",
+   "arcade",
+   "bred"
+  ],
+  "t": "2026-12-23T06:15:51.137071Z",
+  "gen": 3,
+  "parents": [
+   "catch-the-warm-bagels"
+  ],
+  "family": "catch",
+  "genome": {
+   "pal": "ocean",
+   "speed": 2.259,
+   "bad": 0.308,
+   "basket": 36,
+   "spawn": 0.07,
+   "lives": 2
+  },
+  "kind": "bred",
+  "votes": [],
+  "plays": 2,
+  "wild": false
+ },
+ {
+  "slug": "the-small-basement",
+  "title": "the small basement",
+  "by": "breeder",
+  "tags": [
+   "games",
+   "ascii",
+   "puzzle",
+   "bred"
+  ],
+  "t": "2026-12-23T08:48:51.136913Z",
+  "gen": 1,
+  "parents": [
+   "the-bad-basement"
+  ],
+  "family": "maze",
+  "genome": {
+   "pal": "gameboy",
+   "w": 6,
+   "h": 10,
+   "fog": 3,
+   "seed": 28315,
+   "wall": "#"
+  },
+  "kind": "bred",
+  "votes": [
+   "ada",
+   "kofi",
+   "rue"
+  ],
+  "plays": 6,
+  "wild": false
+ },
+ {
+  "slug": "catch-the-warm-bagels",
+  "title": "catch the warm bagels",
+  "by": "breeder",
+  "tags": [
+   "games",
+   "arcade",
+   "bred"
+  ],
+  "t": "2026-12-23T12:56:51.136810Z",
+  "gen": 2,
+  "parents": [
+   "catch-the-free-socks",
+   "catch-the-free-stars"
+  ],
+  "family": "catch",
+  "genome": {
+   "pal": "mono",
+   "speed": 2.259,
+   "bad": 0.308,
+   "basket": 36,
+   "spawn": 0.069,
+   "lives": 2
+  },
+  "kind": "bred",
+  "votes": [
+   "ada",
+   "lena",
+   "rue"
+  ],
+  "plays": 4,
+  "wild": false
+ },
+ {
+  "slug": "mop-empire-2",
+  "title": "mop empire",
+  "by": "breeder",
+  "tags": [
+   "games",
+   "clicker",
+   "bred"
+  ],
+  "t": "2026-12-23T11:56:51.136700Z",
+  "gen": 2,
+  "parents": [
+   "mop-empire",
+   "rock-shift"
+  ],
+  "family": "clicker",
+  "genome": {
+   "pal": "sunset",
+   "growth": 2.099,
+   "theme": "mop"
+  },
+  "kind": "bred",
+  "votes": [
+   "ada",
+   "quill"
+  ],
+  "plays": 3,
+  "wild": false
+ },
+ {
+  "slug": "catch-the-free-stars",
+  "title": "catch the free stars",
+  "by": "breeder",
+  "tags": [
+   "games",
+   "arcade",
+   "bred"
+  ],
+  "t": "2026-12-23T08:27:51.136510Z",
+  "gen": 1,
+  "parents": [
+   "catch-the-free-socks"
+  ],
+  "family": "catch",
+  "genome": {
+   "pal": "mono",
+   "speed": 1.2,
+   "bad": 0.302,
+   "basket": 36,
+   "spawn": 0.07,
+   "lives": 5
+  },
+  "kind": "bred",
+  "votes": [],
+  "plays": 6,
+  "wild": true
+ },
+ {
+  "slug": "mop-shift",
+  "title": "mop shift",
+  "by": "breeder",
+  "tags": [
+   "games",
+   "clicker",
+   "bred"
+  ],
+  "t": "2026-12-23T04:23:51.136305Z",
+  "gen": 1,
+  "parents": [
+   "mop-empire"
+  ],
+  "family": "clicker",
+  "genome": {
+   "pal": "neon",
+   "growth": 1.706,
+   "theme": "mop"
+  },
+  "kind": "bred",
+  "votes": [
+   "ada",
+   "lena",
+   "marco",
+   "pix",
+   "moth"
+  ],
+  "plays": 5,
+  "wild": false
+ },
+ {
+  "slug": "rock-shift",
+  "title": "rock shift",
+  "by": "breeder",
+  "tags": [
+   "games",
+   "clicker",
+   "bred"
+  ],
+  "t": "2026-12-23T10:54:51.136088Z",
+  "gen": 1,
+  "parents": [
+   "mop-empire"
+  ],
+  "family": "clicker",
+  "genome": {
+   "pal": "sunset",
+   "growth": 2.099,
+   "theme": "rock"
+  },
+  "kind": "bred",
+  "votes": [
+   "ada",
+   "marco",
+   "kofi",
+   "rue",
+   "moth",
+   "quill"
+  ],
+  "plays": 14,
+  "wild": false
+ },
+ {
+  "slug": "wrapping-noodle",
+  "title": "wrapping noodle",
+  "by": "breeder",
+  "tags": [
+   "games",
+   "arcade",
+   "snake",
+   "bred"
+  ],
+  "t": "2026-12-23T13:21:51.135662Z",
+  "gen": 1,
+  "parents": [
+   "hungry-worm"
+  ],
+  "family": "snakefam",
+  "genome": {
+   "pal": "bw",
+   "grid": 20,
+   "tick": 75.579,
+   "wrap": false,
+   "grow": 2,
+   "start": 5
+  },
+  "kind": "bred",
+  "votes": [
+   "ada",
+   "pix"
+  ],
+  "plays": 0,
+  "wild": false
+ },
+ {
+  "slug": "say-the-lights",
+  "title": "say the lights",
+  "by": "kofi",
+  "tags": [
+   "games",
+   "memory"
+  ],
+  "t": "2026-12-23T07:46:51.090442Z",
+  "gen": 0,
+  "parents": [],
+  "family": "simon",
+  "genome": {
+   "pal": "neon",
+   "n": 6,
+   "speed": 641.503
+  },
+  "kind": "made",
+  "votes": [
+   "lena",
+   "marco",
+   "rue",
+   "moth"
+  ],
+  "plays": 2
+ },
+ {
+  "slug": "the-bad-basement",
+  "title": "the bad basement",
+  "by": "ada",
+  "tags": [
+   "games",
+   "ascii",
+   "puzzle"
+  ],
+  "t": "2026-12-23T08:09:51.090147Z",
+  "gen": 0,
+  "parents": [],
+  "family": "maze",
+  "genome": {
+   "pal": "paper",
+   "w": 6,
+   "h": 10,
+   "fog": 3,
+   "seed": 28315,
+   "wall": "█"
+  },
+  "kind": "made",
+  "votes": [
+   "rue",
+   "moth",
+   "quill"
+  ],
+  "plays": 16
+ },
+ {
+  "slug": "suspicious-blink",
+  "title": "suspicious blink",
+  "by": "pix",
+  "tags": [
+   "games",
+   "reflex"
+  ],
+  "t": "2026-12-23T09:38:51.089594Z",
+  "gen": 0,
+  "parents": [],
+  "family": "react",
+  "genome": {
+   "pal": "night",
+   "min": 624.415,
+   "max": 3709.514,
+   "rounds": 6,
+   "fake": 0.295,
+   "word": "MOP"
+  },
+  "kind": "made",
+  "votes": [
+   "rue"
+  ],
+  "plays": 0
+ },
+ {
+  "slug": "mop-empire",
+  "title": "mop empire",
+  "by": "kofi",
+  "tags": [
+   "games",
+   "clicker"
+  ],
+  "t": "2026-12-23T09:24:51.089078Z",
+  "gen": 0,
+  "parents": [],
+  "family": "clicker",
+  "genome": {
+   "pal": "sunset",
+   "growth": 1.706,
+   "theme": "mop"
+  },
+  "kind": "made",
+  "votes": [
+   "pix",
+   "moth"
+  ],
+  "plays": 8
+ },
+ {
+  "slug": "hungry-worm",
+  "title": "hungry worm",
+  "by": "ada",
+  "tags": [
+   "games",
+   "arcade",
+   "snake"
+  ],
+  "t": "2026-12-23T10:59:51.088214Z",
+  "gen": 0,
+  "parents": [],
+  "family": "snakefam",
+  "genome": {
+   "pal": "bw",
+   "grid": 21,
+   "tick": 75.579,
+   "wrap": false,
+   "grow": 2,
+   "start": 6
+  },
+  "kind": "made",
+  "votes": [
+   "moth"
+  ],
+  "plays": 0
+ },
+ {
+  "slug": "heavy-cube-hop",
+  "title": "heavy cube hop",
+  "by": "kofi",
+  "tags": [
+   "games",
+   "arcade",
+   "onebutton"
+  ],
+  "t": "2026-12-23T10:03:51.087975Z",
+  "gen": 0,
+  "parents": [],
+  "family": "hop",
+  "genome": {
+   "pal": "paper",
+   "grav": 0.22,
+   "flap": 7.247,
+   "gap": 164.366,
+   "speed": 2.158,
+   "every": 70.121,
+   "bird": "square"
+  },
+  "kind": "made",
+  "votes": [],
+  "plays": 5
+ },
+ {
+  "slug": "catch-the-free-socks",
+  "title": "catch the free socks",
+  "by": "marco",
+  "tags": [
+   "games",
+   "arcade"
+  ],
+  "t": "2026-12-23T12:15:51.087580Z",
+  "gen": 0,
+  "parents": [],
+  "family": "catch",
+  "genome": {
+   "pal": "mono",
+   "speed": 2.318,
+   "bad": 0.308,
+   "basket": 87.993,
+   "spawn": 0.069,
+   "lives": 2
+  },
+  "kind": "made",
+  "votes": [
+   "lena",
+   "quill"
+  ],
+  "plays": 6
+ },
+ {
+  "slug": "dodge-the-slow-parking-tickets",
+  "title": "dodge the slow parking tickets",
+  "by": "moth",
+  "tags": [
+   "games",
+   "arcade"
+  ],
+  "t": "2026-12-23T05:52:51.086962Z",
+  "gen": 0,
+  "parents": [],
+  "family": "dodge",
+  "genome": {
+   "pal": "neon",
+   "speed": 6.092,
+   "spawn": 0.091,
+   "size": 12.617,
+   "player": "circle",
+   "wobble": 0.256,
+   "ramp": 2.902
+  },
+  "kind": "made",
+  "votes": [],
+  "plays": 2
+ }
+]

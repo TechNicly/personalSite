@@ -1,0 +1,13 @@
+<canvas id=c style="display:block;width:100vw;height:100vh;touch-action:none"></canvas><script>
+const G=/*G*/{"pal": ["#0a0020", "#f0f0ff", "#00ffd5", "#ff2bd6"], "speed": 6.092, "spawn": 0.091, "size": 12.617, "player": "circle", "wobble": 0.256, "ramp": 2.902}/*G*/;
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches?.7:1;let px,rocks,t,dead,keys={};function reset(){px=W/2;rocks=[];t=0;dead=false}reset();
+addEventListener('keydown',e=>{keys[e.key]=1;if(dead&&(e.key==' '||e.key=='Enter'))reset()});addEventListener('keyup',e=>keys[e.key]=0);
+addEventListener('pointermove',e=>px=e.clientX);addEventListener('pointerdown',e=>{px=e.clientX;if(dead)reset()});
+function loop(){if(!dead){t++;if(keys.ArrowLeft)px-=7;if(keys.ArrowRight)px+=7;px=Math.max(10,Math.min(W-10,px));
+ if(Math.random()<G.spawn*(1+t*G.ramp/3000))rocks.push({x:Math.random()*W,y:-20,v:(G.speed+Math.random()*2+t*G.ramp/900)*R,s:G.size*(.6+Math.random()*.8),ph:Math.random()*6});
+ for(const r of rocks){r.y+=r.v;r.x+=Math.sin(t/20+r.ph)*G.wobble;if(Math.abs(r.x-px)<r.s/2+9&&Math.abs(r.y-(H-40))<r.s/2+9){dead=true;window.inbed&&inbed.score(Math.floor(t/6))}}rocks=rocks.filter(r=>r.y<H+30)}
+ g.fillStyle=G.pal[0];g.fillRect(0,0,W,H);g.fillStyle=G.pal[3];for(const r of rocks)g.fillRect(r.x-r.s/2,r.y-r.s/2,r.s,r.s);
+ g.fillStyle=G.pal[2];g.beginPath();if(G.player=='circle')g.arc(px,H-40,10,0,7);else if(G.player=='tri'){g.moveTo(px,H-52);g.lineTo(px-11,H-30);g.lineTo(px+11,H-30)}else g.rect(px-10,H-50,20,20);g.fill();
+ g.fillStyle=G.pal[1];g.font='15px monospace';g.fillText((dead?'dead. tap to retry · ':'drag or ← → · ')+'score '+Math.floor(t/6),12,24);requestAnimationFrame(loop)}loop();
+</script>

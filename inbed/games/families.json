@@ -1,0 +1,629 @@
+{
+"palettes": {
+"night": [
+"#0b0c0c",
+"#e8e8e6",
+"#5fbf8f",
+"#e23d93"
+],
+"paper": [
+"#f4f1ea",
+"#1a1a1a",
+"#3f8f6b",
+"#c0392b"
+],
+"bw": [
+"#000000",
+"#ffffff",
+"#ffffff",
+"#888888"
+],
+"neon": [
+"#0a0020",
+"#f0f0ff",
+"#00ffd5",
+"#ff2bd6"
+],
+"sunset": [
+"#2b1331",
+"#ffd5a8",
+"#ff7b54",
+"#ffb26b"
+],
+"gameboy": [
+"#0f380f",
+"#9bbc0f",
+"#8bac0f",
+"#306230"
+],
+"ocean": [
+"#061a2b",
+"#d8f3ff",
+"#3fd0ff",
+"#ff6b6b"
+],
+"mono": [
+"#f2f2f2",
+"#111111",
+"#111111",
+"#999999"
+]
+},
+"families": {
+"dodge": {
+"file": "families/dodge.html",
+"tags": [
+"arcade"
+],
+"params": {
+"pal": [
+"pal"
+],
+"speed": [
+"f",
+1.5,
+7
+],
+"spawn": [
+"f",
+0.015,
+0.12
+],
+"size": [
+"f",
+8,
+40
+],
+"player": [
+"c",
+"square",
+"circle",
+"tri"
+],
+"wobble": [
+"f",
+0,
+3
+],
+"ramp": [
+"f",
+0.3,
+3
+]
+},
+"adj": [
+"falling",
+"polite",
+"angry",
+"slow",
+"haunted",
+"tiny",
+"furious",
+"sleepy",
+"cursed",
+"municipal"
+],
+"noun": [
+"rocks",
+"bricks",
+"mail",
+"receipts",
+"parking tickets",
+"emails",
+"pianos",
+"regrets",
+"mops",
+"raindrops"
+],
+"fmt": "dodge the {adj} {noun}"
+},
+"catch": {
+"file": "families/catch.html",
+"tags": [
+"arcade"
+],
+"params": {
+"pal": [
+"pal"
+],
+"speed": [
+"f",
+1.2,
+5
+],
+"bad": [
+"f",
+0.1,
+0.6
+],
+"basket": [
+"f",
+36,
+130
+],
+"spawn": [
+"f",
+0.015,
+0.07
+],
+"lives": [
+"i",
+1,
+5
+]
+},
+"adj": [
+"warm",
+"free",
+"lost",
+"flying",
+"suspicious",
+"perfect",
+"stolen"
+],
+"noun": [
+"pizza slices",
+"coins",
+"stars",
+"bagels",
+"corndogs",
+"socks",
+"ideas"
+],
+"fmt": "catch the {adj} {noun}"
+},
+"hop": {
+"file": "families/hop.html",
+"tags": [
+"arcade",
+"onebutton"
+],
+"params": {
+"pal": [
+"pal"
+],
+"grav": [
+"f",
+0.18,
+0.6
+],
+"flap": [
+"f",
+4,
+9
+],
+"gap": [
+"f",
+95,
+220
+],
+"speed": [
+"f",
+1.4,
+4.2
+],
+"every": [
+"f",
+60,
+140
+],
+"bird": [
+"c",
+"square",
+"circle"
+]
+},
+"adj": [
+"heavy",
+"brave",
+"nervous",
+"lazy",
+"electric",
+"borrowed"
+],
+"noun": [
+"pigeon",
+"brick",
+"toaster",
+"janitor",
+"cube",
+"moth"
+],
+"fmt": "{adj} {noun} hop"
+},
+"snakefam": {
+"file": "families/snakefam.html",
+"tags": [
+"arcade",
+"snake"
+],
+"params": {
+"pal": [
+"pal"
+],
+"grid": [
+"i",
+10,
+24
+],
+"tick": [
+"f",
+70,
+200
+],
+"wrap": [
+"b"
+],
+"grow": [
+"i",
+1,
+4
+],
+"start": [
+"i",
+2,
+6
+]
+},
+"adj": [
+"long",
+"hungry",
+"polite",
+"fast",
+"wrapping",
+"tiny"
+],
+"noun": [
+"snake",
+"worm",
+"noodle",
+"train",
+"line",
+"cable"
+],
+"fmt": "{adj} {noun}"
+},
+"clicker": {
+"file": "families/clicker.html",
+"tags": [
+"clicker"
+],
+"params": {
+"pal": [
+"pal"
+],
+"growth": [
+"f",
+1.25,
+2.2
+],
+"theme": [
+"c",
+"mop",
+"pizza",
+"tower",
+"cat",
+"rock"
+]
+},
+"themes": {
+"mop": {
+"thing": "mop",
+"unit": "shine",
+"art": "   ||\n   ||\n  /||\\\n //||\\\\",
+"ups": [
+[
+"bucket",
+15,
+"c",
+1
+],
+[
+"roomba",
+60,
+"a",
+2
+],
+[
+"second janitor",
+400,
+"a",
+10
+],
+[
+"golden mop",
+2500,
+"m",
+2
+]
+]
+},
+"pizza": {
+"thing": "pizza",
+"unit": "slices",
+"art": "  _____\n /o  o \\\n/ o  o  \\\n\\_______/",
+"ups": [
+[
+"more cheese",
+15,
+"c",
+1
+],
+[
+"pizza oven",
+80,
+"a",
+2
+],
+[
+"delivery guy",
+500,
+"a",
+12
+],
+[
+"second oven",
+3000,
+"m",
+2
+]
+]
+},
+"tower": {
+"thing": "tower",
+"unit": "floors",
+"art": "  /\\\n |[]|\n |[]|\n |[]|\n_|__|_",
+"ups": [
+[
+"crane",
+20,
+"c",
+1
+],
+[
+"intern",
+90,
+"a",
+2
+],
+[
+"union crew",
+600,
+"a",
+15
+],
+[
+"permit",
+4000,
+"m",
+2
+]
+]
+},
+"cat": {
+"thing": "cat",
+"unit": "purrs",
+"art": " /\\_/\\\n( o.o )\n > ^ <",
+"ups": [
+[
+"chin scratch",
+12,
+"c",
+1
+],
+[
+"laser pointer",
+70,
+"a",
+2
+],
+[
+"second cat",
+450,
+"a",
+11
+],
+[
+"catnip",
+3000,
+"m",
+2
+]
+]
+},
+"rock": {
+"thing": "rock",
+"unit": "rock",
+"art": "   ____\n  /    \\\n /      \\\n \\______/",
+"ups": [
+[
+"another rock",
+10,
+"c",
+1
+],
+[
+"pebble farm",
+50,
+"a",
+1
+],
+[
+"quarry",
+350,
+"a",
+8
+],
+[
+"geology degree",
+2600,
+"m",
+2
+]
+]
+}
+},
+"adj": [
+"idle",
+"infinite",
+"quiet",
+"unreasonable",
+"small"
+],
+"noun": [
+"clicker",
+"empire",
+"grind",
+"business",
+"shift"
+],
+"fmt": "{thing} {noun}"
+},
+"react": {
+"file": "families/react.html",
+"tags": [
+"reflex"
+],
+"params": {
+"pal": [
+"pal"
+],
+"min": [
+"f",
+400,
+1500
+],
+"max": [
+"f",
+1600,
+4500
+],
+"rounds": [
+"i",
+3,
+8
+],
+"fake": [
+"f",
+0,
+0.35
+],
+"word": [
+"c",
+"NOW",
+"GO",
+"TAP",
+"YES",
+"JUMP",
+"MOP"
+]
+},
+"adj": [
+"honest",
+"rude",
+"quick",
+"suspicious",
+"slow",
+"nervous"
+],
+"noun": [
+"reflex test",
+"traffic light",
+"quick draw",
+"blink",
+"flinch"
+],
+"fmt": "{adj} {noun}"
+},
+"maze": {
+"file": "families/maze.html",
+"tags": [
+"ascii",
+"puzzle"
+],
+"params": {
+"pal": [
+"pal"
+],
+"w": [
+"i",
+6,
+14
+],
+"h": [
+"i",
+5,
+11
+],
+"fog": [
+"i",
+0,
+6
+],
+"seed": [
+"i",
+1,
+99999
+],
+"wall": [
+"c",
+"#",
+"█",
+"%",
+"@",
+"+"
+]
+},
+"adj": [
+"small",
+"foggy",
+"bad",
+"ascii",
+"endless",
+"office"
+],
+"noun": [
+"maze",
+"basement",
+"parking garage",
+"labyrinth",
+"hallway"
+],
+"fmt": "the {adj} {noun}"
+},
+"simon": {
+"file": "families/simon.html",
+"tags": [
+"memory"
+],
+"params": {
+"pal": [
+"pal"
+],
+"n": [
+"i",
+3,
+6
+],
+"speed": [
+"f",
+300,
+800
+]
+},
+"adj": [
+"say",
+"repeat",
+"echo",
+"copy"
+],
+"noun": [
+"after me",
+"the pads",
+"the lights",
+"the janitor"
+],
+"fmt": "{adj} {noun}"
+}
+}
+}

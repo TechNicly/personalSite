@@ -1,0 +1,11 @@
+<div style="text-align:center;padding:14px;font-size:14px;user-select:none;min-height:100vh" id=w><p id=m style="margin:4px 0 14px">watch, then repeat · keys 1–<span id=k></span></p><div id=g style="display:grid;gap:10px;max-width:280px;margin:0 auto"></div><p id=s style="margin-top:14px">tap any pad to start</p></div><script>
+const G=/*G*/{"pal": ["#0a0020", "#f0f0ff", "#00ffd5", "#ff2bd6"], "n": 6, "speed": 641.503, "colors": ["#e23d93", "#5fbf8f", "#4a6cf0", "#e8b10c", "#9b59b6", "#e67e22"]}/*G*/;
+const $=i=>document.getElementById(i);document.body.style.background=G.pal[0];$('w').style.color=G.pal[1];$('k').textContent=G.n;
+const g=$('g');g.style.gridTemplateColumns='repeat('+(G.n>4?3:2)+',1fr)';const P=[];for(let i=0;i<G.n;i++){const b=document.createElement('button');b.setAttribute('aria-label','pad '+(i+1));b.style.cssText='height:96px;border:0;border-radius:18px;cursor:pointer;opacity:.35;transition:opacity .1s;background:'+G.colors[i%G.colors.length];b.onclick=()=>press(i);g.appendChild(b);P.push(b)}
+let seq=[],pos=0,busy=false,on=false;const sp=matchMedia('(prefers-reduced-motion: reduce)').matches?G.speed*1.4:G.speed;
+const flash=(i,d)=>new Promise(r=>{P[i].style.opacity=1;setTimeout(()=>{P[i].style.opacity=.35;setTimeout(r,d*.35)},d*.65)});
+async function play(){busy=true;for(const i of seq)await flash(i,sp);busy=false;pos=0}
+function next(){seq.push(Math.random()*G.n|0);$('s').textContent='round '+seq.length;setTimeout(play,400)}
+function press(i){if(busy)return;if(!on){on=true;seq=[];next();return}flash(i,180);if(i!==seq[pos]){$('s').textContent='wrong. you reached round '+seq.length+'. tap to restart';window.inbed&&inbed.score(seq.length-1);on=false;return}pos++;if(pos==seq.length)next()}
+addEventListener('keydown',e=>{const i=+e.key-1;if(i>=0&&i<G.n)press(i)});
+</script>

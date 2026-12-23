@@ -268,7 +268,7 @@ input[type=datetime-local]{margin-top:.5rem;padding:.6rem .8rem;border:1px solid
   <div class="note"><p><b>Welcome to inbed.</b> Post real things: photos, writing, debates, little games. Upvotes earn points from a small monthly pool that slows down over time. No ads, no algorithm, nothing for sale.</p><p>Something wrong? Post about it. Complaints and suggestions are built in by design, and the community votes on the rules.</p><p class="meta">Help keep the server on: Venmo <b>@technicly</b> · PayPal <b>nicolascam123@icloud.com</b>. Support is a gift, not a purchase.</p></div>
   <div id="feedlist"></div>
  </div>
- <div class="lucky"><div class="luckym" id="luckym" hidden><button data-lucky="post">Random post</button><button data-lucky="tag">Random section</button><button data-lucky="game">Random game</button><button data-openmaker>Make a game</button></div><button id="luckyb" class="luckyb" aria-label="Feeling lucky" aria-expanded="false" aria-controls="luckym">[?]</button></div>
+ <div class="lucky"><div class="luckym" id="luckym" hidden><button data-lucky="post">Random post</button><button data-lucky="tag">Random section</button><button data-lucky="game">Random game</button><button data-openmaker>Make a game</button><button data-breed>Breed a new game</button></div><button id="luckyb" class="luckyb" aria-label="Feeling lucky" aria-expanded="false" aria-controls="luckym">[?]</button></div>
  <aside class="rail">
   <div class="panel"><h3>This month</h3><div id="side-stats"></div></div>
   <div class="panel"><h3>How points work</h3><p class="meta">A small pool of points is made each month and split by upvotes. Each person earns by the square root of their upvotes, so 100 upvotes pays 10x, not 100x. One person, one phone, and a cap per person. The pool slows down on a curve the community votes on.</p><p class="meta" style="margin:0"><a href="#how">How it works →</a></p></div>
@@ -336,6 +336,7 @@ input[type=datetime-local]{margin-top:.5rem;padding:.6rem .8rem;border:1px solid
   <li><b>The community sets the curve.</b> Everyone votes on how fast the pool slows down. A steward approves the change, and both go on the ledger.</li>
   <li><b>No accounts.</b> Post under any name. Set a password on a post to claim it: then you can edit or delete it, and it earns points. Leave the password empty and the post belongs to no one. Sign in with Google is coming as an option.</li>
   <li><b>SUS.</b> Everyone gets a public 0–100 meter with reasons: missing capture data on photos you say you took, images too smooth for a real camera, the same picture under two names, posts in lockstep, closed upvote loops, copycat voting. Screenshots, memes and AI images are fine when they're labeled. At 60 you go to the SUS jail: like an HvH server, a place for the crazies to play among themselves, not a punishment.</li>
+  <li><b>The breeder.</b> A small evolution engine, not a chatbot. Many games are a family plus a genome: speed, gravity, colors, rules. New games are bred from the ones with the most upvotes and plays, so they tend to get better. One time in five it breeds from a weak parent or mutates wildly on purpose, so some come out worse. Anyone can press Breed on #games.</li>
   <li><b>Global scoreboards.</b> Every game can post scores to a worldwide top 10. Scores are honor-system for now: a determined cheater can fake one.</li>
   <li><b>Trust.</b> Starts with founding members and flows along upvotes. It scales your say; it never punishes. New accounts reach full say over 90 days.</li>
   <li><b>Turnstile.</b> If your SUS meter passes 30, a quick human check appears before you post or vote. It switches off once you're mostly cleared.</li>
@@ -482,11 +483,11 @@ function postCard(p,flagged){const mine=p.votes.includes(S.me);const sus=flagged
  const capline=p.cap&&p.type!=='writing'&&p.type!=='code'?`<div class="capmeta">${capBadge(p.cap,p.kind)} ${KINDS[p.kind]?'':E([p.cap.time,p.cap.device,p.cap.place].filter(Boolean).join(' · '))}</div>`:'';
  const tagline=(p.tags||[]).length?`<div class="tags">${p.tags.map(t=>`<a class="ht" href="#feed" data-tag="${E(t)}">#${E(t)}</a>`).join(' ')}</div>`:'';
  const remixline=p.remix?`<div class="capmeta">remix of @${E(p.remix)}</div>`:'';
- return `<article class="post" data-id="${p.id}">${head}${body}<div class="pa">${vote('data-up',p.id,mine,(p.base||0)+p.votes.length,'Upvote')}${p.type==='code'?`<button class="remix" data-remix="${p.id}">Remix</button>`:''}${p.claim?`<button class="linkbtn" data-claim="${p.id}">edit</button>`:''}${p.tag?`<span class="chip">with ${E(p.tag.who)} · ${Math.round(p.tag.share*100)}%</span>`:''}<button class="flag" data-flag="${E(p.by)}">Flag as SUS</button></div>${p.type==='writing'?'':`<div class="cap"><b>${E(p.by)}</b>${M(p.text)}</div>`}${remixline}${tagline}${capline}<div style="height:6px"></div></article>`}
+ return `<article class="post" data-id="${p.id}">${head}${body}<div class="pa">${vote('data-up',p.id,mine,(p.base||0)+p.votes.length,'Upvote')}${p.type==='code'?`<button class="remix" data-remix="${p.id}">Remix</button>`:''}${p.claim?`<button class="linkbtn" data-claim="${p.id}">edit</button>`:''}${p.tag?`<span class="chip">with ${E(p.tag.who)} · ${Math.round(p.tag.share*100)}%</span>`:''}<button class="flag" data-flag="${E(p.by)}">Flag as SUS</button></div>${p.type==='writing'?'':`<div class="cap"><b>${E(p.by)}</b>${M(p.text)}</div>`}${remixline}${bredLine(p)}${tagline}${capline}<div style="height:6px"></div></article>`}
 function renderLedger(){const rows=[...S.ledger].reverse();$('#ledger').innerHTML='<tr><th>#</th><th>When</th><th>What</th><th>Who</th><th class="num">Points</th><th>Hash</th></tr>'+(rows.map(r=>`<tr><td>${r.n}</td><td>${E(new Date(r.t).toLocaleString([], {dateStyle:'short',timeStyle:'short'}))}</td><td>${E(r.what)}</td><td>${E(r.who)}</td><td class="num">${r.amt==null?'':r.amt.toFixed(2)}</td><td><code title="${E(r.h||'')}">${E((r.h||'…').slice(0,8))}</code></td></tr>`).join('')||'<tr><td colspan="6">No entries yet. Post or upvote something.</td></tr>');}
 function render(){const{P,V,fin,held,m,esc,TR}=payouts();const IND=independence(TR);const SS=susScores();const flagged=new Set(Object.keys(SS).filter(k=>SS[k].score>=HOLD));
  $('#who').textContent=`You're "${S.me}".`;
- {const list=[...S.posts].filter(p=>(live(p)||p.by===S.me)&&!flagged.has(p.by)&&(!TAG||(p.tags||[]).includes(TAG))).sort((a,b)=>b.t-a.t);$('#feedlist').innerHTML=(TAG==='games'?'<div class="makecard"><div><b>Make a game</b><span class="meta">Start from a template or remix any game below. It runs walled off: no internet, no access to your account.</span></div><button class="btn acc" data-openmaker>Make a game</button></div>':'')+(list.map(p=>postCard(p,flagged)).join('')||'<p class="meta" style="text-align:center">Nothing here yet.</p>')}activateFX($('#feedlist'));renderTagbar();observePosts();
+ {const list=[...S.posts].filter(p=>(live(p)||p.by===S.me)&&!flagged.has(p.by)&&(!TAG||(p.tags||[]).includes(TAG))).sort((a,b)=>b.t-a.t);$('#feedlist').innerHTML=(TAG==='games'?'<div class="makecard"><div><b>Make a game</b><span class="meta">Start from a template or remix any game below. It runs walled off: no internet, no access to your account.</span></div><div class="row"><button class="btn acc" data-openmaker>Make a game</button><button class="btn ghost" data-breed>Breed one</button></div></div>':'')+(list.map(p=>postCard(p,flagged)).join('')||'<p class="meta" style="text-align:center">Nothing here yet.</p>')}activateFX($('#feedlist'));renderTagbar();observePosts();
  if(lastPop){const b=document.querySelector(`[data-${lastPop[0]}="${lastPop[1]}"]`);if(b&&!reduced){b.classList.add('pop');if(lastPop[2]){const r=b.getBoundingClientRect(),f=document.createElement('span');f.className='plus1';f.textContent='+1';f.style.left=(r.left+r.width/2-8+scrollX)+'px';f.style.top=(r.top-6+scrollY)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),850)}}lastPop=null}
  const tot=Object.values(fin).reduce((a,b)=>a+b,0);
  $('#side-stats').innerHTML=`<div class="stat"><span>Pool</span><b>${pt(P)}</b></div><div class="stat"><span>Your share</span><b>${pt(fin[S.me])}</b></div><div class="stat"><span>Paid out</span><b>${pt(tot)}</b></div><div class="stat"><span>Held (SUS)</span><b>${Object.keys(held).length}</b></div>`;
@@ -586,7 +587,7 @@ async function loadJanitorArt(){for(const d of DAYS){try{const e=await getDay(d)
 const CSP=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">`;
 const CODE_MAX=32768;
 const codeDoc=code=>`<!doctype html><html><head><meta charset="utf-8">${CSP}<meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;background:#0b0c0c;color:#e8e8e6;font-family:ui-monospace,Menlo,monospace;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}button{-webkit-appearance:none;appearance:none}</style><script>document.addEventListener('touchmove',function(e){if(!(e.target.closest&&e.target.closest('textarea,input,[data-scroll]')))e.preventDefault()},{passive:false});document.addEventListener('gesturestart',function(e){e.preventDefault()});window.inbed={score:function(n){n=+n;if(isFinite(n))parent.postMessage({inbed:'score',score:n},'*')}};<\/script></head><body>${code}</body></html>`;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;const p=S.posts.find(x=>x.id===+b.dataset.play);if(!p)return;const box=b.closest('.codebox');const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.setAttribute('title',p.text||'A game');f.setAttribute('referrerpolicy','no-referrer');f.srcdoc=codeDoc(gameCode(p));box.innerHTML='';box.appendChild(f);showBoard(p,box);f.focus();setTimeout(()=>f.focus(),300)});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-play]');if(!b)return;const p=S.posts.find(x=>x.id===+b.dataset.play);if(!p)return;b.disabled=true;await ensureCode(p);p.plays=(p.plays||0)+1;save('inbed-state1',S);const box=b.closest('.codebox');const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.setAttribute('title',p.text||'A game');f.setAttribute('referrerpolicy','no-referrer');f.srcdoc=codeDoc(gameCode(p));box.innerHTML='';box.appendChild(f);showBoard(p,box);f.focus();setTimeout(()=>f.focus(),300)});
 const SNAKE=`<canvas id=c width=320 height=320 style="display:block;margin:10px auto 0;max-width:100%;touch-action:none"></canvas><p id=s style="text-align:center;margin:8px;font-size:13px">score 0 · arrows or swipe</p><script>
 const c=document.getElementById('c'),g=c.getContext('2d'),N=16,Z=20;let sn,d,nd,f,sc,dead;
 function food(){do{f=[Math.random()*N|0,Math.random()*N|0]}while(sn.some(p=>p[0]==f[0]&&p[1]==f[1]))}
@@ -639,16 +640,16 @@ if(!S.nicSeeded){if(!S.people.nic)S.people.nic={phone:'verified',joined:Date.now
 
 {const T={'ASCII dungeon':'room','ASCII breakout':'breakout','particle toy':'particles','color match':'colormatch','1-bit pong':'pong','tiny falling blocks':'blocks','a button you have to press':'runaway','WAIT SIMULATOR':'wait','mop clicker':'mop','Snake.':'snake'};
  for(const p of S.posts)if(p.type==='code'&&!p.g&&p.by!==S.me){for(const k in T)if(p.text.startsWith(k)){p.g=T[k];break}}}
-const gameCode=p=>(p.g&&GAMES[p.g])||p.code;
+let gameCode=p=>(p.g&&GAMES[p.g])||p.code;
 const djb=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)};
-const gameSlug=p=>p.g?'g-'+p.g:'u-'+djb(p.code||'');
+let gameSlug=p=>p.g?'g-'+p.g:'u-'+djb(p.code||'');
 // ---- global scoreboards: games call inbed.score(n); the page posts it to /api/scores ----
 const SCORE_API='/api/scores';const BEST={};let lastPost=0;
 const myName=()=>{try{return localStorage.getItem('inbed-name')||''}catch(e){return''}};
 const setName=n=>{try{localStorage.setItem('inbed-name',n)}catch(e){}};
 const localTop=slug=>{const all=load('inbed-scores',{});return (all[slug]||[]).sort((a,b)=>b.score-a.score).slice(0,10)};
 const localAdd=(slug,name,score)=>{const all=load('inbed-scores',{});(all[slug]=all[slug]||[]).push({name,score,at:new Date().toISOString()});all[slug]=all[slug].sort((a,b)=>b.score-a.score).slice(0,50);save('inbed-scores',all)};
-function boardHTML(rows,slug,offline){const nm=myName()||'anon';return `<div class="bhead"><b>Top scores</b><span class="meta">${offline?'saved on this device':'everyone, worldwide'}</span></div>${rows.length?`<ol class="brows">${rows.map(r=>`<li><span>${E(r.name)}</span><b>${E(+(+r.score).toFixed(1))}</b></li>`).join('')}</ol>`:'<p class="meta" style="margin:.3rem 0">No scores yet. Be the first.</p>'}<div class="meta bname">Playing as <b>${E(nm)}</b> · <button type="button" class="linkbtn" data-rename="${E(slug)}">change</button></div>`}
+function boardHTML(rows,slug,offline){rows=Array.isArray(rows)?rows:[];const nm=myName()||'anon';return `<div class="bhead"><b>Top scores</b><span class="meta">${offline?'saved on this device':'everyone, worldwide'}</span></div>${rows.length?`<ol class="brows">${rows.map(r=>`<li><span>${E(r.name)}</span><b>${E(+(+r.score).toFixed(1))}</b></li>`).join('')}</ol>`:'<p class="meta" style="margin:.3rem 0">No scores yet. Be the first.</p>'}<div class="meta bname">Playing as <b>${E(nm)}</b> · <button type="button" class="linkbtn" data-rename="${E(slug)}">change</button></div>`}
 async function fetchTop(slug){try{const r=await fetch(SCORE_API+'?game='+encodeURIComponent(slug));if(!r.ok)throw 0;return {rows:await r.json(),offline:false}}catch(e){return {rows:localTop(slug),offline:true}}}
 async function showBoard(p,box){const slug=gameSlug(p);let b=box.parentElement.querySelector(`.board[data-slug="${slug}"]`);if(!b){b=document.createElement('div');b.className='board';b.dataset.slug=slug;box.after(b)}b.innerHTML='<p class="meta">Loading scores…</p>';const {rows,offline}=await fetchTop(slug);b.innerHTML=boardHTML(rows,slug,offline)}
 addEventListener('message',async e=>{const d=e.data;if(!d||d.inbed!=='score')return;const fr=[...document.querySelectorAll('.codebox iframe')].find(f=>f.contentWindow===e.source);if(!fr)return;
@@ -676,6 +677,32 @@ function jailStats(){const SS=susScores();const jailed=new Set(Object.keys(SS).f
 function renderJail(){const {jailed,SS,pts}=jailStats();const flagged=jailed;
  $('#jailboard').innerHTML=[...jailed].length?[...jailed].sort((a,b)=>(pts[b]||0)-(pts[a]||0)).map(k=>`<div class="stat"><span>${E(k)} <span class="meta">SUS ${SS[k].score}</span></span><b>${(pts[k]||0).toFixed(2)} jail pts</b></div>`).join(''):'<p class="meta">The jail is empty. Everyone is behaving.</p>';
  $('#jaillist').innerHTML=S.posts.filter(p=>jailed.has(p.by)&&live(p)).sort((a,b)=>b.t-a.t).map(p=>postCard(p,flagged)).join('')||'';activateFX($('#jaillist'))}
+// ---- games from files (inbed/games/index.json) + the breeder ----
+const GDIR='/inbed/games/';const CODE={};let FAMS=null;
+gameCode=p=>(p.slug&&CODE[p.slug])||(p.g&&GAMES[p.g])||p.code;
+gameSlug=p=>p.slug?'f-'+p.slug:p.g?'g-'+p.g:'u-'+djb(p.code||'');
+async function ensureCode(p){if(p.src&&!CODE[p.slug]){try{const r=await fetch(p.src);if(!r.ok)throw 0;CODE[p.slug]=await r.text()}catch(e){CODE[p.slug]='<p style="padding:2rem;text-align:center">This game could not load. Try again in a moment.</p>'}}return gameCode(p)}
+async function loadGames(){try{const ix=await fetch(GDIR+'index.json').then(r=>r.json());let added=0;
+ for(const e of ix){if(S.posts.some(p=>p.slug===e.slug))continue;if(!S.people[e.by])S.people[e.by]={phone:e.by==='breeder'?'none':'verified',joined:Date.now()-(e.by==='breeder'?400:120+Math.random()*200)*864e5};
+  S.posts.push({id:S.nextId++,type:'code',by:e.by,text:e.title,tags:e.tags,votes:(e.votes||[]).filter(v=>S.people[v]),t:Date.parse(e.t)||Date.now(),slug:e.slug,src:GDIR+e.slug+'.html',gen:e.gen,parents:e.parents,family:e.family,genome:e.genome,kind:e.kind,plays:e.plays||0});added++}
+ if(added){save('inbed-state1',S);render()}}catch(err){}}
+async function fams(){if(!FAMS)FAMS=await fetch(GDIR+'families.json').then(r=>r.json());return FAMS}
+const famTpl={};async function tpl(fam){const F=(await fams()).families[fam];if(!famTpl[fam])famTpl[fam]=await fetch(GDIR+F.file).then(r=>r.text());return famTpl[fam]}
+function fit(p){return 1+p.votes.length+0.2*(p.plays||0)}
+function pickBy(pool,weak){const w=pool.map(p=>weak?1/fit(p):fit(p));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0)return pool[i]}return pool[pool.length-1]}
+function mutateG(g,fam,F,PAL,temp){g={...g};for(const[k,s]of Object.entries(F.params)){if(Math.random()>Math.min(1,.35*temp))continue;const t=s[0];
+ if(t==='f')g[k]=+Math.min(s[2],Math.max(s[1],g[k]*Math.exp((Math.random()*2-1)*.45*temp))).toFixed(3);else if(t==='i')g[k]=Math.round(Math.min(s[2],Math.max(s[1],g[k]+(Math.random()*2-1)*2*temp)));else if(t==='b')g[k]=!g[k];else if(t==='c')g[k]=s[1+Math.floor(Math.random()*(s.length-1))];else if(t==='pal'){const ks=Object.keys(PAL);g[k]=ks[Math.random()*ks.length|0]}}return g}
+async function breedOne(){const FJ=await fams();const pool=S.posts.filter(p=>p.genome&&p.family&&FJ.families[p.family]);if(!pool.length)return null;
+ const wild=Math.random()<.2,a=pickBy(pool,wild),F=FJ.families[a.family];let g={...a.genome};const parents=[a.slug||a.id];
+ const same=pool.filter(p=>p.family===a.family&&p!==a);if(same.length&&Math.random()<.25){const b=pickBy(same,false);for(const k in g)if(Math.random()<.5&&k in b.genome)g[k]=b.genome[k];parents.push(b.slug||b.id)}
+ g=mutateG(g,a.family,F,FJ.palettes,wild?3:1);const G={...g,pal:FJ.palettes[g.pal]};delete G.theme;if(a.family==='clicker')Object.assign(G,F.themes[g.theme]);
+ const T=await tpl(a.family),mm=T.match(/\/\*G\*\/([\s\S]*?)\/\*G\*\//);const GG=Object.assign(JSON.parse(mm[1]),G);const code=T.slice(0,mm.index)+'/*G*/'+JSON.stringify(GG).replace(/<\//g,'<\\/')+'/*G*/'+T.slice(mm.index+mm[0].length);
+ const d={adj:F.adj[Math.random()*F.adj.length|0],noun:F.noun[Math.random()*F.noun.length|0],thing:a.family==='clicker'?F.themes[g.theme].thing:''};const title=F.fmt.replace(/\{(\w+)\}/g,(_,k)=>d[k]);
+ const gen=1+Math.max(...parents.map(s=>(S.posts.find(p=>(p.slug||p.id)===s)||{gen:0}).gen||0));
+ const nm=myName()||S.me;if(!S.people[nm])S.people[nm]={phone:'unverified',joined:Date.now()};
+ const p={id:S.nextId++,type:'code',by:nm,text:title,code,tags:['games',...F.tags,'bred'],votes:[],t:Date.now(),gen,parents,family:a.family,genome:g,kind:'bred',wild};S.posts.push(p);log(wild?'game bred (wild)':'game bred',nm);return p}
+document.addEventListener('click',async e=>{if(!e.target.closest('[data-breed]'))return;const m=$('#luckym');if(m)m.hidden=true;const p=await breedOne();if(!p)return;TAG='games';commit();setTimeout(()=>{show('feed');requestAnimationFrame(()=>goTo(p.id,true))},200)});
+function bredLine(p){if(!p.gen)return'';const names=(p.parents||[]).map(s=>{const q=S.posts.find(x=>(x.slug||x.id)===s);return q?q.text:String(s)}).slice(0,2);return `<div class="capmeta">bred · gen ${p.gen}${p.wild?' · wild mutation':''}${names.length?' · from "'+E(names.join('" × "'))+'"':''}</div>`}
 let TAG=null;const SEEN=new Set();
 function tagStats(){const SS=susScores(),TR=trustScores(),VW=weights(SS,TR),now=Date.now(),wk=7*864e5,m={};
  for(const p of S.posts){if(!live(p)||now-p.t>wk||(SS[p.by]&&SS[p.by].score>=HOLD))continue;const w=1+p.votes.reduce((s,v)=>s+(VW[v]||0),0);for(const t of p.tags||[])m[t]=(m[t]||0)+w}
@@ -707,7 +734,7 @@ function openMaker({code,title='',remix=null,tpl=null}={}){mkRemix=remix;$('#mkc
  document.querySelectorAll('[data-tpl]').forEach(b=>b.setAttribute('aria-pressed',!code&&b.dataset.tpl===(tpl||'clicker')));show('make');mkRun()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tpl]');if(t){if($('#mkcode').value.trim()&&!t.dataset.confirmed&&$('#mkcode').dataset.dirty==='1'&&!confirm('Replace your code with this template?'))return;$('#mkcode').dataset.dirty='0';openMaker({tpl:t.dataset.tpl,title:$('#mktitle').value,remix:mkRemix});return}
  if(e.target.closest('[data-openmaker]')){openMaker();return}
- const r=e.target.closest('[data-remix]');if(r){const p=S.posts.find(x=>x.id===+r.dataset.remix);if(p)openMaker({code:gameCode(p),title:'',remix:p.by===S.me?null:p.by});return}
+ const r=e.target.closest('[data-remix]');if(r){const p=S.posts.find(x=>x.id===+r.dataset.remix);if(p)ensureCode(p).then(()=>openMaker({code:gameCode(p),title:'',remix:p.by===S.me?null:p.by}));return}
  if(e.target.closest('#mkrun')){mkRun();return}
  const tab=e.target.closest('[data-mk]');if(tab){document.querySelectorAll('[data-mk]').forEach(b=>b.setAttribute('aria-pressed',b===tab));$('.mk-split').dataset.tab=tab.dataset.mk;if(tab.dataset.mk==='play')mkRun();return}
  if(e.target.closest('#mkpost'))guarded('post',mkPost)});
@@ -789,10 +816,11 @@ document.addEventListener('click',async e=>{
   o.innerHTML=`We secretly changed entry #${copy[i].n} in a copy ("who" → "${E(copy[i].who)}"). <b style="color:var(--fail)">Caught at entry #${r.at}:</b> ${E(r.why)}. Your real ledger wasn't touched.`}
 });
 try{$('#pname').value=myName()}catch(e){}
-loadJanitor();
+loadJanitor();loadGames();
 analyze().then(()=>{render();scr();const pr=payouts();const stamp=new Date().toDateString();if(load('inbed-snap','')!==stamp){for(const k in pr.fin)if(pr.fin[k]>0)log('month so far',k,pr.fin[k]);save('inbed-snap',stamp);commit()}});
 show(location.hash.slice(1)||'feed');
 setInterval(()=>{if(S.posts.some(p=>p.t<=Date.now()&&p.t>Date.now()-20000))render()},10000);
+window.__inbed={get S(){return S},render:()=>render(),set tag(t){TAG=t}};
 setInterval(()=>pushLine(`[${new Date().toLocaleTimeString()}] heartbeat · ledger ${S.ledger.length} entries · pool ${pool(monthIdx()).toFixed(1)} pts`),6000);
 }
 </script>
