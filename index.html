@@ -40,6 +40,7 @@ h3{font-size:18px;font-weight:800;margin:1.6rem 0 .6rem}
 .toc a:hover,.toc a:focus-visible{color:var(--hot)}
 article{border-top:2px solid var(--ink);padding-top:1.4rem;margin-top:3.5rem}
 article{position:relative}@media(max-width:760px){.cite{position:static;max-width:none;text-align:left;margin-bottom:.4rem}}
+.test{border:2px solid var(--ink);padding:1rem;margin:1.4rem 0}.test h4{font:800 16px Archivo,system-ui,sans-serif;margin:0 0 .5rem}.test summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.test ol{padding-left:1.2rem}
 .uline{font-size:13px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.45rem 0;margin:0 0 1rem}.uline b{margin-right:.5rem}
 .cite{position:absolute;top:1.4rem;right:0;font-size:11px;color:var(--soft);text-align:right;max-width:48%;line-height:1.35}.cite b{color:var(--ink)}
 article .num{font-size:13px;color:var(--hot);font-weight:700}
@@ -248,7 +249,17 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <p>At the end of the day, the Coriolis effect is almost like momentum. Stuff that's moving can make things accelerate weirdly.</p>
 <div class="unc" style="margin-bottom:1rem"><p>That's exactly it. A moving thing keeps its momentum and goes straight. If the ground under it is spinning, like the Earth, the straight path looks curved from the ground. That's why hurricanes spin, and why long-range artillery has to aim off to one side.</p></div>
 <div class="unc"><p>Same with imaginary numbers. They sound fake, but engineers use them every day to describe anything that spins or vibrates: AC power, motors, a car's suspension.</p></div>
-<div class="todo">Nicolas: projectiles, momentum, collisions, rotation, and a wireframe sim.</div>
+<p>Momentum is one of the most important ideas in this whole book.</p>
+<div class="test unc"><h4>Test yourself: the Titanic</h4>
+<p>How much energy could the Titanic have dumped into that iceberg? Use momentum and energy.</p>
+<p>Givens: the ship had a mass of about 52,000 tonnes and was moving at about 21 knots (10.8 m/s).</p>
+<details><summary>Show the answer</summary>
+<ol><li>Units first: 52,000 tonnes = 52,000,000 kg.</li>
+<li>Momentum: p = m·v = 52,000,000 × 10.8 ≈ 5.6 × 10⁸ kg·m/s.</li>
+<li>Energy of motion: E = ½·m·v² = ½ × 52,000,000 × 10.8² ≈ 3 × 10⁹ J, about 3 gigajoules. That's roughly 0.7 tons of TNT.</li>
+<li>The iceberg was far heavier than the ship, so in a head-on hit almost all of that energy would have gone into crushing steel. She hit it a glancing blow, so only part of it did, but even a fraction was enough to open the hull.</li></ol>
+</details></div>
+<div class="todo">Nicolas: projectiles, momentum, collisions, rotation, a wireframe sim, and more tests. Every chapter gets its own unit test.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
