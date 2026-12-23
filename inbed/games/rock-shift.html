@@ -6,5 +6,5 @@ function ui(){$('s').textContent=Math.floor(n).toLocaleString();$('pc').textCont
 function hit(){n+=per;if(!R){$('th').style.transform='rotate(-8deg) scale(1.05)';setTimeout(()=>$('th').style.transform='',80)}ui()}
 $('th').addEventListener('click',hit);addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();hit()}});
 $('u').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const u=U[+b.dataset.i];if(n<u.c)return;n-=u.c;if(u.t=='c')per+=u.a;else if(u.t=='a')auto+=u.a;else{per*=u.a;auto*=u.a}u.c*=G.growth;ui()});
-setInterval(()=>{if(auto){n+=auto/10;ui()}},100);setInterval(()=>window.inbed&&inbed.score(Math.floor(n)),15000);ui();
+let last=performance.now();setInterval(()=>{const now=performance.now(),dt=Math.min(3600,(now-last)/1000);last=now;if(auto){n+=auto*dt;ui()}},100);document.addEventListener('visibilitychange',()=>{if(!document.hidden){const now=performance.now(),dt=Math.min(3600,(now-last)/1000);last=now;if(auto){n+=auto*dt;ui()}}});setInterval(()=>window.inbed&&inbed.score(Math.floor(n)),15000);ui();
 </script>
