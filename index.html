@@ -93,7 +93,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <body>
 
 <section class="band"><div class="in">
-  <div class="home">Nicolas Camacho · maker · mechanical engineering, UCLA · <a href="#roadmap">roadmap</a> · <a href="#work">things I built</a> · <a href="/crystalpalace/">my novel</a> · <a href="https://github.com/TechNicly">GitHub</a> · <button type="button" id="tr-btn" class="trb" aria-expanded="false" aria-controls="tr">Translate</button></div>
+  <div class="home">Nicolas Camacho · maker · mechanical engineering, UCLA · <a href="#roadmap">roadmap</a> · <a href="/crystalpalace/">my novel</a> · <a href="https://github.com/TechNicly">GitHub</a> · <button type="button" id="tr-btn" class="trb" aria-expanded="false" aria-controls="tr">Translate</button></div>
 <style>.trb{font:inherit;color:var(--hot);background:none;border:0;padding:0 .2rem;min-height:32px;cursor:pointer;text-decoration:underline}
 #tr{border:2px solid var(--ink);padding:1rem;margin:1rem 0;max-width:40rem;font-size:14px}#tr[hidden]{display:none}
 #tr select{font:16px "Roboto Mono",monospace;min-height:44px;padding:0 .5rem;border:1.5px solid #bbb;max-width:100%}
@@ -228,16 +228,10 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 </div></section>
 
 
-<section class="band" id="work"><div class="in">
-  <div class="num" style="font-size:13px;color:var(--hot);font-weight:700">Appendix A</div><h2>Things I built</h2><p style="max-width:44rem">Every chapter in this book comes from something I made, broke, or watched break. Here they are.</p>
-  <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
-  <div class="grid" id="grid"></div>
-</div></section>
-
 <section class="band book" id="writing"><div class="in">
   <canvas id="tower" role="img" aria-label="A moving ASCII Sierpinski tower full of turning spirals"></canvas>
   <div>
-    <div class="num" style="font-size:13px;color:#ff8a4d;font-weight:700">Appendix B</div><h2>The Man in the Tower</h2>
+    <div class="num" style="font-size:13px;color:#ff8a4d;font-weight:700">Appendix A</div><h2>The Man in the Tower</h2>
     <p>A novel, written as The Janitor. A man at the top of a glass tower run by AI shreds one report, shoots his coffee robot, and runs down sixty floors with a janitor who isn’t what he seems.</p>
     <p>It’s built to be read on the web: the pages edit themselves while you read.</p>
     <a class="btn hot" href="/crystalpalace/">Start reading</a>
@@ -246,7 +240,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 
 <section class="band" id="about"><div class="in about">
   <div>
-    <div class="num" style="font-size:13px;color:var(--hot);font-weight:700">Appendix C</div><h2>About the author</h2>
+    <div class="num" style="font-size:13px;color:var(--hot);font-weight:700">Appendix B</div><h2>About the author</h2>
     <p>I started tinkering at seven, jailbreaking an iPod Touch the month I got it. At eight I was running my own Rust server on a laptop because I didn’t like the public ones.</p>
     <p>Now I study mechanical engineering at UCLA, where I ran combat robotics in the 3 lb class. I interned at a solar company, where I co-built TrussGen, an AI-assisted truss and bridge generator.</p>
     <p>I do almost everything in Python with Claude: Blender headless from the command line, CAD through Onshape FeatureScript. I only work by hand when I’m drawing.</p>
@@ -355,7 +349,7 @@ document.getElementById('cf').addEventListener('submit',async e=>{e.preventDefau
  catch(err){m.textContent='That didn’t go through. Check your connection.'}b.disabled=false});
 /* contents */
 const toc=document.getElementById('toc');
-toc.innerHTML=[...document.querySelectorAll('article')].map(a=>`<li><a href="#${a.id}">${a.id==='pre'?'':a.querySelector('.num').textContent+'. '}${a.querySelector('h2').textContent}</a></li>`).join('')+'<li><a href="#work">A. Things I built</a></li><li><a href="#writing">B. The Man in the Tower</a></li><li><a href="#about">C. About the author</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#support">Keep the book going</a></li><li><a href="#terms">Terms and conditions</a></li>';
+toc.innerHTML=[...document.querySelectorAll('article')].map(a=>`<li><a href="#${a.id}">${a.id==='pre'?'':a.querySelector('.num').textContent+'. '}${a.querySelector('h2').textContent}</a></li>`).join('')+'<li><a href="#writing">A. The Man in the Tower</a></li><li><a href="#about">B. About the author</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#support">Keep the book going</a></li><li><a href="#terms">Terms and conditions</a></li>';
 
 /* community edits: approved rewrites replace the quoted text */
 fetch('/api/approved').then(r=>r.ok?r.json():[]).then(list=>{
@@ -473,16 +467,7 @@ const P=[
  {t:"Jacuzzi Transforms",c:"Stories",s:"Album",d:"An alt hip hop album."},
  {t:"Blueprint",c:"Stories",s:"Game",d:"A game about long walks carrying a backpack, and what you carry that nobody sees."}
 ];
-const C=["All",...new Set(P.map(p=>p.c))];let cur="All";
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const chips=document.getElementById('chips'),grid=document.getElementById('grid');
-function render(){
-  chips.innerHTML=C.map(c=>`<button class="chip" id="f-${c}" aria-pressed="${c===cur}">${c}</button>`).join('');
-  grid.innerHTML=P.filter(p=>cur==="All"||p.c===cur).map(p=>{const t=p.href?`<a href="${esc(p.href)}">${esc(p.t)}</a>`:esc(p.t);
-    return `<article class="card"><div class="ph">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.t)}">`:'add a photo'}</div><h3>${t}</h3><div class="meta"><span>${esc(p.c)}</span><span class="st">${esc(p.s)}</span></div><p>${esc(p.d)}</p></article>`}).join('');
-}
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.textContent;render()});
-render();
+/* project grid removed from the book page; project list above kept for later */
 
 /* ASCII gears and tower */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
