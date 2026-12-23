@@ -138,7 +138,8 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <style>.eds{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.eds b{margin-right:.4rem;font-size:14px}.eds button{min-height:40px;padding:0 .9rem;border:1.5px solid var(--ink);background:#fff;font:700 13px "Roboto Mono",monospace;cursor:pointer}.eds button[aria-pressed=true]{background:var(--ink);color:#fff}
 [data-for]{display:none}.ed-note{border:1.5px solid var(--ink);padding:.8rem 1rem;margin:1rem 0;font-size:14px}.ed-note .who{font-weight:700;font-size:12px;display:block;margin-bottom:.2rem}</style>
 <div class="eds" role="group" aria-label="Edition"><b>Read as:</b><button type="button" data-ed="all" aria-pressed="true">Everyone</button><button type="button" data-ed="cs" aria-pressed="false">Computer engineers</button><button type="button" data-ed="hw" aria-pressed="false">Hardware engineers</button><button type="button" data-ed="rd" aria-pressed="false">R&amp;D researchers</button><button type="button" data-ed="mat" aria-pressed="false">Materials scientists</button><button type="button" data-ed="mom" aria-pressed="false">My mom</button></div>
-<p style="font-size:13px;color:var(--soft);margin:.5rem 0 0">Same book. Each edition adds what matters to that reader.</p>
+<div class="eds" style="margin-top:.5rem"><b>Yap sesh:</b><button type="button" id="yap" aria-pressed="true">On</button></div>
+<p style="font-size:13px;color:var(--soft);margin:.5rem 0 0">Same book. Each edition adds what matters to that reader. Yap sesh is the intros and how I learned it; turn it off for just the engineering.</p>
 </div></section>
 
 <section class="band" id="engine" style="padding-top:0"><div class="in">
@@ -163,7 +164,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 
 <main class="band" style="padding-top:0"><div class="col" id="book">
 
-<article id="pre" data-sec="Preface"><div class="num">Preface</div><h2>Preface</h2>
+<article id="pre" class="yap" data-sec="Preface"><div class="num">Preface</div><h2>Preface</h2>
 <p style="font-size:clamp(18px,2.4vw,22px);font-weight:700;line-height:1.5">Wanna become an engineer without becoming the disconnected rocket scientist Elton John wrote about?</p>
 <p>This book is for anyone. Anyone who's ever wondered what engineering actually is, and figured it was some abstract thing only guys in suits, or nerds in and out of college, get to know.</p>
 <p>It isn't. Plato wrote about a boy with no schooling who worked out geometry one question at a time. Engineering is the same. Any man or woman can learn it. Anyone can learn what I know. It just has to be mapped out.</p>
@@ -175,7 +176,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 
 </article>
 
-<article id="references" data-sec="References"><div class="num">Before we start</div><h2>References</h2>
+<article id="references" class="yap" data-sec="References"><div class="num">Before we start</div><h2>References</h2>
 <p>Here's where all of this came from.</p>
 <h3>Where I learned it: UCLA</h3>
 <ul>
@@ -212,7 +213,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 </article>
 
 <article id="c0" data-sec="Read this first"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">0</div><h2>What an engineer is</h2>
-<p>Honestly? I don't fully know. Most people don't. That's part of why I'm writing this.</p>
+<p class="yap">Honestly? I don't fully know. Most people don't. That's part of why I'm writing this.</p>
 <p>Here's what I do know. An engineer knows some stuff, and knows how to use tools that scientists built. A lot of us don't feel like scientists. We don't prove things. We apply them.</p>
 <p>Say something to a physicist and they'll ask, where's your proof? Then you remember: the laws of thermodynamics were never proven. They were observed. Nobody has ever caught them being broken, so we build on them anyway.</p>
 <p class="unc">That's engineering. Use what's been tested, check your work, and build.</p>
@@ -239,7 +240,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <tr><td>P = <span class="k-force">F</span>·<span class="k-motion">v</span> = T·<span class="k-motion">ω</span></td><td>Power, energy per second. 1 W = 1 J/s. 1 hp = 745.7 W.</td></tr>
 <tr><td>Conversions</td><td>1 lbf = 4.448 N · 1 psi = 6.895 kPa · 1 ksi = 6.895 MPa · 1 in = 25.4 mm</td></tr>
 </table>
-<p>One of my professors once said Einstein might have low-key figured out E = mc² from unit analysis alone. <span class="unc" style="display:inline">Energy is measured in kg·m²/s². That's a mass times a speed squared. And there's only one speed the whole universe agrees on: the speed of light.</span></p>
+<p class="yap">One of my professors once said Einstein might have low-key figured out E = mc² from unit analysis alone. <span class="unc" style="display:inline">Energy is measured in kg·m²/s². That's a mass times a speed squared. And there's only one speed the whole universe agrees on: the speed of light.</span></p>
 <div class="todo">Nicolas: the few solid forms you'll introduce the book with.</div>
 <h3>The power of unitless numbers</h3>
 <p>Unitless measurements and tests are some of the most powerful tools you have. They can turn a 3D problem into a 2D problem into a 1D problem, and they keep you right.</p>
@@ -275,7 +276,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <div class="uline unc notranslate" translate="no"><b>Units</b>N (newton) · lbf · N·m for a moment</div>
 <p style="font-size:clamp(18px,2.4vw,22px);font-weight:700">Things break because the cross section fails.</p>
 <p style="font-size:clamp(18px,2.4vw,22px);font-weight:700">The Force is within you.</p>
-<p>When I got to college, I hadn't taken physics. I honestly thought forces didn't exist. There's no "force" out there, right? Then I found out you can make things levitate with magnets. What? Then I learned magnetic forces steer particles around a particle accelerator, pushing them to within a hair of the speed of light. That's crazy. Forces are real. You just can't see them.</p>
+<p class="yap">When I got to college, I hadn't taken physics. I honestly thought forces didn't exist. There's no "force" out there, right? Then I found out you can make things levitate with magnets. What? Then I learned magnetic forces steer particles around a particle accelerator, pushing them to within a hair of the speed of light. That's crazy. Forces are real. You just can't see them.</p>
 <p class="unc">Stress is force divided by the area carrying it. Stand on snow in boots and you sink; stand on it in snowshoes and you don’t. Same weight, more area, less stress.</p>
 <p class="unc">[[Materials]] don’t fail because of force. They fail because of stress. That’s why a thin wire snaps under a load a thick rod shrugs off.</p>
 <div class="sim notranslate" translate="no"><canvas id="s-stress" height="220" aria-label="A rod under load, colored by stress"></canvas>
@@ -300,10 +301,10 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <p class="unc">Speed is distance per second. Acceleration is how much the speed changes each second. Drop anything, a bolt or a bowling ball, and without air in the way it speeds up by 9.81 m/s every second.</p>
 <p class="unc">Spinning things follow the same rules in a circle. The rim of a wheel moves faster than its hub: speed = radius × spin rate.</p>
 <h3>Imaginary forces</h3>
-<p>Imaginary forces freaked me out just as much as imaginary numbers. Then I realized, just like forces and energy, this stuff is actually all real.</p>
+<p class="yap">Imaginary forces freaked me out just as much as imaginary numbers. Then I realized, just like forces and energy, this stuff is actually all real.</p>
 <div class="unc"><p>Engineers call them fictitious forces: centrifugal, Coriolis. They show up when you do the math from inside something that's spinning or speeding up, like a car taking a sharp turn. Nothing is actually pushing you into the door. The car is turning and your body wants to keep going straight. But you still get slammed into the door, so in that frame you treat it as a force and it gives the right answer.</p>
 </div>
-<p>At the end of the day, the Coriolis effect is almost like momentum. Stuff that's moving can make things accelerate weirdly.</p>
+<p class="yap">At the end of the day, the Coriolis effect is almost like momentum. Stuff that's moving can make things accelerate weirdly.</p>
 <div class="unc" style="margin-bottom:1rem"><p>That's exactly it. A moving thing keeps its momentum and goes straight. If the ground under it is spinning, like the Earth, the straight path looks curved from the ground. That's why hurricanes spin, and why long-range artillery has to aim off to one side.</p></div>
 <div class="unc"><p>Same with imaginary numbers. They sound fake, but engineers use them every day to describe anything that spins or vibrates: AC power, motors, a car's suspension.</p></div>
 <p>Momentum is one of the most important ideas in this whole book.</p>
@@ -323,7 +324,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <article id="c3" data-sec="Materials"><div class="cite">Learned in<br><b>Mat Sci 104</b></div><div class="num">6</div><h2>Materials: why steel bends and glass breaks</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>MPa = N/mm² · psi · ksi</div>
 <p class="unc">Pull on any material and it stretches a little, then springs back. Pull harder and some materials stay stretched, bending for good. Pull harder still and they break. Steel bends a lot before it breaks, which is a warning. Glass doesn’t bend at all first. It gives you no warning.</p>
-<p>I learned materials in Mat Sci 104. I only went to about one lecture. The one I went to, the professor played a 9/11 documentary: a materials scientist explaining exactly why the towers failed. That one hour taught me more than the textbook.</p>
+<p class="yap">I learned materials in Mat Sci 104. I only went to about one lecture. The one I went to, the professor played a 9/11 documentary: a materials scientist explaining exactly why the towers failed. That one hour taught me more than the textbook.</p>
 <div class="unc"><p>The short version: steel doesn't have to melt to fail. Heat it to around 600 °C and it keeps only about half its strength. The fires softened the steel, the floors sagged and pulled on the columns, and once one section gave way, the floors above came down onto the ones below.</p></div>
 <div class="todo">Nicolas: stiffness vs strength, and a picture of the stretch-vs-pull curve.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
@@ -338,7 +339,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <div class="cap">Sag grows with length × length × length. Make the beam twice as deep and it sags 8 times less.</div></div>
 <h3>What's an I-beam?</h3>
 <div class="unc"><p>Bend a beam and the top gets squeezed while the bottom gets stretched. The middle barely does anything. So engineers move the material to the top and bottom, where it works hardest, and keep just a thin web in the middle to hold them apart. Cut it in half and it looks like the letter I. Same weight, many times stiffer.</p></div>
-<p>I didn't understand why you'd use an I-beam when you could just make something solid. Then I realized: imagine a <a href="/crystalpalace/">crystal tower</a> held up entirely by solid crystal, with none of the mass you don't need taken away. All that extra weight stresses out the bottom, and it can set off a cascade. Taking mass away where it isn't doing anything helps keep floors from collapsing onto each other.</p>
+<p class="yap">I didn't understand why you'd use an I-beam when you could just make something solid. Then I realized: imagine a <a href="/crystalpalace/">crystal tower</a> held up entirely by solid crystal, with none of the mass you don't need taken away. All that extra weight stresses out the bottom, and it can set off a cascade. Taking mass away where it isn't doing anything helps keep floors from collapsing onto each other.</p>
 <div class="unc" style="margin-bottom:1rem"><p>Every kilo near the top is load on everything below it, so a heavy structure spends most of its strength just holding itself up. Engineers call that dead load. Make the structure lighter and the bottom has less to carry. It also helps with progressive collapse: if one floor fails, a lighter floor falling on the one below hits it with less energy, so the failure is more likely to stop there.</p></div>
 <div class="test unc notranslate" translate="no"><h4>Test yourself: design an I-beam</h4>
 <p>A 2 m steel beam sticks out from a wall and has to hold 20 kN (about 2 tonnes) at its tip. The steel yields at 250 MPa. Aim for a safety factor between 2 and 4, as light as you can.</p>
@@ -427,7 +428,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 
 <article id="c18" data-sec="Relativity"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">19</div><h2>Relativity: why an engineer should care</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>μs · m/s · J</div>
-<p>I took the class and got an A, and it still felt fake. Clocks slowing down? Mass turning into energy? It sounds out of touch with reality. It isn't. You use it every time you open a map on your phone.</p>
+<p class="yap">I took the class and got an A, and it still felt fake. Clocks slowing down? Mass turning into energy? It sounds out of touch with reality. It isn't. You use it every time you open a map on your phone.</p>
 <div class="unc"><p><b>GPS.</b> The satellites' clocks feel weaker gravity, so they run fast by about 45 microseconds a day. They're also moving fast, which slows them by about 7. Net: about 38 microseconds a day fast. Ignore that and your position drifts by roughly 10 km every day. So engineers set the satellite clocks to tick slightly slow before launch.</p>
 <p><b>E = mc².</b> A little mass is a lot of energy. One gram, fully converted, is about 9×10¹³ joules, around 21 kilotons of TNT. Every nuclear reactor runs on a fraction of a percent of that, the mass that goes missing when atoms split.</p>
 <p><b>Where else it shows up:</b> particle accelerators, nuclear power, and electron microscopes, where electrons move fast enough that their mass has to be corrected for.</p></div>
@@ -438,7 +439,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 
 <article id="circuits" data-sec="Circuits"><div class="cite">Learned in<br><b>ECE 100 with Professor Aydin Babakhani</b></div><div class="num">20</div><h2>Circuits</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>V (volts) · A (amps) · Ω (ohms) · W (watts)</div>
-<p>Circuits are important, and I'm still bad at them. So this is the chapter where I need the most help. If you know circuits, highlight anything here and fix it.</p>
+<p class="yap">Circuits are important, and I'm still bad at them. So this is the chapter where I need the most help. If you know circuits, highlight anything here and fix it.</p>
 <div class="unc"><p>Think of water in pipes. Voltage is the pressure pushing it. Current is how much flows. Resistance is how narrow the pipe is. They're tied together by one rule: V = I × R.</p>
 <p>Power is voltage times current: P = V × I. That's the number that decides whether a wire gets warm, a motor spins, or a battery dies by lunch.</p></div>
 <div class="todo">Nicolas and the community: series and parallel, capacitors, a wireframe circuit sim.</div>
@@ -448,7 +449,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <article id="statespace" data-sec="State space"><div class="cite">Learned in<br><b>MAE 107 with Professor Robert M'Closkey</b></div><div class="num">21</div><h2>State space and control</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>whatever each state is measured in: m, m/s, rad, V</div>
 <div class="unc"><p>Describe a machine with a short list of numbers that tells you everything about it right now: an elevator's position and speed, a pendulum's angle and spin. That list is the state. Picture each number as an axis, like x and y on a graph, and the machine is a single point moving through that space. Control is the art of steering that point where you want it.</p></div>
-<p>A friend of mine, Tyler Veness, wrote the book on this, literally: <a href="https://github.com/calcmogul/controls-engineering-in-frc" target="_blank" rel="noopener"><i>Controls Engineering in the FIRST Robotics Competition</i></a>, graduate-level control theory for high schoolers. It's free.</p>
+<p class="yap">A friend of mine, Tyler Veness, wrote the book on this, literally: <a href="https://github.com/calcmogul/controls-engineering-in-frc" target="_blank" rel="noopener"><i>Controls Engineering in the FIRST Robotics Competition</i></a>, graduate-level control theory for high schoolers. It's free.</p>
 <div class="todo">Nicolas: a wireframe sim, and where state space shows up in your builds.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
@@ -474,7 +475,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 
 <article id="software" data-sec="Software"><div class="cite">Learned in<br><b>P20 · professor: Nicolas adds</b></div><div class="num">24</div><h2>Software engineering</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>none, but test everything like it has them</div>
-<p>An Iranian professor taught my P20 class at UCLA and helped me learn to code. Now I do almost everything in Python with AI.</p>
+<p class="yap">An Iranian professor taught my P20 class at UCLA and helped me learn to code. Now I do almost everything in Python with AI.</p>
 <div class="unc"><p>Code is just instructions a computer follows exactly. Most of it is four ideas: values you store, decisions (if this, do that), loops (do it again), and functions (name a chunk so you can reuse it).</p>
 <p>For engineers, the rule is the same as everywhere else in this book: an AI can write the code fast, but you still have to check it. Run it on a case where you already know the answer before you trust it on one where you don't.</p></div>
 <div class="todo">Nicolas: Python for engineers, version control, how you work with AI, and your professor's name.</div>
@@ -640,6 +641,10 @@ let tm;const run=()=>{clearTimeout(tm);box.classList.remove('done');let i=0,d=26
  const step=()=>{box.textContent=L[i%L.length];i++;d=Math.max(28,d*.9);if(i<L.length*2)tm=setTimeout(step,d);else tm=setTimeout(end,500)};step()};
 const end=()=>{box.classList.add('done');box.innerHTML='F = ma<small>That’s it. Everything else is the same idea in different clothes.</small>'};
 let seen=false;const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!seen){seen=true;run()}},{threshold:.6});io2.observe(box);rb.addEventListener('click',run);}
+/* yap sesh */
+{const b=document.getElementById('yap'),st=document.createElement('style');document.head.appendChild(st);
+const set=on=>{st.textContent=on?'':'body .yap{display:none!important}';b.setAttribute('aria-pressed',on);b.textContent=on?'On':'Off';try{localStorage.setItem('eb-yap',on?'1':'0')}catch(e){}};
+let on=true;try{on=localStorage.getItem('eb-yap')!=='0'}catch(e){}set(on);b.addEventListener('click',()=>set(b.getAttribute('aria-pressed')!=='true'));}
 /* editions */
 {const st=document.createElement('style');document.head.appendChild(st);const set=k=>{st.textContent=k==='all'?'':`body [data-for~="${k}"]{display:block}`;document.querySelectorAll('.eds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ed===k));try{localStorage.setItem('eb-ed',k)}catch(e){}};
 document.querySelector('.eds').addEventListener('click',e=>{const b=e.target.closest('button[data-ed]');if(b)set(b.dataset.ed)});let k0='all';try{k0=localStorage.getItem('eb-ed')||'all'}catch(e){}set(k0);}
