@@ -95,7 +95,7 @@ main{padding-block:24px 60px}
   <button class="go" id="psend" type="button">Post</button>
   <p class="meta" id="pmsg" role="status"></p>
 </div>
-<aside class="side"><div class="card"><h3>Why the capture data</h3><p class="meta">The point of PiCoin? is that every photo and video is a real moment. The real version would sign each capture in the app's own camera (C2PA content credentials), because file data alone is easy to fake. This prototype reads the file data and grades it: full, partial or none.</p></div></aside>
+<aside class="side"><div class="card"><h3>Safety filter</h3><p class="meta">In the live version, every photo and video is checked on the server before anyone else can see it: an open-source nudity classifier (OpenNSFW2) holds anything explicit, and known illegal images are blocked by hash matching through Cloudflare's CSAM Scanning Tool and reported as the law requires. In this prototype nothing you pick ever leaves your device.</p></div><div class="card"><h3>Why the capture data</h3><p class="meta">The point of PiCoin? is that every photo and video is a real moment. The real version would sign each capture in the app's own camera (C2PA content credentials), because file data alone is easy to fake. This prototype reads the file data and grades it: full, partial or none.</p></div></aside>
 </div></section>
 
 <style>
@@ -116,7 +116,7 @@ th{font-size:11px;color:var(--soft);font-weight:700}
 
 <section class="view" id="v-ledger"><div class="card"><h2>The ledger</h2><p class="meta">Every coin, where it came from and where it went. Public, in order, nothing hidden.</p><div class="scroll"><table id="ledger"></table></div></div></section>
 
-<section class="view" id="v-sus"><div class="card"><h2>SUS</h2><p class="meta">Everyone is on the SUS page, ranked by their SUS meter, with the reasons. The meter reads the math, not opinions: how random each photo is (real camera sensors leave noise; fakes and AI images are often too smooth), duplicate pictures across accounts, posts that arrive in batches or on a clockwork schedule, and a correlation matrix of who upvotes, tags and shares with whom. At 60 or above, payouts are held until it's checked. Flagged isn't guilty, and anyone can appeal.</p><div id="suslist"></div></div></section>
+<section class="view" id="v-sus"><div class="card"><h2>SUS</h2><p class="meta">Everyone is on the SUS page, ranked by their SUS meter, with the reasons. The meter reads the math, not opinions: how random each photo is (real camera sensors leave noise; fakes and AI images are often too smooth), duplicate pictures across accounts, posts that arrive in batches or on a clockwork schedule, and a correlation matrix of who upvotes, tags and shares with whom. At 60 or above, payouts are held until it's checked. Flagged isn't guilty, and anyone can appeal.</p><label style="display:flex;gap:.5rem;align-items:center;font-size:13px;margin:.6rem 0"><input type="checkbox" id="pretend"> Pretend I'm SUS (try the Turnstile check)</label><div id="suslist"></div></div></section>
 
 <style>
 .screen{background:#0d0f14;color:#cfe3d4;font:13px/1.5 "Roboto Mono",monospace;padding:14px;min-height:220px;border:1.5px solid var(--ink);white-space:pre-wrap;overflow:auto;max-height:360px}
@@ -155,6 +155,8 @@ th{font-size:11px;color:var(--soft);font-weight:700}
 <footer class="wrap meta" style="border-top:1px solid var(--line);padding-block:16px">PiCoin? is a prototype by Nicolas Camacho. It doesn't fully trust itself either. <a href="/">The Engineering Book</a></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<dialog id="ts" style="border:2px solid #121212;padding:1.2rem;max-width:min(380px,92vw)"><h3 style="margin:0 0 .4rem">Quick check</h3><p class="meta" id="ts-why" style="margin:0 0 .8rem"></p><div id="ts-box"></div><p class="meta" id="ts-msg"></p><button class="flag" type="button" id="ts-cancel">Cancel</button></dialog>
 <script>
 {
 const $=s=>document.querySelector(s),E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -211,6 +213,7 @@ function susScores(){const ppl=Object.keys(S.people),out={};
   // 7 community flags and the phone check
   const fl=S.flags.filter(f=>f.who===k).length;if(fl){score+=10*fl;why.push(`flagged by ${fl} ${fl>1?'people':'person'}`)}
   if(S.people[k].phone==='none'){score+=10;why.push('no verified phone')}
+  if(k===S.me&&S.pretend){score+=40;why.push('you pressed "pretend I\'m SUS"')}
   if(S.cleared.includes(k)){score=Math.min(score,HOLD-1);why.push('appeal accepted, payouts released')}
   if(!why.length)why.push('nothing unusual so far');out[k]={score:Math.min(100,Math.round(score)),why}}
  return out}
@@ -250,6 +253,15 @@ function render(){const{P,V,fin,held,m}=payouts();const SS=susScores();const fla
 - community votes the curve, nic approves\n- tags split after the math\n- everything public`;
 }
 const log=(what,who,amt=null)=>{S.ledger.push({n:S.ledger.length+1,t:Date.now(),what,who,amt});};
+
+// ---- Turnstile: switches on when you get SUS, off once you're mostly cleared ----
+const TS_ON=30,TS_OFF=15,SITEKEY='0x4AAAAAAG9yL177hZqavo28';
+function needsCheck(){const sc=(susScores()[S.me]||{score:0}).score;if(sc>=TS_ON)S.tsOn=true;else if(sc<TS_OFF)S.tsOn=false;return !!S.tsOn}
+function guarded(why,act){if(!needsCheck()){act();return}const d=$('#ts');$('#ts-why').textContent=`Your SUS meter is up, so we check that you're a person before you ${why}. It switches off once you're mostly cleared.`;$('#ts-msg').textContent='';$('#ts-box').innerHTML='';d.showModal();
+ if(!window.turnstile){$('#ts-msg').textContent='The check could not load. Try again in a moment.';return}
+ turnstile.render('#ts-box',{sitekey:SITEKEY,callback:token=>{d.close();act(token)},'error-callback':()=>{$('#ts-msg').textContent='That did not go through. Try again.'}})}
+$('#pretend').checked=!!S.pretend;$('#pretend').addEventListener('change',e=>{S.pretend=e.target.checked;commit()});
+$('#ts-cancel').addEventListener('click',()=>$('#ts').close());
 // screen sim
 const lines=['$ tail -f ledger.log'];const scr=()=>{$('#screen').textContent=lines.slice(-14).join('\n')};
 const pushLine=l=>{lines.push(l);scr()};
@@ -261,7 +273,7 @@ document.addEventListener('click',e=>{const cv=e.target.closest('[data-cv]');if(
  if(e.target.id==='approve'){const VW=weights(susScores());const tally={};for(const[who,v]of Object.entries(S.cvotes||{}))tally[v]=(tally[v]||0)+(VW[who]??1);const win=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];S.curve=win;log('curve approved','nic: '+CURVES[win][0]);pushLine(`[${new Date().toLocaleTimeString()}] CURVE APPROVED ${win}`);commit();return}
  const up=e.target.closest('[data-up]'),sd=e.target.closest('[data-side]'),fl=e.target.closest('[data-flag]'),ap=e.target.closest('[data-appeal]');
  if(up||sd){const p=S.posts.find(x=>x.id===+(up||sd).dataset[up?'up':'side']);const arr=up?p.votes:(p.sideVotes=p.sideVotes||[]);const owner=up?p.by:p.side.by;
-  if(owner===S.me){return}const i=arr.indexOf(S.me);if(i<0){arr.push(S.me);log('upvote',`${S.me} → ${owner}`);pushLine(`[${new Date().toLocaleTimeString()}] UPVOTE ${S.me} -> ${owner} (post ${p.id})`)}else{arr.splice(i,1);log('upvote removed',`${S.me} → ${owner}`);pushLine(`[${new Date().toLocaleTimeString()}] UNVOTE ${S.me} -> ${owner}`)}commit()}
+  if(owner===S.me){return}const i=arr.indexOf(S.me);if(i<0){if(!e.__ok){guarded('upvote',()=>{e.__ok=1;arr.push(S.me);log('upvote',`${S.me} → ${owner}`);pushLine(`[${new Date().toLocaleTimeString()}] UPVOTE ${S.me} -> ${owner} (post ${p.id})`);commit()});return}arr.push(S.me);log('upvote',`${S.me} → ${owner}`);pushLine(`[${new Date().toLocaleTimeString()}] UPVOTE ${S.me} -> ${owner} (post ${p.id})`)}else{arr.splice(i,1);log('upvote removed',`${S.me} → ${owner}`);pushLine(`[${new Date().toLocaleTimeString()}] UNVOTE ${S.me} -> ${owner}`)}commit()}
  if(fl){const who=fl.dataset.flag;if(who===S.me||S.flags.some(f=>f.who===who&&f.by===S.me))return;S.flags.push({who,by:S.me});log('flagged',who);pushLine(`[${new Date().toLocaleTimeString()}] SUS ${who} flagged by ${S.me}`);commit()}
  if(ap){const who=ap.dataset.appeal;S.cleared.push(who);log('appeal accepted',who);pushLine(`[${new Date().toLocaleTimeString()}] CLEARED ${who}`);commit()}});
 // composer
@@ -278,13 +290,14 @@ $('#pfile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)
  if(f.type.startsWith('video')){const v=document.createElement('video');v.muted=true;v.src=url;v.addEventListener('loadeddata',()=>{v.currentTime=Math.min(.5,v.duration/2)});v.addEventListener('seeked',()=>done(v),{once:true});if(cap.grade==='none')cap.note='video'}
  else{const im=new Image();im.onload=()=>done(im);im.src=url}
  pending.cap=cap;ex.innerHTML=`${capBadge(cap)}<br>${E([cap.time||'no time',cap.device||'no device',cap.place||'no location'].join(' · '))}${f.type.startsWith('video')?'<br>Prototype keeps one still frame from the video.':''}`});
-$('#psend').addEventListener('click',()=>{const t=ty.value,text=$('#ptext').value.trim(),msg=$('#pmsg');if(!text){msg.textContent='Write something first.';return}
+$('#psend').addEventListener('click',()=>guarded('post',doPost));
+function doPost(){const t=ty.value,text=$('#ptext').value.trim(),msg=$('#pmsg');if(!text){msg.textContent='Write something first.';return}
  const p={id:S.nextId++,type:t,by:S.me,text,votes:[],t:Date.now()};
  if(t==='photo'||t==='video'){if(!pending||!pending.img){msg.textContent='Pick a file first.';return}p.img=pending.img;p.cap=pending.cap}
  if(t==='debate'){const o=$('#popp').value.trim().toLowerCase(),side=$('#pside').value.trim();if(!o||!side){msg.textContent='A debate needs an opponent and their side.';return}if(!S.people[o])S.people[o]={phone:'unverified'};p.side={by:o,text:side};p.sideVotes=[]}
  const tg=$('#ptag').value.trim().toLowerCase();if(tg&&tg!==S.me){if(!S.people[tg])S.people[tg]={phone:'unverified'};p.tag={who:tg,share:+$('#psplit').value}}
  S.posts.push(p);log('post',S.me);pushLine(`[${new Date().toLocaleTimeString()}] POST ${S.me} ${t} #${p.id}`);commit();
- ['#ptext','#popp','#pside','#ptag'].forEach(s=>$(s).value='');$('#pfile').value='';pending=null;$('#exif').textContent='Posted.';msg.textContent='Posted. It\'s in the feed.';setTimeout(()=>show('feed'),600)});
+ ['#ptext','#popp','#pside','#ptag'].forEach(s=>$(s).value='');$('#pfile').value='';pending=null;$('#exif').textContent='Posted.';msg.textContent='Posted. It\'s in the feed.';setTimeout(()=>show('feed'),600)}
 // payout snapshot to ledger once per visit
 analyze().then(()=>{render();scr();const pr=payouts();const stamp=new Date().toDateString();if(load('pi-snap','')!==stamp){for(const k in pr.fin)if(pr.fin[k]>0)log('month-to-date payout',k,pr.fin[k]);save('pi-snap',stamp);commit()}});
 
