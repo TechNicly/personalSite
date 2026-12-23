@@ -457,15 +457,15 @@ const upBtn=(attr,id,on,n,label)=>`<button class="up" ${attr}="${id}" aria-press
 let lastPop=null;
 function postCard(p,flagged){const mine=p.votes.includes(S.me);const sus=flagged.has(p.by);const L=live(p);const M=t=>renderMarkup(t,p.am);
  const when=L?ago(p.t):'';const sched=L?'':`<span class="chip sched">scheduled · ${E(new Date(p.t).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}))}</span>`;
- const head=`<header class="ph"><span class="av${p.by===S.me?' me':''}" aria-hidden="true">${E(initials(p.by))}</span><div><b>${E(p.by)}</b><span class="sub">${E(p.type)}${when?' · '+when:''}</span></div><span class="right">${sched}${sus?'<span class="badge b-sus">SUS · held</span>':''}</span></header>`;
+ const head=`<header class="ph"><span class="av${p.by===S.me?' me':''}" aria-hidden="true">${E(initials(p.by))}</span><div><b>${E(p.by)}</b><span class="sub">${E(p.type)}${when?' · '+when:''}</span></div><span class="right">${p.by==='nic'?'<span class="chip">maintainer · demo</span>':''}${sched}${sus?'<span class="badge b-sus">SUS · held</span>':''}</span></header>`;
  const vote=(attr,id,on,n,label)=>L?upBtn(attr,id,on,n,label):`<span class="chip">votes open when it posts</span>`;
- if(p.type==='debate')return `<article class="post" data-id="${p.id}">${head}<div class="q">${M(p.text)}</div><div class="debate"><div><span class="meta">${E(p.by)} argues</span><p>${M(p.text)}</p>${vote('data-up',p.id,mine,p.votes.length,'Upvote '+p.by)}</div><div><span class="meta">${E(p.side.by)} argues</span><p>${M(p.side.text)}</p>${vote('data-side',p.id,(p.sideVotes||[]).includes(S.me),(p.sideVotes||[]).length,'Upvote '+p.side.by)}</div></div><div class="pa"><button class="flag" data-flag="${E(p.by)}">Flag as SUS</button></div>${(p.tags||[]).length?`<div class="tags">${p.tags.map(t=>`<a class="ht" href="#feed" data-tag="${E(t)}">#${E(t)}</a>`).join(' ')}</div>`:''}<div style="height:6px"></div></article>`;
+ if(p.type==='debate')return `<article class="post" data-id="${p.id}">${head}<div class="q">${M(p.text)}</div><div class="debate"><div><span class="meta">${E(p.by)} argues</span><p>${M(p.text)}</p>${vote('data-up',p.id,mine,(p.base||0)+p.votes.length,'Upvote '+p.by)}</div><div><span class="meta">${E(p.side.by)} argues</span><p>${M(p.side.text)}</p>${vote('data-side',p.id,(p.sideVotes||[]).includes(S.me),(p.sideVotes||[]).length,'Upvote '+p.side.by)}</div></div><div class="pa"><button class="flag" data-flag="${E(p.by)}">Flag as SUS</button></div>${(p.tags||[]).length?`<div class="tags">${p.tags.map(t=>`<a class="ht" href="#feed" data-tag="${E(t)}">#${E(t)}</a>`).join(' ')}</div>`:''}<div style="height:6px"></div></article>`;
  const media=p.img?`<img class="media" src="${p.img}" alt="${E(p.text)}" loading="lazy" decoding="async">`:'';
  const body=p.type==='writing'?`<div class="writing">${M(p.text)}</div>`:p.type==='code'?`<div class="codebox"><button type="button" class="playbtn" data-play="${p.id}"><span class="pl">▶</span><span>Play</span><small>runs walled off · no internet · can't touch your account</small></button></div>`:media;
  const capline=p.cap&&p.type!=='writing'&&p.type!=='code'?`<div class="capmeta">${capBadge(p.cap)} ${E([p.cap.time,p.cap.device,p.cap.place].filter(Boolean).join(' · '))}</div>`:'';
  const tagline=(p.tags||[]).length?`<div class="tags">${p.tags.map(t=>`<a class="ht" href="#feed" data-tag="${E(t)}">#${E(t)}</a>`).join(' ')}</div>`:'';
  const remixline=p.remix?`<div class="capmeta">remix of @${E(p.remix)}</div>`:'';
- return `<article class="post" data-id="${p.id}">${head}${body}<div class="pa">${vote('data-up',p.id,mine,p.votes.length,'Upvote')}${p.type==='code'?`<button class="remix" data-remix="${p.id}">Remix</button>`:''}${p.tag?`<span class="chip">with ${E(p.tag.who)} · ${Math.round(p.tag.share*100)}%</span>`:''}<button class="flag" data-flag="${E(p.by)}">Flag as SUS</button></div>${p.type==='writing'?'':`<div class="cap"><b>${E(p.by)}</b>${M(p.text)}</div>`}${remixline}${tagline}${capline}<div style="height:6px"></div></article>`}
+ return `<article class="post" data-id="${p.id}">${head}${body}<div class="pa">${vote('data-up',p.id,mine,(p.base||0)+p.votes.length,'Upvote')}${p.type==='code'?`<button class="remix" data-remix="${p.id}">Remix</button>`:''}${p.tag?`<span class="chip">with ${E(p.tag.who)} · ${Math.round(p.tag.share*100)}%</span>`:''}<button class="flag" data-flag="${E(p.by)}">Flag as SUS</button></div>${p.type==='writing'?'':`<div class="cap"><b>${E(p.by)}</b>${M(p.text)}</div>`}${remixline}${tagline}${capline}<div style="height:6px"></div></article>`}
 function renderLedger(){const rows=[...S.ledger].reverse();$('#ledger').innerHTML='<tr><th>#</th><th>When</th><th>What</th><th>Who</th><th class="num">Points</th><th>Hash</th></tr>'+(rows.map(r=>`<tr><td>${r.n}</td><td>${E(new Date(r.t).toLocaleString([], {dateStyle:'short',timeStyle:'short'}))}</td><td>${E(r.what)}</td><td>${E(r.who)}</td><td class="num">${r.amt==null?'':r.amt.toFixed(2)}</td><td><code title="${E(r.h||'')}">${E((r.h||'…').slice(0,8))}</code></td></tr>`).join('')||'<tr><td colspan="6">No entries yet. Post or upvote something.</td></tr>');}
 function render(){const{P,V,fin,held,m,esc,TR}=payouts();const IND=independence(TR);const SS=susScores();const flagged=new Set(Object.keys(SS).filter(k=>SS[k].score>=HOLD));
  $('#who').textContent=`You're "${S.me}".`;
@@ -593,6 +593,30 @@ const normTags=s=>[...new Set((String(s||'').match(/[a-z0-9_]{2,24}/gi)||[]).map
  if(!S.gamesSeeded){const ppl={kofi:['Pixel 7',220],rue:['iPhone 14',180],pix:['Galaxy S23',140]};for(const k in ppl)if(!S.people[k])S.people[k]={phone:ppl[k][0],joined:Date.now()-ppl[k][1]*864e5};
   const seeds=[['room','ASCII dungeon. find the gold, dodge the goblins.','kofi',['games','ascii','roguelike'],['ada','lena']],['breakout','ASCII breakout. it\'s all brackets.','kofi',['games','ascii','arcade'],['marco']],['particles','particle toy. drag around. that\'s the whole toy.','rue',['games','colorful','toy'],['ada','marco','lena']],['colormatch','color match. it gets harder every time you\'re right.','rue',['games','colorful','puzzle'],['lena']],['pong','1-bit pong. the computer is ok at it.','lena',['games','bw','arcade'],['ada','kofi']],['blocks','tiny falling blocks. black and white only.','ada',['games','bw','puzzle'],['marco','rue']],['runaway','a button you have to press to win. good luck.','pix',['games','awful'],['ada','rue','kofi']],['wait','WAIT SIMULATOR 2026. the most realistic game ever made.','pix',['games','awful'],['marco','lena']],['mop','mop clicker. numbers go up. the floor gets cleaner.','marco',['games','clicker','janitor'],['ada','lena','rue','pix']]];
   seeds.forEach(([g,text,by,tags,votes],i)=>S.posts.push({id:S.nextId++,type:'code',by,text,code:GAMES[g],tags,votes,t:Date.now()-(2+i*3.3)*36e5}));S.gamesSeeded=1;save('inbed-state1',S)}}
+
+// ---- nic's posts: a joke. every one starts at -100. voting still works; the -100 never touches the points math ----
+if(!S.nicSeeded){if(!S.people.nic)S.people.nic={phone:'verified',joined:Date.now()-900*864e5};
+ const H=36e5,img=f=>'/inbed/seed/'+f+'.jpg',N=[
+  ['photo','corndog. no notes.',img('corndog'),['food']],
+  ['photo','made pizza. the second one was a crime scene.',img('pizza'),['food','pizza']],
+  ['photo','in the oven. trust the process.',img('pizza-oven'),['food','pizza']],
+  ['photo','the crime scene.',img('pizza-cut'),['food','pizza']],
+  ['photo','coke float in an aluminum cup. infinitely recyclable. unlike me.',img('shake'),['food']],
+  ['photo','are you happy?',img('flyer'),['novel','art']],
+  ['photo','the dragon curve, iterations 1 to 7. this is our algorithm.',img('dragon-curve'),['art','math']],
+  ['photo','founding member of nothing. reports to no one.',img('cat'),['cats']],
+  ['photo','he heard the word "vet".',img('cat-2'),['cats']],
+  ['photo','car wash at 4am. it was the most peaceful place in los angeles.',img('carwash'),['cars']],
+  ['photo','the curve of binding energy. reading it like it owes me money.',img('binding-energy'),['books']],
+  ['photo','found at target. no comment.',img('mrbeast-shelf'),['books']],
+  ['photo','i drew this. it is a man and a sign.',img('wireframe-room'),['art']],
+  ['photo','princess donut has better stats than me.',img('princess-donut'),['books']],
+  ['photo','nojito. the drink equivalent of a stock photo.',img('spindrift'),['food']],
+  ['debate','pineapple goes on pizza.',null,['food','debate'],{by:'ada',text:'it does not. i will die on this hill.'}],
+  ['writing','&7this post is {{retype:important|not important}}.\n&r&aplease {{sag:upvote it}} anyway.\n&k......&r :mop:',null,['janitor']],
+  ['code','a fireplace. for the cold months.',null,['games','cozy'],null,'<pre id=f style="font:14px/1.1 monospace;color:#ffb347;text-align:center;margin-top:20vh"></pre><script>const C=" .:*^)(";const R=matchMedia("(prefers-reduced-motion: reduce)").matches;function d(){let s="";for(let y=0;y<9;y++){for(let x=0;x<26;x++){const h=9-y,w=Math.abs(x-13);s+=Math.random()*12>w+h*0.9?C[Math.min(6,(h+Math.random()*3)|0)]:" "}s+="\\n"}document.getElementById("f").textContent=s+"  [##################]"}d();setInterval(d,R?900:140)<\\/script>']];
+ N.forEach(([type,text,im,tags,side,code],i)=>{const p={id:S.nextId++,type,by:'nic',text,votes:[],tags,base:-100,seed:1,t:Date.now()-(30+i*3.7)*H};if(im){p.img=im;p.cap={grade:'none'}}if(side){p.side=side;p.sideVotes=['lena']}if(code)p.code=code;S.posts.push(p)});
+ S.nicSeeded=1;save('inbed-state1',S)}
 let TAG=null;const SEEN=new Set();
 function tagStats(){const SS=susScores(),TR=trustScores(),VW=weights(SS,TR),now=Date.now(),wk=7*864e5,m={};
  for(const p of S.posts){if(!live(p)||now-p.t>wk||(SS[p.by]&&SS[p.by].score>=HOLD))continue;const w=1+p.votes.reduce((s,v)=>s+(VW[v]||0),0);for(const t of p.tags||[])m[t]=(m[t]||0)+w}
