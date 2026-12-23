@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>inbed.</title>
+<meta name="description" content="inbed. A small, honest place for real photos, writing, debates and games. Upvotes earn points from a tiny monthly pool. No ads, nothing for sale.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Ccircle cx='13' cy='8.5' r='2.6' fill='%23fff'/%3E%3Crect x='10.6' y='13' width='4.8' height='12' rx='1' fill='%23fff'/%3E%3Ccircle cx='22' cy='22.6' r='2.6' fill='%235fbf8f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#161616;--soft:#6b6b6b;--faint:#a3a3a3;--line:#ececec;--card:#fff;--tint:#f6f6f3;--acc:#3f8f6b;--acc-ink:#fff;--pass:#00a5c7;--warn:#d9a40a;--fail:#e23d93;--shadow:0 1px 0 rgba(0,0,0,.04);--r:14px;--tab:64px}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0f0f;--ink:#ececea;--soft:#9b9b98;--faint:#5c5d5b;--line:#232524;--card:#141515;--tint:#1a1c1b;--acc:#5fbf8f;--acc-ink:#0e0f0f;--shadow:none}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Roboto Mono",ui-monospace,Menlo,Consolas,monospace;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+h2{font-size:20px}h3{font-size:15px}
+.meta{font-size:12px;color:var(--soft)}
+.sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.top .in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:1rem;padding:10px max(16px,env(safe-area-inset-left));min-height:56px}
+.brand{display:flex;align-items:center;text-decoration:none;color:var(--ink)}
+.brand svg{height:26px;width:auto;display:block}
+.dnav{display:flex;gap:2px;margin-left:auto}
+.dnav button{border:0;background:none;padding:.5rem .8rem;border-radius:999px;cursor:pointer;color:var(--soft);font-size:13px;font-weight:500}
+.dnav button:hover{color:var(--ink)}
+.dnav button[aria-pressed=true]{color:var(--ink);background:var(--tint)}
+.help{display:none;margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-weight:700}
+@media (max-width:719px){.dnav{display:none}.help{display:block}}
+
+/* bottom tab bar (phones) */
+.tabbar{display:none}
+@media (max-width:719px){
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;height:calc(var(--tab) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border-top:1px solid var(--line)}
+ .tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--faint);font-size:10px;cursor:pointer}
+ .tabbar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ .tabbar button[aria-pressed=true]{color:var(--ink)}
+ .tabbar .plus svg{width:30px;height:30px}
+ body{padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom))}
+}
+
+.proto{max-width:1040px;margin:0 auto;padding:8px 16px 0;font-size:11px;color:var(--soft);text-align:center}
+main{max-width:1040px;margin:0 auto;padding:14px 0 60px}
+.view{display:none}.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+
+/* feed layout */
+.feedgrid{display:grid;grid-template-columns:minmax(0,470px) 300px;gap:48px;justify-content:center}
+@media (max-width:899px){.feedgrid{grid-template-columns:minmax(0,520px)}.rail{display:none}}
+.ascii{font-size:11px;color:var(--faint);letter-spacing:.2em;white-space:nowrap;overflow:hidden;text-align:center;margin:4px 0 14px;user-select:none}
+
+/* posts */
+.post{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:0 0 22px;overflow:hidden;box-shadow:var(--shadow)}
+@media (max-width:540px){.post{border-radius:0;border-left:0;border-right:0;margin-bottom:10px}}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.ph b{font-size:14px}
+.ph .sub{display:block;font-size:11px;color:var(--soft);line-height:1.3}
+.ph .right{margin-left:auto;display:flex;gap:6px;align-items:center}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--tint);color:var(--ink);border:1px solid var(--line)}
+.av.me{background:var(--acc);color:var(--acc-ink);border-color:transparent}
+.media{display:block;width:100%;height:auto;background:var(--tint);aspect-ratio:auto}
+.writing{margin:0 14px;padding:18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--tint);font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.pa{display:flex;align-items:center;gap:6px;padding:8px 8px 0}
+.up{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:700;font-size:14px;transition:background .15s,border-color .15s,color .15s}
+.up svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linejoin:round}
+.up[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.up[aria-pressed=true] svg{fill:currentColor}
+.up.pop{animation:pop .42s cubic-bezier(.3,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
+.plus1{position:absolute;pointer-events:none;font-weight:700;color:var(--acc);animation:rise .8s ease-out forwards}
+@keyframes rise{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-28px)}}
+.flag{margin-left:auto;min-height:40px;padding:0 10px;border:0;background:none;cursor:pointer;font-size:12px;color:var(--faint)}
+.flag:hover{color:var(--fail)}
+.cap{padding:6px 14px 14px;font-size:14px;overflow-wrap:anywhere}
+.cap b{margin-right:.4em}
+.capmeta{padding:0 14px 12px;font-size:11px;color:var(--soft)}
+.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;padding:.15rem .5rem;border-radius:999px;color:#fff;vertical-align:middle;white-space:nowrap}
+.b-ok{background:var(--pass)}.b-part{background:var(--warn)}.b-no{background:var(--faint)}.b-sus{background:var(--fail)}
+.chip{font-size:11px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:.1rem .55rem}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px}
+.debate>div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--tint);display:flex;flex-direction:column;gap:8px}
+.debate p{margin:0;font-size:14px}
+.debate .up{align-self:flex-start}
+@media (max-width:420px){.debate{grid-template-columns:1fr}}
+.q{padding:0 14px 10px;font-weight:700;font-size:15px}
+
+/* the janitor */
+.janitor{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--ink);border-radius:var(--r);padding:18px 18px 14px;margin:0 0 10px;transition:transform .15s}
+.janitor:hover{transform:translateY(-1px)}
+@media (max-width:540px){.janitor{border-radius:0;border-left:0;border-right:0}}
+.janitor .ph{padding:0 0 10px}
+.janitor .av{background:var(--ink);color:var(--bg);border-color:transparent}
+.jtext{white-space:pre-wrap;font-size:14.5px;line-height:1.75;margin:4px 0 12px}
+.jart{margin:0 0 12px;font-size:12.5px;line-height:1.25;overflow-x:auto;white-space:pre;color:var(--ink)}
+.jread{font-size:12px;color:var(--acc);font-weight:700;letter-spacing:.04em}
+.jmore{display:block;margin:0 0 22px;padding:0 4px;font-size:11px;color:var(--soft);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:540px){.jmore{padding:0 14px}}
+.note{background:var(--tint);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 22px;font-size:13.5px}
+@media (max-width:540px){.note{border-radius:0;border-left:0;border-right:0}}
+.note p{margin:.2rem 0 .6rem}
+
+/* rail + panels */
+.rail{position:sticky;top:74px;align-self:start;font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 16px}
+.panel h2,.panel h3{margin-bottom:.5rem}
+.stat{display:flex;justify-content:space-between;gap:.6rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.stat:last-child{border-bottom:0}
+.stat b{font-variant-numeric:tabular-nums}
+.page{max-width:720px;margin:0 auto;padding:0 16px}
+.page>h1{font-size:26px;margin:6px 0 4px}
+.page>.lead{color:var(--soft);margin:0 0 18px;font-size:13.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.btn.acc{background:var(--acc);color:var(--acc-ink)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* forms */
+.form label{display:block;font-weight:700;font-size:12px;margin:1rem 0 .35rem;color:var(--soft);letter-spacing:.03em}
+.form input[type=text],.form textarea,.form select{width:100%;padding:.75rem .85rem;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+.form textarea{min-height:7em;resize:vertical}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--tint);padding:4px;border-radius:12px}
+.seg button{border:0;background:none;border-radius:9px;min-height:38px;cursor:pointer;font-size:13px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.form .drop{display:flex;margin:0;letter-spacing:0;font-weight:500;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1.5px dashed var(--line);border-radius:12px;padding:22px;text-align:center;cursor:pointer;font-size:13px;color:var(--soft)}
+.drop input{display:none}
+.exif{font-size:12px;margin-top:.6rem;color:var(--soft)}
+.split{display:flex;gap:.6rem}.split select{max-width:9.5rem}
+
+/* tables, bars, meters */
+.bars{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--ink);margin:.8rem 0 .4rem}
+.bars div{flex:1;background:var(--faint);min-height:2px;border-radius:2px 2px 0 0}
+.bars div.now{background:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+td,th{padding:.55rem .35rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:10.5px;color:var(--soft);font-weight:700;letter-spacing:.04em}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.meter{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin:.6rem 0}
+.meter i{display:block;height:100%;border-radius:999px}
+.why{margin:.4rem 0 0;padding-left:1.1rem;font-size:12.5px}
+.why li{margin:.15rem 0}
+.why .tw{color:var(--soft)}
+.screen{background:#0b0c0c;color:#9fe0bd;font:12.5px/1.55 "Roboto Mono",monospace;padding:14px;border-radius:12px;min-height:200px;max-height:320px;white-space:pre-wrap;overflow:auto}
+.notepad{white-space:pre-wrap;font-size:12.5px;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:14px}
+.rules{padding-left:1.1rem}.rules li{margin:.35rem 0}
+.how p{font-size:14px}
+code{font-size:.92em}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:1.2rem;max-width:min(420px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+footer{max-width:720px;margin:0 auto;padding:28px 16px 40px;text-align:center;font-size:11px;color:var(--soft)}
+footer pre{font-size:10px;line-height:1.2;color:var(--faint);margin:0 0 10px}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="in">
+ <a class="brand" href="#feed" aria-label="inbed. home"><svg viewBox="0 0 92 30" role="img" aria-label="inbed."><text x="0" y="22" font-family="Roboto Mono,ui-monospace,monospace" font-weight="700" font-size="24" letter-spacing="-.5" fill="currentColor">inbed</text><circle cx="78" cy="19.5" r="3.4" fill="var(--acc)"/></svg></a>
+ <nav class="dnav" aria-label="Sections"><button data-v="feed" aria-pressed="true">Feed</button><button data-v="post" aria-pressed="false">Post</button><button data-v="points" aria-pressed="false">Points</button><button data-v="ledger" aria-pressed="false">Ledger</button><button data-v="sus" aria-pressed="false">SUS</button><button data-v="how" aria-pressed="false">How it works</button></nav>
+ <button class="help" data-v="how" aria-label="How it works">?</button>
+</div></header>
+
+<nav class="tabbar" aria-label="Sections">
+ <button data-v="feed" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Feed</button>
+ <button data-v="points" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Points</button>
+ <button data-v="post" class="plus" aria-pressed="false" aria-label="Post"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg></button>
+ <button data-v="sus" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2"/></svg>SUS</button>
+ <button data-v="ledger" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="8" height="6" rx="3"/><rect x="13" y="9" width="8" height="6" rx="3"/><path d="M9 12h6"/></svg>Ledger</button>
+</nav>
+
+<p class="proto">Prototype · it all lives in your browser · points are never money<span id="who" hidden></span></p>
+
+<main>
+
+<section class="view on" id="v-feed"><div class="feedgrid">
+ <div>
+  <div class="ascii" aria-hidden="true">}{ &nbsp; . &nbsp; . &nbsp; . &nbsp; &gt;&lt; &nbsp; . &nbsp; . &nbsp; . &nbsp; }{</div>
+  <div id="janitor"></div>
+  <div class="note"><p><b>Welcome to inbed.</b> Post real things: photos, writing, debates, little games. Upvotes earn points from a small monthly pool that slows down over time. No ads, no algorithm, nothing for sale.</p><p>Something wrong? Post about it. Complaints and suggestions are built in by design, and the community votes on the rules.</p><p class="meta">Help keep the server on: Venmo <b>@technicly</b> · PayPal <b>nicolascam123@icloud.com</b>. Support is a gift, not a purchase.</p></div>
+  <div id="feedlist"></div>
+ </div>
+ <aside class="rail">
+  <div class="panel"><h3>This month</h3><div id="side-stats"></div></div>
+  <div class="panel"><h3>How points work</h3><p class="meta">A small pool of points is made each month and split by upvotes. Each person earns by the square root of their upvotes, so 100 upvotes pays 10x, not 100x. One person, one phone, and a cap per person. The pool slows down on a curve the community votes on.</p><p class="meta" style="margin:0"><a href="#how">How it works →</a></p></div>
+ </aside>
+</div></section>
+
+<section class="view" id="v-post"><div class="page form">
+ <h1>New post</h1><p class="lead">Something real: a photo you took, something you wrote, a side you'll argue.</p>
+ <div class="seg" role="group" aria-label="What is it?"><button type="button" data-ty="photo" aria-pressed="true">Photo</button><button type="button" data-ty="video" aria-pressed="false">Video</button><button type="button" data-ty="writing" aria-pressed="false">Writing</button><button type="button" data-ty="debate" aria-pressed="false">Debate</button></div>
+ <select id="ptype" class="sr" aria-hidden="true" tabindex="-1"><option value="photo">Photo</option><option value="video">Video</option><option value="writing">Writing</option><option value="debate">Debate</option></select>
+ <div id="f-media"><label for="pfile">File</label><label class="drop" for="pfile"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.5"/></svg><span>Choose a photo or video</span><input type="file" id="pfile" accept="image/*,video/*"></label><div class="exif" id="exif">Capture data (time, device, location) is read on your device. Location only ever shows at city level.</div></div>
+ <label for="ptext" id="ptext-l">Caption</label><textarea id="ptext"></textarea>
+ <div id="f-debate" hidden><label for="popp">Opponent (they argue the other side)</label><input type="text" id="popp" placeholder="e.g. ada" autocomplete="off"><label for="pside">Their side</label><textarea id="pside"></textarea></div>
+ <label for="ptag">Tag a collaborator (optional)</label>
+ <div class="split"><input type="text" id="ptag" placeholder="username" autocomplete="off"><select id="psplit" aria-label="Their share"><option value="0.5">50/50</option><option value="0.3">30% to them</option><option value="0.7">70% to them</option></select></div>
+ <div class="row" style="margin-top:1.2rem"><button class="btn acc" id="psend" type="button">Post</button><span class="meta" id="pmsg" role="status"></span></div>
+</div></section>
+
+<section class="view" id="v-points"><div class="page">
+ <h1>Points</h1><p class="lead">How many points are made, how they're split, and how the community changes the curve.</p>
+ <div class="panel"><h2>The curve</h2><p class="meta">30 points a month to start, divisible into tiny fractions. The pool for the first 8 years on the current curve. The green bar is this month.</p><div class="bars" id="bars"></div><div class="meta" id="supply"></div></div>
+ <div class="panel"><h2>Vote on the curve</h2><p class="meta">Everyone votes on how fast new points slow down, weighted by trust and SUS. A steward approves the change. Votes and approvals go on the ledger.</p><div id="curvevote"></div></div>
+ <div class="panel"><h2>This month's split</h2><p class="meta">The square root of each person's weighted upvotes, shared out of the pool and capped per person. Accounts at 60+ SUS are held. Points for people trust hasn't reached yet wait until it does.</p><div class="scroll"><table id="split"></table></div></div>
+</div></section>
+
+<section class="view" id="v-ledger"><div class="page">
+ <h1>Ledger</h1><p class="lead">Every point, where it came from and where it went. Public, in order, and each entry is chained to the one before it.</p>
+ <div class="panel"><div class="row"><button class="btn" type="button" id="verify">Verify the ledger</button><button class="btn ghost" type="button" id="tamper">Try tampering</button></div><p class="meta" id="vres" role="status" aria-live="polite" style="margin:.7rem 0 0"></p></div>
+ <div class="panel"><div class="scroll"><table id="ledger"></table></div></div>
+ <div class="panel"><h3>Live</h3><div class="screen" id="screen" aria-label="Server screen (simulated)"></div><p class="meta" style="margin:.6rem 0 0">Simulated. On the real server this is a live tail of the ledger anyone can watch.</p></div>
+</div></section>
+
+<section class="view" id="v-sus"><div class="page">
+ <h1>SUS</h1><p class="lead">Everyone is here, ranked by their SUS meter, with the reasons. The meter reads the math, not opinions. At 60 or above, points are held until someone looks. Flagged isn't guilty, and anyone can appeal.</p>
+ <div class="panel"><p class="meta" style="margin:0 0 .6rem"><b>Trust</b> is separate. It starts with a few founding members known to be real, and flows to whoever they upvote. Low trust never holds anyone: your votes just count for less until trusted people upvote your posts. New accounts earn their full say over 90 days.</p><label class="row meta" style="cursor:pointer"><input type="checkbox" id="pretend"> Pretend I'm SUS (try the Turnstile check)</label></div>
+ <div id="suslist"></div>
+</div></section>
+
+<section class="view" id="v-how"><div class="page how">
+ <h1>How it works</h1><p class="lead">The whole rulebook, in plain words.</p>
+ <div class="panel"><h2>The rules</h2><ol class="rules">
+  <li><b>Post real things.</b> Photos and videos carry capture data (time, device, city-level place). The real app will sign captures in its own camera, because file data alone is easy to fake.</li>
+  <li><b>Upvotes earn points.</b> A pool of points is made each month: 30 to start, halving on a schedule. Each person earns by the square root of their weighted upvotes, so piling on votes or splitting into fake accounts gains little.</li>
+  <li><b>Caps.</b> Nobody gets more than 20% of a month's pool. Tagged collaborators split a post's points after the math, so tagging never grows the pie.</li>
+  <li><b>Points are just points.</b> They can't be bought, sold, sent out or cashed. There are no ads and nothing for sale.</li>
+  <li><b>The community sets the curve.</b> Everyone votes on how fast the pool slows down. A steward approves the change, and both go on the ledger.</li>
+  <li><b>SUS.</b> Everyone gets a public 0–100 meter with reasons: missing capture data, images too smooth for a real camera, the same picture under two names, posts in lockstep, closed upvote loops, copycat voting. At 60, points are held until someone looks.</li>
+  <li><b>Trust.</b> Starts with founding members and flows along upvotes. It scales your say; it never punishes. New accounts reach full say over 90 days.</li>
+  <li><b>Turnstile.</b> If your SUS meter passes 30, a quick human check appears before you post or vote. It switches off once you're mostly cleared.</li>
+  <li><b>Safety.</b> In the live version, every photo and video is checked before anyone else sees it: an open-source nudity classifier holds anything explicit, and known illegal images are blocked by hash matching and reported as the law requires.</li>
+  <li><b>The ledger.</b> Every event is chained by SHA-256 to the one before it. Change one old entry and every check after it fails.</li>
+ </ol></div>
+ <div class="panel"><h2>Where inbed lives</h2><div class="notepad" id="notepad"></div></div>
+ <div class="panel"><h2>PISEC OPSEC</h2><p class="meta" style="margin-top:0">We attack our own site, then report what happened, including what failed.</p>
+<p>We attacked our own system. A simulated attacker, rich and patient enough to buy hundreds of phones, plays against the rules above in a world where <b>300 of 400 accounts (75%) are fake</b>. We measure how much of the monthly points pool and the curve vote the attacker takes, how many fakes get caught, and how many real people get wrongly held. Every number is the average over seven random worlds, with the worst world in brackets.</p>
+<div class="scroll"><table><tr><th>Attack</th><th>Defense</th><th class="num">Share of points taken</th><th class="num">Curve vote taken</th><th class="num">Fakes caught</th><th class="num">Real people wrongly held</th><th class="num">Real points delayed</th></tr><tr><td>Bot farm: no phones, one image, bursts</td><td>Launch rules</td><td class="num">0% <small>(worst 0%)</small></td><td class="num">0%</td><td class="num">100%</td><td class="num">0%</td><td class="num">0%</td></tr><tr><td>Bot farm: no phones, one image, bursts</td><td>Trust flow + 90-day ramp</td><td class="num">0% <small>(worst 0%)</small></td><td class="num">0%</td><td class="num">100%</td><td class="num">0%</td><td class="num">0%</td></tr><tr><td>Bot farm: no phones, one image, bursts</td><td>+ independent judgment + trust-weighted payouts</td><td class="num">0% <small>(worst 0%)</small></td><td class="num">0%</td><td class="num">100%</td><td class="num">0%</td><td class="num">3.8%</td></tr><tr><td>Phone farm: 300 real phones, real photos, random timing</td><td>Launch rules</td><td class="num">69% <small>(worst 70%)</small></td><td class="num">75%</td><td class="num">0%</td><td class="num">0%</td><td class="num">0%</td></tr><tr><td>Phone farm: 300 real phones, real photos, random timing</td><td>Trust flow + 90-day ramp</td><td class="num">8.6% <small>(worst 27%)</small></td><td class="num">0.4%</td><td class="num">0.0%</td><td class="num">0%</td><td class="num">0%</td></tr><tr><td>Phone farm: 300 real phones, real photos, random timing</td><td>+ independent judgment + trust-weighted payouts</td><td class="num">1.6% <small>(worst 8.8%)</small></td><td class="num">0.2%</td><td class="num">0.0%</td><td class="num">0%</td><td class="num">4.8%</td></tr><tr><td>Patient farm: aged accounts, half their votes on real people</td><td>Launch rules</td><td class="num">57% <small>(worst 58%)</small></td><td class="num">75%</td><td class="num">0%</td><td class="num">0%</td><td class="num">0%</td></tr><tr><td>Patient farm: aged accounts, half their votes on real people</td><td>Trust flow + 90-day ramp</td><td class="num">11% <small>(worst 33%)</small></td><td class="num">2.2%</td><td class="num">0%</td><td class="num">0%</td><td class="num">0%</td></tr><tr><td>Patient farm: aged accounts, half their votes on real people</td><td>+ independent judgment + trust-weighted payouts</td><td class="num">1.5% <small>(worst 8.0%)</small></td><td class="num">1.5%</td><td class="num">0%</td><td class="num">0%</td><td class="num">5.9%</td></tr></table></div>
+<p><b>Trust that flows.</b> Start from a handful of founding members who are known to be real, and let trust spread along upvotes (the SybilRank idea). Fakes can upvote each other forever, but trust only gets in through real people. Scaling every vote by that trust, and giving new accounts their full say over 90 days, took the curve vote away from both phone farms. An earlier version that also held low-trust accounts caught 94% of fakes but wrongly held 32% of real people, so we dropped it: trust lowers your say, it never punishes you.</p>
+<p><b>Night 1: the patient farm.</b> The patient farm still took 11% of the points on average and 33% in its best world. It did that with volume: four times as many posts as real people, so real people's votes landed on its posts too. Two changes fixed most of it:</p>
+<ul><li><b>Independent judgment.</b> Past the first 30% of your upvotes, every extra share that goes to authors nobody trusts yet lowers your say. Real people vote all over the place. Farms vote for the farm.</li>
+<li><b>Trust-weighted payouts.</b> You get your full share once a little trust has reached you through real people's votes. The rest isn't lost: it waits in escrow and pays out in a later month, once trust arrives. A farm that real people don't vote for never gets there.</li></ul>
+<p>Together they cut the patient farm from 11% to <b>1.5%</b> of the points (worst world 8.0%), and the phone farm from 8.6% to <b>1.6%</b>, still with zero real people wrongly held. The cost: about 5.9% of real people's points are delayed until trust reaches them, mostly quiet or brand-new posters.</p>
+<p><b>What didn't work.</b> <i>Vouching</i>, where real people vouch for people they've met to make more trusted starting points, made things slightly worse in our model (11% → 14%). More starting points spread trust thinner, and the farm's camouflage votes caught some of it. We'd still like vouching for onboarding, but not as a defense. <i>Charging Turnstile per action</i> doesn't stop a farm with money: at about $0.002 a solve, pushing every action through Turnstile costs the phone farm about $7 a month for 3,648 actions. The patient farm stays under the Turnstile threshold almost entirely (1 of 300 accounts ever see it). Turnstile stops cheap bots, not people with phones.</p>
+<p><b>Still open.</b> In the worst world a patient farm keeps about 8.0% of the points by making posts real people actually like. At that point it's just posting, and we're okay losing a little there. Next up: catching accounts bought in a batch from when they first appear, and testing farms that adapt to these rules.</p>
+</div>
+</div></section>
+
+</main>
+
+<footer><pre aria-hidden="true">  }{        ><
+ ______________
+|  i n b e d . |
+|______________|
+ |            |</pre>inbed. is a prototype, maintained by Nicolas Camacho. It doesn't fully trust itself either.<br><a href="/crystalpalace/">The Man in the Tower</a> · <a href="/">The Engineering Book</a></footer>
+
+<dialog id="ts"><h3 style="margin:0 0 .4rem">Quick check</h3><p class="meta" id="ts-why" style="margin:0 0 .8rem"></p><div id="ts-box"></div><p class="meta" id="ts-msg"></p><button class="btn ghost" type="button" id="ts-cancel">Cancel</button></dialog>
+<dialog id="earlier"><h3 style="margin:0 0 .6rem">Earlier, from The Janitor</h3><div id="earlier-list"></div><button class="btn ghost" type="button" id="earlier-close" style="margin-top:.8rem">Close</button></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script>
+{
+const $=s=>document.querySelector(s),E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pt=x=>`${(+x||0).toFixed(1)} pts`;
+const ago=t=>{const s=(Date.now()-t)/1000;if(s<60)return'now';if(s<3600)return Math.floor(s/60)+'m';if(s<86400)return Math.floor(s/3600)+'h';return Math.floor(s/86400)+'d'};
+const initials=k=>String(k).replace(/[^a-z0-9]/gi,'').slice(0,2).toUpperCase()||'?';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P0=30,CAP=0.2,CURVES={'halve-12':['Halve every 12 months',12],'halve-24':['Halve every 24 months',24],'halve-6':['Halve every 6 months',6],'flat':['Flat 30 a month, forever',0]},GENESIS=new Date(2026,11,1);
+const monthIdx=()=>{const n=new Date();return (n.getFullYear()-GENESIS.getFullYear())*12+n.getMonth()-GENESIS.getMonth()};
+const HALF=()=>CURVES[(S&&S.curve)||'halve-12'][1];const pool=m=>HALF()?P0*Math.pow(.5,Math.floor(m/HALF())):P0;
+// state
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){$('#pmsg').textContent='Your browser storage is full. Delete some posts or use a smaller file.'}};
+function art(seed,hue,grain=0){const c=document.createElement('canvas');c.width=640;c.height=400;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,640,400);g.strokeStyle=`hsl(${hue},60%,40%)`;g.lineWidth=1.2;let r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+  for(let i=0;i<60;i++){g.beginPath();const y=40+i*5.5;for(let x=0;x<=640;x+=8){const h=Math.sin(x/90+seed)*30*Math.sin(i/9)+rnd()*4;x?g.lineTo(x,y+h):g.moveTo(x,y+h)}g.stroke()}if(grain){const d=g.getImageData(0,0,640,400);for(let i=0;i<d.data.length;i+=4){const n=(rnd()-.5)*grain;d.data[i]+=n;d.data[i+1]+=n;d.data[i+2]+=n}g.putImageData(d,0,0)}return c.toDataURL('image/jpeg',.8)}
+let S=load('inbed-state1',null);
+if(!S){S={me:'you',people:{you:{phone:'this device',joined:Date.now()-30*864e5},ada:{phone:'Pixel 8',joined:Date.now()-400*864e5},marco:{phone:'iPhone 15',joined:Date.now()-300*864e5},lena:{phone:'iPhone 13',joined:Date.now()-350*864e5},bot_771:{phone:'none',joined:Date.now()-2*864e5},bot_772:{phone:'none',joined:Date.now()-2*864e5}},
+ posts:[
+  {id:1,type:'photo',by:'ada',text:'Sunrise over the 405, no filter.',img:art(3,210,46),cap:{grade:'full',time:'Dec 21, 2026 6:58 AM',device:'Google Pixel 8',place:'Los Angeles area'},votes:['marco','lena','you'],tag:null,t:Date.now()-8e7},
+  {id:2,type:'debate',by:'marco',text:'Brushless motors are always worth it for small robots.',side:{by:'lena',text:'Brushed is cheaper, simpler, and fine for most beginner builds.'},votes:['ada'],sideVotes:['you','ada'],t:Date.now()-5e7},
+  {id:3,type:'writing',by:'lena',text:'Tighten your 3D printer belts. Pluck them like a guitar string. Wavy walls are usually a loose belt, not a bad slicer setting.',votes:['ada','marco'],tag:null,t:Date.now()-3e7},
+  {id:4,type:'photo',by:'bot_771',text:'amazing view!!!',img:art(9,330),cap:{grade:'none'},votes:['bot_772'],tag:null,t:Date.now()-2e7},
+  {id:5,type:'photo',by:'bot_772',text:'amazing view!!!',img:art(9,330),cap:{grade:'none'},votes:['bot_771'],tag:null,t:Date.now()-2e7+40000}],
+ flags:[],cleared:[],curve:'halve-12',cvotes:{ada:'halve-24',marco:'halve-12',lena:'halve-24'},
+ ledger:[],nextId:6};save('inbed-state1',S)}
+if(!S.curve){S.curve='halve-12';S.cvotes={}}
+// founding members: known to be real people. Trust starts with them and flows along upvotes.
+const FOUNDERS=['ada','lena','marco'];
+{const ages={you:30,ada:400,marco:300,lena:350,bot_771:2,bot_772:2};for(const k in S.people)if(!S.people[k].joined)S.people[k].joined=Date.now()-(ages[k]??0)*864e5;}
+const commit=()=>{save('inbed-state1',S);analyze().then(render)};
+
+// ---- SUS engine: everyone gets a meter, with reasons ----
+const FEAT={};const HOLD=60;
+function imgFeat(src){return new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),W=96,H=64;c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(im,0,0,W,H);const d=g.getImageData(0,0,W,H).data;const L=new Float32Array(W*H);for(let i=0;i<W*H;i++)L[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+ // brightness entropy (bits): real scenes spread out, flat fakes don't
+ const hist=new Array(32).fill(0);L.forEach(v=>hist[Math.min(31,v>>3)]++);let ent=0;hist.forEach(h=>{if(h){const q=h/L.length;ent-=q*Math.log2(q)}});
+ // fine-grain noise (Laplacian energy): camera sensors leave randomness in every pixel
+ let lap=0,n=0;for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;const v=4*L[i]-L[i-1]-L[i+1]-L[i-W]-L[i+W];lap+=v*v;n++}lap=Math.sqrt(lap/n);
+ // perceptual hash: catches the same picture posted by different accounts
+ const c2=document.createElement('canvas');c2.width=8;c2.height=8;const g2=c2.getContext('2d');g2.drawImage(im,0,0,8,8);const e=g2.getImageData(0,0,8,8).data;const v=[];for(let i=0;i<64;i++)v.push(e[i*4]+e[i*4+1]+e[i*4+2]);const avg=v.reduce((a,b)=>a+b)/64;res({ent,lap,hash:v.map(x=>x>avg?1:0)})};im.onerror=()=>res(null);im.src=src})}
+async function analyze(){for(const p of S.posts)if(p.img&&!FEAT[p.id])FEAT[p.id]=await imgFeat(p.img)}
+const ham=(a,b)=>a.reduce((s,x,i)=>s+(x!==b[i]),0);
+function susScores(){const ppl=Object.keys(S.people),out={};
+ const votesBy={};ppl.forEach(k=>votesBy[k]=new Set());for(const p of S.posts){p.votes.forEach(v=>votesBy[v]&&votesBy[v].add(p.by));(p.sideVotes||[]).forEach(v=>votesBy[v]&&votesBy[v].add(p.side.by))}
+ for(const k of ppl){let score=0;const why=[];const mine=S.posts.filter(p=>p.by===k);
+  // 1 capture data
+  const media=mine.filter(p=>p.type==='photo'||p.type==='video');if(media.length){const none=media.filter(p=>!p.cap||p.cap.grade==='none').length/media.length;if(none>0){score+=25*none;why.push(`${Math.round(none*100)}% of their photos and videos have no capture data`)}}
+  // 2 image entropy and sensor noise
+  const fs=media.map(p=>FEAT[p.id]).filter(Boolean);if(fs.length){const lap=fs.reduce((a,f)=>a+f.lap,0)/fs.length,ent=fs.reduce((a,f)=>a+f.ent,0)/fs.length;
+   if(lap<6){score+=20;why.push(`their images are unusually smooth (noise ${lap.toFixed(1)}); real camera sensors leave grain`)}if(ent<3){score+=8;why.push(`low brightness entropy (${ent.toFixed(2)} bits)`)}}
+  // 3 duplicates across accounts
+  for(const p of media){const f=FEAT[p.id];if(!f)continue;for(const q of S.posts){if(q.by===k||!FEAT[q.id])continue;if(ham(f.hash,FEAT[q.id].hash)<=4){score+=25;why.push(`posted the same picture as ${q.by}`);break}}}
+  // 4 batch posting: real moments don't arrive in bursts
+  const ts=S.posts.map(p=>p.t).sort((a,b)=>a-b);for(const p of mine){const near=S.posts.filter(q=>q.by!==p.by&&Math.abs(q.t-p.t)<120000&&q.text===p.text).length;if(near){score+=15;why.push(`posted the same thing within 2 minutes of another account`);break}}
+  if(mine.length>=4){const iv=mine.map(p=>p.t).sort((a,b)=>a-b).slice(1).map((t,i,a)=>t-(i?a[i-1]:mine.map(p=>p.t).sort((x,y)=>x-y)[0]));const mean=iv.reduce((a,b)=>a+b,0)/iv.length,sd=Math.sqrt(iv.reduce((a,b)=>a+(b-mean)**2,0)/iv.length);if(sd/mean<.15){score+=15;why.push('posts on a clockwork schedule')}}
+  // 5 vote correlation matrix: who they boost, and whether it's a closed loop
+  const V=votesBy[k];if(V.size){for(const j of ppl){if(j===k)continue;const W2=votesBy[j];const inter=[...V].filter(x=>W2.has(x)).length,uni=new Set([...V,...W2]).size;const jac=uni?inter/uni:0;
+    const mutual=V.has(j)&&W2.has(k)&&V.size===1&&W2.size===1;if(mutual){score+=25;why.push(`only upvotes ${j}, and ${j} only upvotes them back`);break}if(jac>.9&&V.size>=3){score+=15;why.push(`upvotes almost exactly the same accounts as ${j}`);break}}}
+  // 6 tags: revenue loops
+  const tagsOut=mine.filter(p=>p.tag).map(p=>p.tag.who);const back=S.posts.filter(p=>p.tag&&p.tag.who===k&&tagsOut.includes(p.by)).length;if(back>=2){score+=15;why.push('keeps tagging the same account that tags them back')}
+  // 7 community flags and the phone check
+  const fl=S.flags.filter(f=>f.who===k).length;if(fl){score+=10*fl;why.push(`flagged by ${fl} ${fl>1?'people':'person'}`)}
+  if(S.people[k].phone==='none'){score+=10;why.push('no verified phone')}
+  if(k===S.me&&S.pretend){score+=40;why.push('you pressed "pretend I\'m SUS"')}
+  if(S.cleared.includes(k)){score=Math.min(score,HOLD-1);why.push('appeal accepted, payouts released')}
+  if(!why.length)why.push('nothing unusual so far');out[k]={score:Math.min(100,Math.round(score)),why}}
+ return out}
+
+// ---- trust flow (SybilRank): trust only enters through real people's upvotes ----
+function edges(){const out={};for(const k in S.people)out[k]=[];for(const p of S.posts){p.votes.forEach(v=>out[v]&&out[v].push(p.by));(p.sideVotes||[]).forEach(v=>out[v]&&p.side&&out[v].push(p.side.by))}return out}
+function trustScores(steps=30){const out=edges(),ppl=Object.keys(S.people),seeds=FOUNDERS.filter(k=>S.people[k]);let t={};ppl.forEach(k=>t[k]=seeds.includes(k)?1:0);
+ for(let i=0;i<steps;i++){const n={};ppl.forEach(k=>n[k]=seeds.includes(k)?.15:0);for(const v of ppl){const ts=out[v].filter(k=>k in n);if(ts.length&&t[v]){const sh=.85*t[v]/ts.length;ts.forEach(k=>n[k]+=sh)}}t=n}
+ const reached=seeds.flatMap(v=>out[v].map(k=>t[k])).sort((a,b)=>a-b);const mid=reached.length?reached[Math.floor(reached.length/2)]:1;
+ const r={};ppl.forEach(k=>r[k]=mid?Math.min(1,t[k]/mid):0);return r}
+const ageDays=k=>Math.max(0,(Date.now()-(S.people[k].joined||Date.now()))/864e5);
+const ramp=k=>Math.min(1,ageDays(k)/90);
+// independent judgment: past 30% of your upvotes landing on authors nobody trusts yet, your say drops
+function independence(TR){const out=edges(),f={};for(const k in S.people){const a=out[k];if(!a.length){f[k]=1;continue}const lo=a.filter(x=>(TR[x]??0)<.05).length/a.length;f[k]=Math.max(0,1-1.5*Math.max(0,lo-.3))}return f}
+// trust-weighted payouts: full share once a quarter of typical trust reaches you; the rest waits in escrow
+const authorFactor=TR=>{const f={};for(const k in TR)f[k]=Math.min(1,4*TR[k]);return f};
+function weights(SS,TR=trustScores()){const w={},IND=independence(TR);for(const k in S.people){const sc=SS[k]?SS[k].score:0;const n=S.posts.filter(p=>p.by===k).length;w[k]=sc>=HOLD?0:(100-sc)/100*(1+Math.log2(1+n))*ramp(k)*(TR[k]??0)*IND[k]}return w}
+function trustWhy(k,TR,IND){const w=[];if(FOUNDERS.includes(k))w.push('founding member: trust starts here');else if((TR[k]??0)>=.25)w.push('trusted people have upvoted their posts');else if((TR[k]??0)>0)w.push('a little trust has reached them through upvotes; more comes as trusted people upvote their posts');else w.push('no trusted person has upvoted their posts yet, so their votes don\'t count yet (they are not held)');
+ const d=ageDays(k);if(d<90)w.push(`account is ${Math.floor(d)} days old: full say at 90 days`);if(IND[k]<1)w.push('most of their upvotes go to accounts nobody trusts yet, so their say is lower');return w}
+// economy
+function payouts(){const SS=susScores();const TR=trustScores();const flagged=new Set(Object.keys(SS).filter(k=>SS[k].score>=HOLD));const VW=weights(SS,TR),wsum=a=>a.reduce((s,x)=>s+(VW[x]??1),0);const V={},per={};
+ for(const p of S.posts){const pv=wsum(p.votes);V[p.by]=(V[p.by]||0)+pv;(per[p.by]=per[p.by]||[]).push([p,pv]);if(p.type==='debate'&&p.side){V[p.side.by]=(V[p.side.by]||0)+wsum(p.sideVotes||[])}}
+ const m=monthIdx(),P=pool(m);const w={};let W=0;for(const k in V){if(flagged.has(k)||!V[k])continue;w[k]=Math.sqrt(V[k]);W+=w[k]}
+ const pay={};for(const k in w){pay[k]=Math.min(P*w[k]/W,P*CAP)}
+ // tagged split: share of a person's reward attributable to a post goes partly to the tagged person
+ const fin={...pay};for(const k in pay){for(const[p,v]of(per[k]||[])){if(p.tag&&V[k]){const amt=pay[k]*v/V[k]*p.tag.share;fin[k]-=amt;fin[p.tag.who]=(fin[p.tag.who]||0)+amt}}}
+ for(const k in fin)fin[k]=Math.min(fin[k],P*CAP);const AF=authorFactor(TR),esc={};for(const k in fin){const full=fin[k];fin[k]=full*(AF[k]??0);if(full-fin[k]>1e-9)esc[k]=full-fin[k]}const held={};for(const k of flagged)held[k]=V[k]||0;return{P,V,fin,held,m,esc,TR}}
+
+// ---- render ----
+const capBadge=c=>c?.grade==='full'?'<span class="badge b-ok">Verified capture</span>':c?.grade==='partial'?'<span class="badge b-part">Partial capture</span>':'<span class="badge b-no">No capture data</span>';
+const UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 4 14h5v6h6v-6h5z"/></svg>';
+const upBtn=(attr,id,on,n,label)=>`<button class="up" ${attr}="${id}" aria-pressed="${on}" aria-label="${label}, ${n} upvotes">${UP}<span>${n}</span></button>`;
+let lastPop=null;
+function postCard(p,flagged){const mine=p.votes.includes(S.me);const sus=flagged.has(p.by);
+ const head=`<header class="ph"><span class="av${p.by===S.me?' me':''}" aria-hidden="true">${E(initials(p.by))}</span><div><b>${E(p.by)}</b><span class="sub">${E(p.type)} · ${ago(p.t)}</span></div><span class="right">${sus?'<span class="badge b-sus">SUS · held</span>':''}</span></header>`;
+ if(p.type==='debate')return `<article class="post">${head}<p class="q">${E(p.text)}</p><div class="debate"><div><span class="meta">${E(p.by)} argues</span><p>${E(p.text)}</p>${upBtn('data-up',p.id,mine,p.votes.length,'Upvote '+p.by)}</div><div><span class="meta">${E(p.side.by)} argues</span><p>${E(p.side.text)}</p>${upBtn('data-side',p.id,(p.sideVotes||[]).includes(S.me),(p.sideVotes||[]).length,'Upvote '+p.side.by)}</div></div><div class="pa"><button class="flag" data-flag="${E(p.by)}">Flag as SUS</button></div><div style="height:6px"></div></article>`;
+ const media=p.img?`<img class="media" src="${p.img}" alt="${E(p.text)}" loading="lazy" decoding="async">`:'';
+ const body=p.type==='writing'?`<div class="writing">${E(p.text)}</div>`:media;
+ const capline=p.cap&&p.type!=='writing'?`<div class="capmeta">${capBadge(p.cap)} ${E([p.cap.time,p.cap.device,p.cap.place].filter(Boolean).join(' · '))}</div>`:'';
+ return `<article class="post">${head}${body}<div class="pa">${upBtn('data-up',p.id,mine,p.votes.length,'Upvote')}${p.tag?`<span class="chip">with ${E(p.tag.who)} · ${Math.round(p.tag.share*100)}%</span>`:''}<button class="flag" data-flag="${E(p.by)}">Flag as SUS</button></div>${p.type==='writing'?'<div style="height:12px"></div>':`<p class="cap"><b>${E(p.by)}</b>${E(p.text)}</p>`}${capline}</article>`}
+function renderLedger(){const rows=[...S.ledger].reverse();$('#ledger').innerHTML='<tr><th>#</th><th>When</th><th>What</th><th>Who</th><th class="num">Points</th><th>Hash</th></tr>'+(rows.map(r=>`<tr><td>${r.n}</td><td>${E(new Date(r.t).toLocaleString([], {dateStyle:'short',timeStyle:'short'}))}</td><td>${E(r.what)}</td><td>${E(r.who)}</td><td class="num">${r.amt==null?'':r.amt.toFixed(2)}</td><td><code title="${E(r.h||'')}">${E((r.h||'…').slice(0,8))}</code></td></tr>`).join('')||'<tr><td colspan="6">No entries yet. Post or upvote something.</td></tr>');}
+function render(){const{P,V,fin,held,m,esc,TR}=payouts();const IND=independence(TR);const SS=susScores();const flagged=new Set(Object.keys(SS).filter(k=>SS[k].score>=HOLD));
+ $('#who').textContent=`You're "${S.me}".`;
+ $('#feedlist').innerHTML=[...S.posts].sort((a,b)=>b.t-a.t).map(p=>postCard(p,flagged)).join('')||'<p class="meta" style="text-align:center">Nothing yet.</p>';
+ if(lastPop){const b=document.querySelector(`[data-${lastPop[0]}="${lastPop[1]}"]`);if(b&&!reduced){b.classList.add('pop');if(lastPop[2]){const r=b.getBoundingClientRect(),f=document.createElement('span');f.className='plus1';f.textContent='+1';f.style.left=(r.left+r.width/2-8+scrollX)+'px';f.style.top=(r.top-6+scrollY)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),850)}}lastPop=null}
+ const tot=Object.values(fin).reduce((a,b)=>a+b,0);
+ $('#side-stats').innerHTML=`<div class="stat"><span>Pool</span><b>${pt(P)}</b></div><div class="stat"><span>Your share</span><b>${pt(fin[S.me])}</b></div><div class="stat"><span>Paid out</span><b>${pt(tot)}</b></div><div class="stat"><span>Held (SUS)</span><b>${Object.keys(held).length}</b></div>`;
+ const max=pool(0);let totalSupply=0;$('#bars').innerHTML=Array.from({length:96},(_,i)=>{totalSupply+=pool(i);return `<div class="${i===m?'now':''}" style="height:${pool(i)/max*100}%" title="Month ${i+1}: ${pool(i).toFixed(1)} points"></div>`}).join('');
+ $('#supply').textContent=`Month ${m+1}. ${CURVES[S.curve][0]}. ${HALF()?`All points ever made approach ${P0*HALF()*2}.`:'No cap on total points.'} Made in the first 8 years: ${totalSupply.toFixed(1)}.`;
+ const VW=weights(SS,TR);const tally={};for(const k in CURVES)tally[k]=0;for(const[who,v]of Object.entries(S.cvotes||{}))tally[v]=(tally[v]||0)+(VW[who]??1);const win=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];
+ $('#curvevote').innerHTML=Object.entries(CURVES).map(([k,[name]])=>`<div class="stat"><span>${k===S.curve?'<b>Now · </b>':''}${name}</span><span class="row"><b>${tally[k].toFixed(1)}</b><button class="up" data-cv="${k}" aria-pressed="${(S.cvotes||{})[S.me]===k}">Vote</button></span></div>`).join('')+`<p class="meta">Leading: ${CURVES[win][0]}. ${win===S.curve?'That\'s already the curve.':''}</p><button class="btn" id="approve" type="button" ${win===S.curve?'disabled':''}>Steward approval</button><p class="meta">In the real version only a steward can approve. Here you can try it.</p>`;
+ const ppl=Object.keys(S.people);$('#split').innerHTML='<tr><th>Person</th><th>Phone</th><th class="num">Upvotes</th><th class="num">√</th><th class="num">Points</th><th class="num">Waiting</th></tr>'+ppl.map(k=>`<tr><td>${E(k)}${flagged.has(k)?' <span class="badge b-sus">held</span>':''}${FOUNDERS.includes(k)?' <span class="chip">founding</span>':''}</td><td>${E(S.people[k].phone)}</td><td class="num">${(V[k]||0).toFixed(2)}</td><td class="num">${Math.sqrt(V[k]||0).toFixed(2)}</td><td class="num">${(fin[k]||0).toFixed(1)}</td><td class="num">${esc[k]?esc[k].toFixed(1):''}</td></tr>`).join('');
+ renderLedger();
+ $('#suslist').innerHTML=Object.entries(SS).sort((a,b)=>b[1].score-a[1].score).map(([k,v])=>{const col=v.score>=HOLD?'var(--fail)':v.score>=30?'var(--warn)':'var(--pass)';
+  return `<div class="panel"><div class="ph" style="padding:0"><span class="av${k===S.me?' me':''}" aria-hidden="true">${E(initials(k))}</span><div><b>${E(k)}${k===S.me?' (you)':''}</b><span class="sub">SUS ${v.score}/100 · trust ${Math.round((TR[k]??0)*100)}% · vote weight ×${(VW[k]??0).toFixed(2)}</span></div><span class="right">${v.score>=HOLD?'<span class="badge b-sus">held</span>':''}${FOUNDERS.includes(k)?'<span class="chip">founding</span>':''}</span></div><div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v.score}" aria-label="SUS meter"><i style="width:${Math.max(v.score,2)}%;background:${col}"></i></div><ul class="why">${v.why.map(w=>`<li>${E(w)}</li>`).join('')}${trustWhy(k,TR,IND).map(w=>`<li class="tw">Trust: ${E(w)}</li>`).join('')}</ul>${v.score>=HOLD&&!S.cleared.includes(k)?`<button class="btn ghost" style="margin-top:.6rem" data-appeal="${E(k)}">Accept appeal</button>`:''}</div>`}).join('');
+ $('#notepad').textContent=`WHERE INBED LIVES\n\nserver: one small Linux box, behind Cloudflare\nledger: ${S.ledger.length} entries\npool this month: ${P.toFixed(2)} points\ncurve: ${CURVES[S.curve][0]}\npeople: ${ppl.length}\nheld (SUS): ${Object.keys(held).join(', ')||'none'}\n\nrules:\n- one person, one phone\n- square root of upvotes, per person\n- cap ${CAP*100}% of the pool per person\n- the community votes the curve, a steward approves\n- tags split after the math\n- points are never money\n- everything public`;
+}
+// ---- hash-chained ledger: each entry's SHA-256 covers the one before it, so editing any old entry breaks every hash after it ----
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const entryBody=(e,prev)=>JSON.stringify([e.n,e.t,e.what,e.who,e.amt,prev]);
+const sha=async s=>crypto.subtle?hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))):null;
+let chainP=Promise.resolve();
+const hashFrom=i=>{chainP=chainP.then(async()=>{for(let j=i;j<S.ledger.length;j++){const e=S.ledger[j],prev=j?S.ledger[j-1].h:'genesis';if(!e.h){e.prev=prev;e.h=await sha(entryBody(e,prev))}}save('inbed-state1',S)});return chainP};
+const log=(what,who,amt=null)=>{S.ledger.push({n:S.ledger.length+1,t:Date.now(),what,who,amt});hashFrom(S.ledger.length-1).then(()=>{try{renderLedger()}catch(e){}})};
+async function verifyLedger(L=S.ledger){let prev='genesis';for(const e of L){if(e.prev!==prev)return{ok:false,at:e.n,why:'it no longer points at the entry before it'};const h=await sha(entryBody(e,prev));if(h!==e.h)return{ok:false,at:e.n,why:'its contents changed after it was written'};prev=e.h}return{ok:true,n:L.length,head:prev}}
+hashFrom(0);
+
+// ---- Turnstile: switches on when you get SUS, off once you're mostly cleared ----
+const TS_ON=30,TS_OFF=15,SITEKEY='0x4AAAAAAG9yL177hZqavo28';
+function needsCheck(){const sc=(susScores()[S.me]||{score:0}).score;if(sc>=TS_ON)S.tsOn=true;else if(sc<TS_OFF)S.tsOn=false;return !!S.tsOn}
+function guarded(why,act){if(!needsCheck()){act();return}const d=$('#ts');$('#ts-why').textContent=`Your SUS meter is up, so we check that you're a person before you ${why}. It switches off once you're mostly cleared.`;$('#ts-msg').textContent='';$('#ts-box').innerHTML='';d.showModal();
+ if(!window.turnstile){$('#ts-msg').textContent='The check could not load. Try again in a moment.';return}
+ turnstile.render('#ts-box',{sitekey:SITEKEY,callback:token=>{d.close();act(token)},'error-callback':()=>{$('#ts-msg').textContent='That did not go through. Try again.'}})}
+$('#pretend').checked=!!S.pretend;$('#pretend').addEventListener('change',e=>{S.pretend=e.target.checked;commit()});
+$('#ts-cancel').addEventListener('click',()=>$('#ts').close());
+
+// ---- the Janitor's daily post (first thing everyone sees) ----
+const DAILY='/inbed/daily/';
+// markup renderer hook: the 4am shift replaces this with colors, scramble, retype and sag
+const renderMarkup=s=>E(s.replace(/\{\{(?:sag|scramble):([^}]*)\}\}/g,'$1').replace(/\{\{retype:[^|}]*\|([^}]*)\}\}/g,'$1').replace(/&[0-9a-fk-or]/gi,''));
+function parseDaily(md){const fm={};let body=md;const m=md.match(/^---\n([\s\S]*?)\n---\n?/);if(m){m[1].split('\n').forEach(l=>{const i=l.indexOf(':');if(i>0)fm[l.slice(0,i).trim()]=l.slice(i+1).trim()});body=md.slice(m[0].length)}
+ const arts=[];const text=body.replace(/```[^\n]*\n([\s\S]*?)```/g,(_,a)=>{arts.push(a.replace(/\n$/,''));return ''}).trim();return{fm,text,arts}}
+const fmtDay=d=>new Date(d+'T12:00:00').toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'});
+const janitorCard=(d,e)=>`<a class="janitor" href="/crystalpalace/" aria-label="The Janitor, ${E(fmtDay(d))}. Read the book."><header class="ph"><span class="av" aria-hidden="true">J</span><div><b>The Janitor</b><span class="sub">${E(fmtDay(d))}</span></div></header><div class="jtext">${renderMarkup(e.text)}</div>${e.arts.map(a=>`<pre class="jart" aria-hidden="true">${E(a)}</pre>`).join('')}<span class="jread">read the book →</span></a>`;
+let DAYS=[];const DCACHE={};
+const getDay=d=>DCACHE[d]?Promise.resolve(DCACHE[d]):fetch(DAILY+d+'.md').then(r=>r.ok?r.text():Promise.reject()).then(t=>DCACHE[d]=parseDaily(t));
+async function loadJanitor(){try{DAYS=await fetch(DAILY+'index.json').then(r=>r.json());if(!DAYS.length)return;const today=new Date();const iso=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;const d=DAYS.find(x=>x<=iso)||DAYS[DAYS.length-1];
+ const e=await getDay(d);$('#janitor').innerHTML=janitorCard(d,e)+(DAYS.length>1?'<button class="jmore" type="button" id="jmore">earlier</button>':'<div style="height:12px"></div>')}catch(err){$('#janitor').innerHTML=''}}
+document.addEventListener('click',async e=>{if(e.target.id==='jmore'){const L=$('#earlier-list');L.innerHTML='<p class="meta">Loading…</p>';$('#earlier').showModal();const parts=[];for(const d of DAYS.slice(0,30)){try{parts.push(janitorCard(d,await getDay(d)))}catch(x){}}L.innerHTML=parts.join('')}
+ if(e.target.id==='earlier-close')$('#earlier').close()});
+// ---- screen sim ----
+const lines=['$ tail -f ledger.log'];const scr=()=>{$('#screen').textContent=lines.slice(-14).join('\n')};
+const pushLine=l=>{lines.push(l);scr()};
+// ---- navigation with view transitions ----
+const VIEWS=['feed','post','points','ledger','sus','how'];
+function show(v){if(!VIEWS.includes(v))v='feed';const go=()=>{document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)};
+ if(document.startViewTransition&&!reduced&&document.querySelector('.view.on')&&!document.querySelector('#v-'+v).classList.contains('on'))document.startViewTransition(go);else go();if(v!=='feed')scrollTo({top:0})}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)show(b.dataset.v)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)||'feed'));
+// ---- actions ----
+document.addEventListener('click',e=>{const cv=e.target.closest('[data-cv]');if(cv){S.cvotes=S.cvotes||{};S.cvotes[S.me]=cv.dataset.cv;log('curve vote',`${S.me}: ${CURVES[cv.dataset.cv][0]}`);pushLine(`[${new Date().toLocaleTimeString()}] CURVE VOTE ${S.me} ${cv.dataset.cv}`);commit();return}
+ if(e.target.id==='approve'){const VW=weights(susScores());const tally={};for(const[who,v]of Object.entries(S.cvotes||{}))tally[v]=(tally[v]||0)+(VW[who]??1);const win=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];S.curve=win;log('curve approved','steward: '+CURVES[win][0]);pushLine(`[${new Date().toLocaleTimeString()}] CURVE APPROVED ${win}`);commit();return}
+ const up=e.target.closest('[data-up]'),sd=e.target.closest('[data-side]'),fl=e.target.closest('[data-flag]'),ap=e.target.closest('[data-appeal]');
+ if(up||sd){const key=up?'up':'side';const p=S.posts.find(x=>x.id===+(up||sd).dataset[key]);const arr=up?p.votes:(p.sideVotes=p.sideVotes||[]);const owner=up?p.by:p.side.by;
+  if(owner===S.me)return;const i=arr.indexOf(S.me);
+  const add=()=>{arr.push(S.me);lastPop=[key,p.id,true];log('upvote',`${S.me} → ${owner}`);pushLine(`[${new Date().toLocaleTimeString()}] UPVOTE ${S.me} -> ${owner} (post ${p.id})`);commit()};
+  if(i<0){guarded('upvote',add);return}arr.splice(i,1);lastPop=[key,p.id,false];log('upvote removed',`${S.me} → ${owner}`);pushLine(`[${new Date().toLocaleTimeString()}] UNVOTE ${S.me} -> ${owner}`);commit();return}
+ if(fl){const who=fl.dataset.flag;if(who===S.me||S.flags.some(f=>f.who===who&&f.by===S.me))return;S.flags.push({who,by:S.me});log('flagged',who);pushLine(`[${new Date().toLocaleTimeString()}] SUS ${who} flagged by ${S.me}`);commit()}
+ if(ap){const who=ap.dataset.appeal;S.cleared.push(who);log('appeal accepted',who);pushLine(`[${new Date().toLocaleTimeString()}] CLEARED ${who}`);commit()}});
+// segmented control drives the hidden select the composer reads
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ty]');if(!b)return;document.querySelectorAll('[data-ty]').forEach(x=>x.setAttribute('aria-pressed',x===b));const sel=$('#ptype');sel.value=b.dataset.ty;sel.dispatchEvent(new Event('change'))});
+// composer
+const ty=$('#ptype');ty.addEventListener('change',()=>{const t=ty.value;$('#f-media').hidden=!(t==='photo'||t==='video');$('#f-debate').hidden=t!=='debate';$('#ptext-l').textContent=t==='photo'||t==='video'?'Caption':t==='debate'?'Your side':'What do you want to say?'});
+let pending=null;
+$('#pfile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;pending={img:null,cap:{grade:'none'}};const ex=$('#exif');ex.textContent='Reading…';
+ let meta=null;try{meta=window.exifr?await exifr.parse(f,{gps:true}):null}catch(err){}
+ const cap={grade:'none'};if(meta){const t=meta.DateTimeOriginal||meta.CreateDate,dev=[meta.Make,meta.Model].filter(Boolean).join(' '),hasGps=meta.latitude!=null;
+  if(t)cap.time=new Date(t).toLocaleString([], {dateStyle:'medium',timeStyle:'short'});if(dev)cap.device=dev;if(hasGps)cap.place=`near ${meta.latitude.toFixed(1)}°, ${meta.longitude.toFixed(1)}° (city level)`;
+  cap.grade=t&&dev&&hasGps?'full':(t||dev||hasGps)?'partial':'none'}
+ // downscale to a still; re-encoding also strips the file's own metadata
+ const url=URL.createObjectURL(f);const c=document.createElement('canvas');const g=c.getContext('2d');
+ const done=src=>{const s=Math.min(1,640/Math.max(src.width||src.videoWidth,src.height||src.videoHeight));c.width=(src.width||src.videoWidth)*s;c.height=(src.height||src.videoHeight)*s;g.drawImage(src,0,0,c.width,c.height);pending.img=c.toDataURL('image/jpeg',.72);URL.revokeObjectURL(url)};
+ if(f.type.startsWith('video')){const v=document.createElement('video');v.muted=true;v.src=url;v.addEventListener('loadeddata',()=>{v.currentTime=Math.min(.5,v.duration/2)});v.addEventListener('seeked',()=>done(v),{once:true});if(cap.grade==='none')cap.note='video'}
+ else{const im=new Image();im.onload=()=>done(im);im.src=url}
+ pending.cap=cap;ex.innerHTML=`${capBadge(cap)}<br>${E([cap.time||'no time',cap.device||'no device',cap.place||'no location'].join(' · '))}${f.type.startsWith('video')?'<br>Prototype keeps one still frame from the video.':''}`});
+$('#psend').addEventListener('click',()=>guarded('post',doPost));
+function doPost(){const t=ty.value,text=$('#ptext').value.trim(),msg=$('#pmsg');if(!text){msg.textContent='Write something first.';return}
+ const p={id:S.nextId++,type:t,by:S.me,text,votes:[],t:Date.now()};
+ if(t==='photo'||t==='video'){if(!pending||!pending.img){msg.textContent='Pick a file first.';return}p.img=pending.img;p.cap=pending.cap}
+ if(t==='debate'){const o=$('#popp').value.trim().toLowerCase(),side=$('#pside').value.trim();if(!o||!side){msg.textContent='A debate needs an opponent and their side.';return}if(!S.people[o])S.people[o]={phone:'unverified'};p.side={by:o,text:side};p.sideVotes=[]}
+ const tg=$('#ptag').value.trim().toLowerCase();if(tg&&tg!==S.me){if(!S.people[tg])S.people[tg]={phone:'unverified'};p.tag={who:tg,share:+$('#psplit').value}}
+ S.posts.push(p);log('post',S.me);pushLine(`[${new Date().toLocaleTimeString()}] POST ${S.me} ${t} #${p.id}`);commit();
+ ['#ptext','#popp','#pside','#ptag'].forEach(s=>$(s).value='');$('#pfile').value='';pending=null;$('#exif').textContent='Posted.';msg.textContent='Posted. It\'s in the feed.';setTimeout(()=>show('feed'),600)}
+
+document.addEventListener('click',async e=>{
+ if(e.target.id==='verify'){const o=$('#vres');o.textContent='Checking every hash…';await chainP;const r=await verifyLedger();o.innerHTML=r.ok?`<b style="color:var(--acc)">Verified.</b> All ${r.n} entries chain correctly. Latest hash <code>${E((r.head||'').slice(0,16))}…</code>`:`<b style="color:var(--fail)">Tampering detected at entry #${r.at}:</b> ${E(r.why)}.`}
+ if(e.target.id==='tamper'){const o=$('#vres');await chainP;if(S.ledger.length<2){o.textContent='Post or upvote something first, so there is a history to tamper with.';return}
+  const copy=S.ledger.map(x=>({...x}));const i=Math.floor(copy.length/2);copy[i].who=copy[i].who+' (edited)';const r=await verifyLedger(copy);
+  o.innerHTML=`We secretly changed entry #${copy[i].n} in a copy ("who" → "${E(copy[i].who)}"). <b style="color:var(--fail)">Caught at entry #${r.at}:</b> ${E(r.why)}. Your real ledger wasn't touched.`}
+});
+loadJanitor();
+analyze().then(()=>{render();scr();const pr=payouts();const stamp=new Date().toDateString();if(load('inbed-snap','')!==stamp){for(const k in pr.fin)if(pr.fin[k]>0)log('month so far',k,pr.fin[k]);save('inbed-snap',stamp);commit()}});
+show(location.hash.slice(1)||'feed');
+setInterval(()=>pushLine(`[${new Date().toLocaleTimeString()}] heartbeat · ledger ${S.ledger.length} entries · pool ${pool(monthIdx()).toFixed(1)} pts`),6000);
+}
+</script>
+</body>
+</html>

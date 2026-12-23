@@ -110,7 +110,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <input id="gatep" inputmode="numeric" autocomplete="off" aria-label="Passcode" style="font:20px 'Roboto Mono',monospace;text-align:center;padding:.6rem;width:100%;border:2px solid #141414;letter-spacing:.3em">
 <button type="submit" style="margin-top:.8rem;min-height:44px;width:100%;border:2px solid #141414;background:#141414;color:#fff;font:700 15px 'Roboto Mono',monospace;cursor:pointer">Enter</button>
 <p id="gatem" style="font-size:13px;color:#ff3fa4;min-height:1.4em" role="status"></p>
-<p style="font-size:12px;color:#666">Looking for the novel? <a href="/crystalpalace/">The Man in the Tower</a> · <a href="/picoin/">PiCoin?</a></p></form></div>
+<p style="font-size:12px;color:#666">Looking for the novel? <a href="/crystalpalace/">The Man in the Tower</a> · <a href="/inbed/">inbed.</a></p></form></div>
 <script>{let ok=false;try{ok=localStorage.getItem('eb-gate')==='1'}catch(e){}const g=document.getElementById('gate');if(ok)g.remove();else{document.documentElement.style.overflow='hidden';
 document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault();if(document.getElementById('gatep').value.trim()==='1337'){try{localStorage.setItem('eb-gate','1')}catch(err){}document.documentElement.style.overflow='';g.remove()}else document.getElementById('gatem').textContent='Nope.'});document.getElementById('gatep').focus()}}</script>
 
