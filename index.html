@@ -431,14 +431,28 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <div class="uline unc notranslate" translate="no"><b>Units</b>teeth · mm module · N·m · rpm</div><div class="todo">Nicolas: friction, grip, and why brakes get hot.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c14" data-sec="Checking the machine"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">17</div><h2>Checking the machine’s work</h2>
+<article id="power" data-sec="Power transmission"><div class="cite unc">Learned in<br><b>MAE 162A · Intro to Mechanisms and Mechanical Systems</b></div><div class="num">17</div><h2>Power transmission: powertrains and gear trains</h2>
+<div class="uline unc notranslate" translate="no"><b>Units</b>N·m torque · rpm · W or hp · ratio (no units)</div>
+<div class="unc"><p>Power has to get from where it's made, a [[Motors|motor]] or an engine, to where it's used, a wheel or a weapon. Everything in between is the powertrain: [[Shafts|shafts]], [[Gears|gears]], [[Belts and brakes|belts and chains]], and the [[Bearings|bearings]] that hold it all.</p>
+<p><b>The one rule:</b> power in = power out, minus friction. Power is torque times speed, so a gear train can trade one for the other but never make more. Slow it down 5 times and you get about 5 times the torque.</p>
+<p><b>Gear trains.</b> Stack gear pairs and their ratios multiply: a 3:1 stage driving a 4:1 stage is 12:1. That's a compound gear train, and it's how a fast little motor turns a big slow wheel.</p>
+<h3>Dead axle vs live axle</h3>
+<p>A <b>dead axle</b> doesn't turn. It's a fixed pin, and the wheel spins on bearings around it. The axle only has to hold the weight (it only sees bending), so it can be simple and light. A trailer axle is a dead axle.</p>
+<p>A <b>live axle</b> turns with the wheel and carries the torque to it. Now the shaft sees bending and twisting at the same time, needs keys or splines to grip the wheel, and needs bearings at its ends. A car's driven rear axle is a live axle.</p>
+<p>In combat robots this is a real decision: dead axles survive hits better, because the shaft isn't also carrying torque, so the drive usually goes into the wheel through a sprocket or pulley bolted to its side.</p></div>
+<p>GridCalc has a whole gear trains workbook for this: involute spur gears, AGMA gear stress, and STEP export so you can drop the gears straight into CAD.</p>
+<div class="todo">Nicolas: your battlebot drivetrain, and a GridCalc gear-train embed.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Open the gear trains workbook in GridCalc →</a>
+</article>
+
+<article id="c14" data-sec="Checking the machine"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">18</div><h2>Checking the machine’s work</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>N tension · m/s · kW · °C</div>
 <p class="unc">An AI is a calculator that talks. It never gets tired and it never gets suspicious. You have to be the suspicious one. Before you trust any number, ask three questions: Is it the right size? Are the units right? Would I bet my own hand on it?</p>
 <div class="todo">Nicolas: order-of-magnitude checks, unit checks, and stories of numbers that were wrong.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="fluids" data-sec="Fluids"><div class="cite unc">Learned in<br><b>MAE 103 · Elementary Fluid Mechanics</b></div><div class="num">18</div><h2>Fluids</h2>
+<article id="fluids" data-sec="Fluids"><div class="cite unc">Learned in<br><b>MAE 103 · Elementary Fluid Mechanics</b></div><div class="num">19</div><h2>Fluids</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>Pa · kPa · m/s · m³/s · kg/m³ · Reynolds number (no units)</div>
 <div class="unc"><p>A fluid is anything that flows: water, air, oil, even the gas in a jet engine. Pressure pushes it, flow is how much moves, and narrow pipes fight back. Sound familiar? It's the same picture as [[Circuits|circuits]], which is why fluids made circuits click for me.</p>
 <p>Two ideas carry most of it. Bernoulli: where a fluid speeds up, its pressure drops. And the Reynolds number from [[Units]]: small means smooth, slow flow, big means turbulence.</p></div>
@@ -449,7 +463,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c16" data-sec="Thermodynamics"><div class="cite">Learned in<br><b>MAE 105A and 133A · with Prof. Ravnesh Amar</b></div><div class="num">19</div><h2>Thermodynamics</h2>
+<article id="c16" data-sec="Thermodynamics"><div class="cite">Learned in<br><b>MAE 105A and 133A · with Prof. Ravnesh Amar</b></div><div class="num">20</div><h2>Thermodynamics</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>mm or inches, pick one and stay there</div>
 <h3>The map</h3>
 <style>.tmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--ink);border:2px solid var(--ink);margin:1rem 0}.tmap section{background:#fff;padding:1rem}.tmap h4{font:800 17px Archivo,system-ui,sans-serif;margin:0}.tmap .lead{font-size:13px;color:var(--soft);margin:.2rem 0 .7rem}.tmap dl{margin:0}.tmap dt{font-size:12px;color:var(--soft);margin-top:.6rem}.tmap dd{margin:0;font-weight:700;font-size:14px;overflow-wrap:anywhere}</style>
@@ -461,7 +475,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c18" data-sec="Relativity"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">20</div><h2>Relativity: why an engineer should care</h2>
+<article id="c18" data-sec="Relativity"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">21</div><h2>Relativity: why an engineer should care</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>μs · m/s · J</div>
 <p class="yap">I took the class and got an A, and it still felt fake. Clocks slowing down? Mass turning into energy? It sounds out of touch with reality. It isn't. You use it every time you open a map on your phone.</p>
 <div class="unc"><p><b>GPS.</b> The satellites' clocks feel weaker gravity, so they run fast by about 45 microseconds a day. They're also moving fast, which slows them by about 7. Net: about 38 microseconds a day fast. Ignore that and your position drifts by roughly 10 km every day. So engineers set the satellite clocks to tick slightly slow before launch.</p>
@@ -472,7 +486,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="circuits" data-sec="Circuits"><div class="cite">Learned in<br><b>ECE 100 with Professor Aydin Babakhani</b></div><div class="num">21</div><h2>Circuits</h2>
+<article id="circuits" data-sec="Circuits"><div class="cite">Learned in<br><b>ECE 100 with Professor Aydin Babakhani</b></div><div class="num">22</div><h2>Circuits</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>V (volts) · A (amps) · Ω (ohms) · W (watts)</div>
 <p class="yap">EE 100 was probably the hardest class I ever took. I watched every single lecture from a famous UCLA professor, Behzad Razavi, the GOAT, and took notes on every one. I learned it mostly from him.</p>
 <p class="yap">Circuits were almost like a series of pipes I couldn't put together in my mind. Then I learned fluids, and somehow it made more sense.</p>
@@ -483,7 +497,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="statespace" data-sec="State space"><div class="cite">Learned in<br><b>MAE 107 with Professor Robert M'Closkey</b></div><div class="num">22</div><h2>State space and control</h2>
+<article id="statespace" data-sec="State space"><div class="cite">Learned in<br><b>MAE 107 with Professor Robert M'Closkey</b></div><div class="num">23</div><h2>State space and control</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>whatever each state is measured in: m, m/s, rad, V</div>
 <div class="unc"><p>Describe a machine with a short list of numbers that tells you everything about it right now: an elevator's position and speed, a pendulum's angle and spin. That list is the state. Picture each number as an axis, like x and y on a graph, and the machine is a single point moving through that space. Control is the art of steering that point where you want it.</p></div>
 <p class="yap">A friend of mine, Tyler Veness, wrote the book on this, literally: <a href="https://github.com/calcmogul/controls-engineering-in-frc" target="_blank" rel="noopener"><i>Controls Engineering in the FIRST Robotics Competition</i></a>, graduate-level control theory for high schoolers. It's free.</p>
@@ -492,7 +506,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 </article>
 
 <div class="part" id="making"><span>Part II</span><h2>Making</h2><p>Only here if you want it. The theory above stands on its own; this is where it meets a workbench. Pick an edition at the top and it adapts to you: prototyping, hardware, code, or Mom.</p></div>
-<article id="c15" data-sec="CAD programs"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">23</div><h2>CAD programs</h2>
+<article id="c15" data-sec="CAD programs"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">24</div><h2>CAD programs</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>whatever the problem uses: check them all</div>
 <p class="unc">CAD is where a machine exists before it exists. You draw the parts, put them together into assemblies, and test them on screen before cutting any metal.</p>
 <p class="unc">SolidWorks also has tools for a lot of what's in this book: DFMXpress flags parts that are hard to machine, TolAnalyst adds up tolerance stacks, and Simulation runs stress and fatigue checks. See [[DFM]].</p>
@@ -500,7 +514,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="motors" data-sec="Motors"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">24</div><h2>Motors: brushed and brushless</h2>
+<article id="motors" data-sec="Motors"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">25</div><h2>Motors: brushed and brushless</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>V · A · W · rpm · N·m · Kv (rpm per volt)</div>
 <div class="unc"><p>A motor turns electricity into turning [[Forces|force]]. Every electric motor works the same way underneath: a magnet and a coil push on each other, and something keeps switching the current so they never settle.</p>
 <p><b>Brushed motors</b> do the switching with carbon brushes rubbing on a spinning copper ring. Two wires, connect a battery, it spins. Cheap and simple, but the brushes wear out and spark.</p>
@@ -511,7 +525,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="software" data-sec="Software"><div class="cite">Learned in<br><b>P20 · professor: Nicolas adds</b></div><div class="num">25</div><h2>Software engineering</h2>
+<article id="software" data-sec="Software"><div class="cite">Learned in<br><b>P20 · professor: Nicolas adds</b></div><div class="num">26</div><h2>Software engineering</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>none, but test everything like it has them</div>
 <p class="yap">An Iranian professor taught my P20 class at UCLA and helped me learn to code. Now I do almost everything in Python with AI.</p>
 <div class="unc"><p>Code is just instructions a computer follows exactly. Most of it is four ideas: values you store, decisions (if this, do that), loops (do it again), and functions (name a chunk so you can reuse it).</p>
@@ -520,7 +534,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="sheets" data-sec="Spreadsheets"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">26</div><h2>Spreadsheets</h2>
+<article id="sheets" data-sec="Spreadsheets"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">27</div><h2>Spreadsheets</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>whatever your cells hold: label them</div>
 <div class="unc"><p>Most engineering in the real world happens in a spreadsheet. Excel, Google Sheets, or [[The engine: GridCalc|GridCalc]], the engineering spreadsheet this book runs on.</p>
 <p>The habits that matter: inputs in one place, clearly labeled with units. Formulas that point at cells, never typed-in numbers. One calculation per cell so you can check each step. And a sanity check at the end: does the answer have the right units and the right size?</p></div>
@@ -528,7 +542,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="dfm" data-sec="DFM"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">27</div><h2>Design for manufacturing and assembly</h2>
+<article id="dfm" data-sec="DFM"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">28</div><h2>Design for manufacturing and assembly</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>mm · µm · ± tolerance</div>
 <p class="yap">At an internship I designed parts for a press fit and laser cut them all to a tolerance. Then I realized: oh shoot, the bushings themselves have a tolerance too. My holes were right, but the parts going into them weren't exactly the size on the drawing. Next time the company makes more, they're going to ask the machinist to design for assembly.</p>
 <div class="unc"><p><b>Every part is a little wrong.</b> A 10 mm bushing might really be anywhere from 9.98 to 10.02 mm. A laser-cut hole has its own spread. A press fit only works if the smallest hole is still smaller than the biggest pin, by the right amount. Add up every part's worst case and that's a tolerance stack.</p>
@@ -537,7 +551,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="econ" data-sec="Economics"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">28</div><h2>Engineering economics</h2>
+<article id="econ" data-sec="Economics"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">29</div><h2>Engineering economics</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>$ · hours · units per year</div>
 <div class="unc"><p>Every design is also a price. The best part is often not the strongest one; it's the one that's strong enough, cheap enough, and can be made fast enough.</p>
 <p>The basics: a bill of materials (every part and what it costs), the difference between one-time costs (tooling, design time) and per-part costs (material, machine time), and the break-even point where making it yourself beats buying it. And money now is worth more than money later, which is why companies care when a design pays for itself.</p></div>
