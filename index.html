@@ -379,6 +379,16 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <article id="c6" data-sec="Fatigue"><div class="cite unc">Learned in<br><b>MAE 156A · Advanced Strength of Materials</b></div><div class="num">9</div><h2>Fatigue: why paperclips snap</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>MPa · safety factor has no units</div>
 <p class="unc">Bend a paperclip once and it’s fine. Bend it back and forth twenty times and it snaps, even though no single bend was too much. That’s fatigue, and it breaks more real machines than anything else. Shafts, springs, bolts and wings all live through millions of small loads.</p>
+<h3>Goodman and friends</h3>
+<div class="unc"><p>A part that's loaded over and over sees two kinds of stress at once: a steady part (the <b>mean stress</b>, σm) and a part that swings back and forth (the <b>alternating stress</b>, σa). Steady stress is what static strength handles. The swinging part is what fatigue eats.</p>
+<p><b>The endurance limit.</b> Test enough steel samples and you find a stress, called the endurance limit Se, below which they survive basically forever. For a polished steel test bar it's about half the ultimate strength (Se ≈ 0.5·Sut, topping out around 700 MPa). Real parts are rougher, bigger and hotter, so you knock it down with correction factors, often to half of that again.</p>
+<p><b>The Goodman line.</b> Draw a line from Se on the alternating axis to Sut on the mean axis. Any combination of steady and swinging stress under the line survives forever. The safety factor n comes from:</p>
+<p style="text-align:center;font-weight:700">σa/Se + σm/Sut = 1/n</p>
+<p>Its cousins: <b>Soderberg</b> uses the yield strength instead of Sut, so it's more cautious. <b>Gerber</b> uses a curve instead of a line, closer to real test data but less conservative. Most designers start with Goodman.</p>
+<p>And the part that breaks real machines: sharp corners, holes and scratches concentrate stress. A notch can multiply the local stress two or three times (the factor Kf), which is why shafts break at their shoulders and why good designs round every inside corner.</p></div>
+<div class="sim notranslate unc" translate="no"><canvas id="s-goodman" height="260" aria-label="Goodman diagram"></canvas>
+<div class="ctl"><label>Steady stress σm <input type="range" id="gm" min="0" max="600" value="150"></label><label>Swinging stress σa <input type="range" id="ga" min="0" max="400" value="120"></label><span class="read" id="goodman-read"></span></div>
+<div class="cap">Steel with Sut = 600 MPa, Se = 250 MPa after corrections. Pink: fails. Yellow: survives, safety factor under 2. Cyan: safety factor of 2 or more.</div></div>
 <div class="todo">Nicolas: cycles, endurance limit, why sharp corners kill parts.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
@@ -485,6 +495,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <article id="c15" data-sec="CAD programs"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">23</div><h2>CAD programs</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>whatever the problem uses: check them all</div>
 <p class="unc">CAD is where a machine exists before it exists. You draw the parts, put them together into assemblies, and test them on screen before cutting any metal.</p>
+<p class="unc">SolidWorks also has tools for a lot of what's in this book: DFMXpress flags parts that are hard to machine, TolAnalyst adds up tolerance stacks, and Simulation runs stress and fatigue checks. See [[DFM]].</p>
 <div class="todo">Nicolas: SolidWorks is my main kit. Compare it with Onshape, Fusion, FreeCAD and the rest: what each is good at, what it costs, and where AI fits in.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
@@ -506,6 +517,31 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <div class="unc"><p>Code is just instructions a computer follows exactly. Most of it is four ideas: values you store, decisions (if this, do that), loops (do it again), and functions (name a chunk so you can reuse it).</p>
 <p>For engineers, the rule is the same as everywhere else in this book: an AI can write the code fast, but you still have to check it. Run it on a case where you already know the answer before you trust it on one where you don't.</p></div>
 <div class="todo">Nicolas: Python for engineers, version control, how you work with AI, and your professor's name.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+</article>
+
+<article id="sheets" data-sec="Spreadsheets"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">26</div><h2>Spreadsheets</h2>
+<div class="uline unc notranslate" translate="no"><b>Units</b>whatever your cells hold: label them</div>
+<div class="unc"><p>Most engineering in the real world happens in a spreadsheet. Excel, Google Sheets, or [[The engine: GridCalc|GridCalc]], the engineering spreadsheet this book runs on.</p>
+<p>The habits that matter: inputs in one place, clearly labeled with units. Formulas that point at cells, never typed-in numbers. One calculation per cell so you can check each step. And a sanity check at the end: does the answer have the right units and the right size?</p></div>
+<div class="todo">Nicolas: Excel basics, GridCalc vs Excel, and a worked example.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+</article>
+
+<article id="dfm" data-sec="DFM"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">27</div><h2>Design for manufacturing and assembly</h2>
+<div class="uline unc notranslate" translate="no"><b>Units</b>mm · µm · ± tolerance</div>
+<p class="yap">At an internship I designed parts for a press fit and laser cut them all to a tolerance. Then I realized: oh shoot, the bushings themselves have a tolerance too. My holes were right, but the parts going into them weren't exactly the size on the drawing. Next time the company makes more, they're going to ask the machinist to design for assembly.</p>
+<div class="unc"><p><b>Every part is a little wrong.</b> A 10 mm bushing might really be anywhere from 9.98 to 10.02 mm. A laser-cut hole has its own spread. A press fit only works if the smallest hole is still smaller than the biggest pin, by the right amount. Add up every part's worst case and that's a tolerance stack.</p>
+<p><b>Design for manufacturing (DFM)</b> means drawing parts the shop can actually make: tool-sized corners, standard hole sizes, tolerances only as tight as they need to be (every extra decimal costs money). <b>Design for assembly (DFA)</b> means parts that go together one way, fast, without fiddling: fewer screws, self-locating features, nothing that can go in upside down.</p></div>
+<div class="todo">Nicolas: fits (press, slip, clearance), tolerance stacks with a GridCalc sheet, and the DFM tools in SolidWorks.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+</article>
+
+<article id="econ" data-sec="Economics"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">28</div><h2>Engineering economics</h2>
+<div class="uline unc notranslate" translate="no"><b>Units</b>$ · hours · units per year</div>
+<div class="unc"><p>Every design is also a price. The best part is often not the strongest one; it's the one that's strong enough, cheap enough, and can be made fast enough.</p>
+<p>The basics: a bill of materials (every part and what it costs), the difference between one-time costs (tooling, design time) and per-part costs (material, machine time), and the break-even point where making it yourself beats buying it. And money now is worth more than money later, which is why companies care when a design pays for itself.</p></div>
+<div class="todo">Nicolas: what you learned about cost from internships and building things.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -775,11 +811,19 @@ const sims={
    dim(g,cx+Bw/2*sc+16,cy-H/2*sc,cx+Bw/2*sc+16,cy+H/2*sc,H+' mm');
    const verdict=SF<1?'It breaks.':SF<2?'It holds, but the safety factor is too low.':SF>4?'It holds, but it’s heavier than it needs to be.':'Pass.';
    document.getElementById('ibeam-read').innerHTML=`<span class="verdict" style="background:${col}">${verdict}</span> Stress ${Math.round(sig)} MPa · safety factor ${SF.toFixed(2)} · ${kg.toFixed(0)} kg of steel`},
+ goodman(o){const{g,w,h}=o;g.clearRect(0,0,w,h);const Sut=600,Se=250,m=v('gm'),aa=v('ga');const x0=50,y0=h-34,X=x=>x0+x/700*(w-x0-16),Y=y=>y0-y/420*(y0-16);
+   g.strokeStyle=INK;g.lineWidth=1.2;g.beginPath();g.moveTo(x0,16);g.lineTo(x0,y0);g.lineTo(w-16,y0);g.stroke();
+   g.fillStyle=INK;g.font='11px "Roboto Mono",monospace';g.textAlign='center';g.fillText('steady stress σm (MPa)',(x0+w)/2,h-6);g.save();g.translate(12,(y0+16)/2);g.rotate(-Math.PI/2);g.fillText('swinging σa',0,0);g.restore();
+   g.strokeStyle=ST;g.lineWidth=2;g.beginPath();g.moveTo(X(0),Y(Se));g.lineTo(X(Sut),Y(0));g.stroke();
+   g.strokeStyle=ST;g.setLineDash([5,5]);g.lineWidth=1;g.beginPath();g.moveTo(X(0),Y(Se/2));g.lineTo(X(Sut/2),Y(0));g.stroke();g.setLineDash([]);
+   g.fillStyle=ST;g.textAlign='left';g.fillText('Goodman line',X(Sut*.45)+6,Y(Se*.55)-4);g.fillText('n = 2',X(Sut*.18),Y(Se*.38)+14);
+   const n=1/(aa/Se+m/Sut||1e-9),col=n<1?'#ff3fa4':n<2?'#e8b10c':'#00b4d8';g.fillStyle=col;g.beginPath();g.arc(X(m),Y(aa),7,0,7);g.fill();
+   document.getElementById('goodman-read').innerHTML=`<span class="verdict" style="background:${col}">${n<1?'Fails in fatigue':n<2?'Survives, thin margin':'Pass'}</span> safety factor ${isFinite(n)?n.toFixed(2):'∞'}`},
  gears(o,t){const{g,w,h}=o;g.clearRect(0,0,w,h);const n1=v('g1'),n2=v('g2');const m=Math.min(w/((n1+n2)*1.3),h/(n2*1.25));const r1=n1*m/2,r2=n2*m/2;const cy=h/2,c1=w/2-(r1+r2)/2,c2=c1+r1+r2;
    gear(g,c1,cy,r1,n1,t,INK);gear(g,c2,cy,r2,n2,-t*n1/n2+Math.PI/n2,P2);spin(g,c1,cy,r1*1.3,1,t);spin(g,c2,cy,r2*1.18,-1,t*n1/n2);
    document.getElementById('gear-read').textContent=`${(n2/n1).toFixed(2)}× slower, ${(n2/n1).toFixed(2)}× more turning force`}
 };
-const map={hero:'hero','s-lever':'lever','s-stress':'stress','s-beam':'beam','s-spring':'spring','s-gears':'gears','s-truss':'truss','s-ibeam':'ibeam'};
+const map={hero:'hero','s-lever':'lever','s-stress':'stress','s-beam':'beam','s-spring':'spring','s-gears':'gears','s-truss':'truss','s-ibeam':'ibeam','s-goodman':'goodman'};
 const live={};for(const id in map){live[id]=cv(id)}
 const anim=new Set(['hero','s-gears']);let vis=new Set();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target.id):vis.delete(e.target.id)));
