@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PiCoin?</title>
+<meta name="description" content="PiCoin? A prototype for a social exchange where real photos, videos, writing and debates earn a tiny, fixed, halving supply of coin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#121212;--soft:#6b6b6b;--line:#e6e6e6;--pi:#2f5bd8;--pass:#00b4d8;--warn:#e8b10c;--fail:#ff3fa4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Roboto Mono",ui-monospace,monospace;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;margin:0;line-height:1.1}
+a{color:inherit}
+button,input,textarea,select{font:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:2px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding-block:14px}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.brand h1{font-size:26px;font-weight:800}
+.brand h1 i{font-style:normal;color:var(--pi)}
+nav{display:flex;gap:.3rem;flex-wrap:wrap;margin-left:auto}
+nav button{min-height:40px;padding:0 .9rem;border:1.5px solid var(--ink);background:#fff;cursor:pointer;font-weight:700;font-size:13px}
+nav button[aria-pressed=true]{background:var(--ink);color:#fff}
+.proto{background:#f4f6fd;border-bottom:1px solid var(--line);font-size:12px}
+.proto .wrap{padding-block:8px}
+</style>
+<header><div class="wrap">
+  <a class="brand" href="#feed" aria-label="PiCoin home"><svg width="42" height="42" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8a42 42 0 1 1-29.7 71.7" fill="none" stroke="#121212" stroke-width="7" stroke-linecap="round"/><path d="M20.3 79.7A42 42 0 0 1 40 9.2" fill="none" stroke="#2f5bd8" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 0"/><circle cx="44" cy="96" r="0" /><text x="50" y="66" text-anchor="middle" font-family="Archivo,system-ui" font-weight="800" font-size="50" fill="#121212">π</text><circle cx="46.5" cy="8.4" r="4.2" fill="#2f5bd8"/></svg><h1>PiCoin<i>?</i></h1></a>
+  <nav aria-label="Sections"><button data-v="feed" aria-pressed="true">Feed</button><button data-v="post" aria-pressed="false">Post</button><button data-v="econ" aria-pressed="false">Economy</button><button data-v="ledger" aria-pressed="false">Ledger</button><button data-v="sus" aria-pressed="false">SUS</button><button data-v="home" aria-pressed="false">Where it lives</button><button data-v="code" aria-pressed="false">Code</button></nav>
+</div></header>
+<div class="proto"><div class="wrap">Prototype. Everything here lives only in your browser. No real coin, no real money, nothing leaves this device. <span id="who"></span></div></div>
+
+<style>
+main{padding-block:24px 60px}
+.view{display:none}.view.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{border:1.5px solid var(--ink);padding:14px;margin-bottom:16px;background:#fff}
+.card .top{display:flex;justify-content:space-between;gap:.6rem;font-size:12px;color:var(--soft);flex-wrap:wrap}
+.card .top b{color:var(--ink)}
+.card img{width:100%;display:block;margin:.6rem 0;border:1px solid var(--line)}
+.card p{margin:.5rem 0}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:.1rem .45rem;color:#fff}
+.b-ok{background:var(--pass)}.b-part{background:var(--warn)}.b-no{background:var(--soft)}.b-sus{background:var(--fail)}
+.meta{font-size:11px;color:var(--soft)}
+.acts{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.4rem}
+.up{min-height:40px;padding:0 .9rem;border:1.5px solid var(--ink);background:#fff;cursor:pointer;font-weight:700}
+.up[aria-pressed=true]{background:var(--pi);border-color:var(--pi);color:#fff}
+.flag{min-height:40px;padding:0 .7rem;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:12px;color:var(--soft)}
+.debate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.debate>div{border:1px solid var(--line);padding:10px}
+@media(max-width:520px){.debate{grid-template-columns:minmax(0,1fr)}}
+.side h3{font-size:16px;margin-bottom:.6rem}
+.stat{border-bottom:1px solid var(--line);padding:.5rem 0;display:flex;justify-content:space-between;gap:.5rem}
+.stat b{font-size:18px}
+</style>
+<main class="wrap">
+
+<section class="view on" id="v-feed"><div class="grid">
+  <article class="card" style="border-color:var(--pi);border-width:2px"><div class="top"><b>nic</b><span>pinned</span></div>
+<p><b>Merry Christmas y'all!</b> I made this for fun. I'm a broke college student and need money for projects. You can support me or just post and interact on the website. Complaints and suggestions are built in by design, but there's no complaint box. Just @nic if something's wrong!</p>
+<p>The code is open source: see the Code tab.</p>
+<p class="meta">Support the projects: Venmo <b>@technicly</b> · PayPal <b>nicolascam123@icloud.com</b>. Support is a gift, not a purchase. PiCoin? is a prototype and isn't for sale.</p></article>
+<div id="feedlist"></div>
+  <aside class="side">
+    <div class="card"><h3>This month</h3><div id="side-stats"></div></div>
+    <div class="card"><h3>How it pays</h3><p class="meta">A fixed pool is made each month and halves every year, like Bitcoin. It's split by upvotes, but each person earns by the square root of their upvotes, so 100 upvotes pays 10x, not 100x. One person, one phone. Payouts are capped per person. Tagged people split a post's reward after it's worked out, so tagging never makes the pie bigger.</p></div>
+  </aside>
+</div></section>
+
+<style>
+.form label{display:block;font-weight:700;font-size:13px;margin:.9rem 0 .3rem}
+.form input[type=text],.form textarea,.form select{width:100%;padding:.6rem;border:1.5px solid #bbb;font-size:16px}
+.form textarea{min-height:6em}
+.go{min-height:44px;padding:0 1.2rem;border:2px solid var(--pi);background:var(--pi);color:#fff;font-weight:700;cursor:pointer;margin-top:1rem}
+.exif{border:1px dashed #bbb;padding:.7rem;font-size:12px;margin-top:.6rem}
+.split{display:flex;gap:.6rem;align-items:center}
+</style>
+<section class="view" id="v-post"><div class="grid"><div class="card form">
+  <h2>Post something real</h2>
+  <label for="ptype">What is it?</label>
+  <select id="ptype"><option value="photo">Photo</option><option value="video">Video</option><option value="writing">Writing</option><option value="debate">Debate</option></select>
+  <div id="f-media"><label for="pfile">File</label><input type="file" id="pfile" accept="image/*,video/*"><div class="exif" id="exif">Pick a photo or video. Capture data (time, device, location) is read on your device. Location is only ever shown at city level.</div></div>
+  <label for="ptext" id="ptext-l">Caption</label><textarea id="ptext"></textarea>
+  <div id="f-debate" hidden><label for="popp">Opponent's username (they argue the other side)</label><input type="text" id="popp" placeholder="e.g. ada"><label for="pside">Their side</label><textarea id="pside"></textarea></div>
+  <label for="ptag">Tag a collaborator (optional)</label>
+  <div class="split"><input type="text" id="ptag" placeholder="username"><select id="psplit" aria-label="Their share"><option value="0.5">50/50</option><option value="0.3">30% to them</option><option value="0.7">70% to them</option></select></div>
+  <button class="go" id="psend" type="button">Post</button>
+  <p class="meta" id="pmsg" role="status"></p>
+</div>
+<aside class="side"><div class="card"><h3>Why the capture data</h3><p class="meta">The point of PiCoin? is that every photo and video is a real moment. The real version would sign each capture in the app's own camera (C2PA content credentials), because file data alone is easy to fake. This prototype reads the file data and grades it: full, partial or none.</p></div></aside>
+</div></section>
+
+<style>
+.bars{display:flex;align-items:flex-end;gap:3px;height:160px;border-bottom:1.5px solid var(--ink);margin:.8rem 0 .3rem}
+.bars div{flex:1;background:var(--pi);min-height:2px}
+.bars div.now{background:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:.45rem .3rem;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11px;color:var(--soft);font-weight:700}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+</style>
+<section class="view" id="v-econ">
+  <div class="card"><h2>The supply curve</h2><p class="meta">Monthly pool for the first 8 years. It halves every 12 months, so the total ever made approaches a fixed number. The dark bar is this month.</p><div class="bars" id="bars"></div><div class="meta" id="supply"></div></div>
+  <div class="card"><h2>This month's split</h2><p class="meta">Square root of each person's upvotes, shared out of the pool, capped per person. Flagged accounts are held, not paid.</p><div class="scroll"><table id="split"></table></div></div>
+</section>
+
+<section class="view" id="v-ledger"><div class="card"><h2>The ledger</h2><p class="meta">Every coin, where it came from and where it went. Public, in order, nothing hidden.</p><div class="scroll"><table id="ledger"></table></div></div></section>
+
+<section class="view" id="v-sus"><div class="card"><h2>SUS</h2><p class="meta">Accounts and posts that look off, with the evidence. Flagged isn't guilty: payouts are held while it's checked, and anyone can appeal.</p><div id="suslist"></div></div></section>
+
+<style>
+.screen{background:#0d0f14;color:#cfe3d4;font:13px/1.5 "Roboto Mono",monospace;padding:14px;min-height:220px;border:1.5px solid var(--ink);white-space:pre-wrap;overflow:auto;max-height:360px}
+.note{background:#fffbe6;border:1.5px solid var(--ink);padding:14px;font-size:13px;margin-top:16px;white-space:pre-wrap}
+</style>
+<section class="view" id="v-home"><div class="grid">
+  <div><h2 style="margin-bottom:.8rem">Where the coin lives</h2>
+  <div class="screen" id="screen" aria-label="Server screen (simulated)"></div>
+  <p class="meta">Simulated. In the real version this is a live view of the server the ledger runs on, so anyone can watch every change as it happens.</p></div>
+  <aside><div class="note" id="notepad"></div></aside>
+</div></section>
+<section class="view" id="v-code"><div class="card"><h2>The code</h2>
+<p>PiCoin? is open source under the MIT License. Take it, fork it, break it, make it better. Everything that runs this page is right here, and the repo is on GitHub: <a href="https://github.com/TechNicly/personalSite/tree/main/picoin" target="_blank" rel="noopener">github.com/TechNicly/personalSite</a>.</p>
+<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0"><button class="up" type="button" id="copycode">Copy the code</button><a class="up" style="display:inline-flex;align-items:center;text-decoration:none" href="https://github.com/TechNicly" target="_blank" rel="noopener">github.com/TechNicly</a></div>
+<pre id="src" style="background:#0d0f14;color:#cfe3d4;padding:14px;overflow:auto;max-height:70vh;font-size:12px;white-space:pre">Loading…</pre></div></section>
+</main>
+
+<footer class="wrap meta" style="border-top:1px solid var(--line);padding-block:16px">PiCoin? is a prototype by Nicolas Camacho. It doesn't fully trust itself either. <a href="/">The Engineering Book</a></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P0=10000,HALF=12,CAP=0.2,GENESIS=new Date(2026,11,1);
+const monthIdx=()=>{const n=new Date();return (n.getFullYear()-GENESIS.getFullYear())*12+n.getMonth()-GENESIS.getMonth()};
+const pool=m=>P0*Math.pow(.5,Math.floor(m/HALF));
+// state
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){$('#pmsg').textContent='Your browser storage is full. Delete some posts or use a smaller file.'}};
+function art(seed,hue){const c=document.createElement('canvas');c.width=640;c.height=400;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,640,400);g.strokeStyle=`hsl(${hue},60%,40%)`;g.lineWidth=1.2;let r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+  for(let i=0;i<60;i++){g.beginPath();const y=40+i*5.5;for(let x=0;x<=640;x+=8){const h=Math.sin(x/90+seed)*30*Math.sin(i/9)+rnd()*4;x?g.lineTo(x,y+h):g.moveTo(x,y+h)}g.stroke()}return c.toDataURL('image/jpeg',.7)}
+let S=load('pi-state',null);
+if(!S){S={me:'you',people:{you:{phone:'this device'},ada:{phone:'Pixel 8'},marco:{phone:'iPhone 15'},lena:{phone:'iPhone 13'},bot_771:{phone:'none'},bot_772:{phone:'none'}},
+ posts:[
+  {id:1,type:'photo',by:'ada',text:'Sunrise over the 405, no filter.',img:art(3,210),cap:{grade:'full',time:'Dec 21, 2026 6:58 AM',device:'Google Pixel 8',place:'Los Angeles area'},votes:['marco','lena','you'],tag:null,t:Date.now()-8e7},
+  {id:2,type:'debate',by:'marco',text:'Brushless motors are always worth it for small robots.',side:{by:'lena',text:'Brushed is cheaper, simpler, and fine for most beginner builds.'},votes:['ada'],sideVotes:['you','ada'],t:Date.now()-5e7},
+  {id:3,type:'writing',by:'lena',text:'Tighten your 3D printer belts. Pluck them like a guitar string. Wavy walls are usually a loose belt, not a bad slicer setting.',votes:['ada','marco'],tag:null,t:Date.now()-3e7},
+  {id:4,type:'photo',by:'bot_771',text:'amazing view!!!',img:art(9,330),cap:{grade:'none'},votes:['bot_772'],tag:null,t:Date.now()-2e7},
+  {id:5,type:'photo',by:'bot_772',text:'amazing view!!!',img:art(9,330),cap:{grade:'none'},votes:['bot_771'],tag:null,t:Date.now()-1.9e7}],
+ flags:[{who:'bot_771',why:'Upvotes only bot_772, posts identical images, no capture data, same network as bot_772.'},{who:'bot_772',why:'Upvotes only bot_771, posts identical images, no capture data, same network as bot_771.'}],
+ ledger:[],nextId:6};save('pi-state',S)}
+const commit=()=>{save('pi-state',S);render()};
+// economy
+function payouts(){const flagged=new Set(S.flags.map(f=>f.who));const V={},per={};
+ for(const p of S.posts){V[p.by]=(V[p.by]||0)+p.votes.length;(per[p.by]=per[p.by]||[]).push([p,p.votes.length]);if(p.type==='debate'&&p.side){V[p.side.by]=(V[p.side.by]||0)+(p.sideVotes||[]).length}}
+ const m=monthIdx(),P=pool(m);const w={};let W=0;for(const k in V){if(flagged.has(k)||!V[k])continue;w[k]=Math.sqrt(V[k]);W+=w[k]}
+ const pay={};for(const k in w){pay[k]=Math.min(P*w[k]/W,P*CAP)}
+ // tagged split: share of a person's reward attributable to a post goes partly to the tagged person
+ const fin={...pay};for(const k in pay){for(const[p,v]of(per[k]||[])){if(p.tag&&V[k]){const amt=pay[k]*v/V[k]*p.tag.share;fin[k]-=amt;fin[p.tag.who]=(fin[p.tag.who]||0)+amt}}}
+ const held={};for(const k of flagged)held[k]=V[k]||0;return{P,V,fin,held,m}}
+// render
+const capBadge=c=>c?.grade==='full'?'<span class="badge b-ok">Verified capture</span>':c?.grade==='partial'?'<span class="badge b-part">Partial capture data</span>':'<span class="badge b-no">No capture data</span>';
+function render(){const{P,V,fin,held,m}=payouts();const flagged=new Set(S.flags.map(f=>f.who));
+ $('#who').textContent=`You're posting as "${S.me}".`;
+ $("#feedlist").innerHTML=[...S.posts].sort((a,b)=>b.t-a.t).map(p=>{const mine=p.votes.includes(S.me);const sus=flagged.has(p.by);
+  const body=p.type==='debate'?`<p><b>${E(p.text)}</b></p><div class="debate"><div><div class="meta">${E(p.by)} argues</div><p>${E(p.text)}</p><button class="up" data-up="${p.id}" aria-pressed="${mine}">▲ ${p.votes.length}</button></div><div><div class="meta">${E(p.side.by)} argues</div><p>${E(p.side.text)}</p><button class="up" data-side="${p.id}" aria-pressed="${(p.sideVotes||[]).includes(S.me)}">▲ ${(p.sideVotes||[]).length}</button></div></div>`
+   :`${p.img?`<img src="${p.img}" alt="${E(p.text)}">`:''}<p>${E(p.text)}</p>${p.cap&&p.type!=='writing'?`<div class="meta">${capBadge(p.cap)} ${E([p.cap.time,p.cap.device,p.cap.place].filter(Boolean).join(' · '))}</div>`:''}<div class="acts"><button class="up" data-up="${p.id}" aria-pressed="${mine}">▲ ${p.votes.length}</button>${p.tag?`<span class="meta">with ${E(p.tag.who)} · ${Math.round(p.tag.share*100)}% to them</span>`:''}<button class="flag" data-flag="${E(p.by)}">Flag as SUS</button></div>`;
+  return `<article class="card"><div class="top"><span><b>${E(p.by)}</b> · ${E(p.type)}</span>${sus?'<span class="badge b-sus">SUS: payouts held</span>':''}</div>${body}</article>`}).join('')||'<p>Nothing yet.</p>';
+ const tot=Object.values(fin).reduce((a,b)=>a+b,0);
+ $('#side-stats').innerHTML=`<div class="stat"><span>Pool</span><b>π ${P.toLocaleString()}</b></div><div class="stat"><span>Your share</span><b>π ${(fin[S.me]||0).toFixed(1)}</b></div><div class="stat"><span>Paid out</span><b>π ${tot.toFixed(0)}</b></div><div class="stat"><span>Held (SUS)</span><b>${Object.keys(held).length} accounts</b></div>`;
+ // econ
+ const max=pool(0);let totalSupply=0;$('#bars').innerHTML=Array.from({length:96},(_,i)=>{totalSupply+=pool(i);return `<div class="${i===m?'now':''}" style="height:${pool(i)/max*100}%" title="Month ${i+1}: π ${pool(i).toFixed(0)}"></div>`}).join('');
+ $('#supply').textContent=`Month ${m+1}. Total ever made approaches π ${(P0*HALF*2).toLocaleString()}. Made in the first 8 years: π ${totalSupply.toLocaleString()}.`;
+ const ppl=Object.keys(S.people);$('#split').innerHTML='<tr><th>Person</th><th>Phone</th><th class="num">Upvotes</th><th class="num">√ upvotes</th><th class="num">Paid</th></tr>'+ppl.map(k=>`<tr><td>${E(k)}${flagged.has(k)?' <span class="badge b-sus">held</span>':''}</td><td>${E(S.people[k].phone)}</td><td class="num">${V[k]||0}</td><td class="num">${Math.sqrt(V[k]||0).toFixed(2)}</td><td class="num">π ${(fin[k]||0).toFixed(1)}</td></tr>`).join('');
+ // ledger
+ const rows=[...S.ledger].reverse();$('#ledger').innerHTML='<tr><th>#</th><th>When</th><th>What</th><th>Who</th><th class="num">π</th></tr>'+(rows.map(r=>`<tr><td>${r.n}</td><td>${E(new Date(r.t).toLocaleString())}</td><td>${E(r.what)}</td><td>${E(r.who)}</td><td class="num">${r.amt==null?'':r.amt.toFixed(2)}</td></tr>`).join('')||'<tr><td colspan="5">No entries yet. Post or upvote something.</td></tr>');
+ // sus
+ $('#suslist').innerHTML=S.flags.map((f,i)=>`<div class="card"><div class="top"><b>${E(f.who)}</b><span class="badge b-sus">payouts held</span></div><p>${E(f.why)}</p><button class="flag" data-appeal="${i}">Clear (appeal accepted)</button></div>`).join('')||'<p>Nobody flagged. Nice.</p>';
+ // where it lives
+ $('#notepad').textContent=`HERE'S WHERE THE COIN LIVES\n\nserver: one Linux box (for now)\nledger: ${S.ledger.length} entries\npool this month: π ${P.toLocaleString()}\nnext halving: month ${(Math.floor(m/HALF)+1)*HALF+1}\npeople: ${ppl.length}\nheld (SUS): ${Object.keys(held).join(', ')||'none'}\n\nrules:\n- one person, one phone\n- √ upvotes, per person\n- cap ${CAP*100}% of the pool per person\n- tags split after the math\n- everything public`;
+}
+const log=(what,who,amt=null)=>{S.ledger.push({n:S.ledger.length+1,t:Date.now(),what,who,amt});};
+// screen sim
+const lines=['$ tail -f ledger.log'];const scr=()=>{$('#screen').textContent=lines.slice(-14).join('\n')};
+const pushLine=l=>{lines.push(l);scr()};
+// events
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;show(b.dataset.v)});
+function show(v){document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}
+addEventListener('hashchange',()=>show(location.hash.slice(1)||'feed'));
+document.addEventListener('click',e=>{const up=e.target.closest('[data-up]'),sd=e.target.closest('[data-side]'),fl=e.target.closest('[data-flag]'),ap=e.target.closest('[data-appeal]');
+ if(up||sd){const p=S.posts.find(x=>x.id===+(up||sd).dataset[up?'up':'side']);const arr=up?p.votes:(p.sideVotes=p.sideVotes||[]);const owner=up?p.by:p.side.by;
+  if(owner===S.me){return}const i=arr.indexOf(S.me);if(i<0){arr.push(S.me);log('upvote',`${S.me} → ${owner}`);pushLine(`[${new Date().toLocaleTimeString()}] UPVOTE ${S.me} -> ${owner} (post ${p.id})`)}else{arr.splice(i,1);log('upvote removed',`${S.me} → ${owner}`);pushLine(`[${new Date().toLocaleTimeString()}] UNVOTE ${S.me} -> ${owner}`)}commit()}
+ if(fl){const who=fl.dataset.flag;if(who===S.me||S.flags.some(f=>f.who===who))return;S.flags.push({who,why:`Flagged by ${S.me}. Waiting for evidence review.`});log('flagged',who);pushLine(`[${new Date().toLocaleTimeString()}] SUS ${who} flagged by ${S.me}`);commit()}
+ if(ap){const f=S.flags.splice(+ap.dataset.appeal,1)[0];log('cleared',f.who);pushLine(`[${new Date().toLocaleTimeString()}] CLEARED ${f.who}`);commit()}});
+// composer
+const ty=$('#ptype');ty.addEventListener('change',()=>{const t=ty.value;$('#f-media').hidden=!(t==='photo'||t==='video');$('#f-debate').hidden=t!=='debate';$('#ptext-l').textContent=t==='photo'||t==='video'?'Caption':t==='debate'?'Your side':'What do you want to say?'});
+let pending=null;
+$('#pfile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;pending={img:null,cap:{grade:'none'}};const ex=$('#exif');ex.textContent='Reading…';
+ let meta=null;try{meta=window.exifr?await exifr.parse(f,{gps:true}):null}catch(err){}
+ const cap={grade:'none'};if(meta){const t=meta.DateTimeOriginal||meta.CreateDate,dev=[meta.Make,meta.Model].filter(Boolean).join(' '),hasGps=meta.latitude!=null;
+  if(t)cap.time=new Date(t).toLocaleString([], {dateStyle:'medium',timeStyle:'short'});if(dev)cap.device=dev;if(hasGps)cap.place=`near ${meta.latitude.toFixed(1)}°, ${meta.longitude.toFixed(1)}° (city level)`;
+  cap.grade=t&&dev&&hasGps?'full':(t||dev||hasGps)?'partial':'none'}
+ // downscale to a still; re-encoding also strips the file's own metadata
+ const url=URL.createObjectURL(f);const c=document.createElement('canvas');const g=c.getContext('2d');
+ const done=src=>{const s=Math.min(1,640/Math.max(src.width||src.videoWidth,src.height||src.videoHeight));c.width=(src.width||src.videoWidth)*s;c.height=(src.height||src.videoHeight)*s;g.drawImage(src,0,0,c.width,c.height);pending.img=c.toDataURL('image/jpeg',.72);URL.revokeObjectURL(url)};
+ if(f.type.startsWith('video')){const v=document.createElement('video');v.muted=true;v.src=url;v.addEventListener('loadeddata',()=>{v.currentTime=Math.min(.5,v.duration/2)});v.addEventListener('seeked',()=>done(v),{once:true});if(cap.grade==='none')cap.note='video'}
+ else{const im=new Image();im.onload=()=>done(im);im.src=url}
+ pending.cap=cap;ex.innerHTML=`${capBadge(cap)}<br>${E([cap.time||'no time',cap.device||'no device',cap.place||'no location'].join(' · '))}${f.type.startsWith('video')?'<br>Prototype keeps one still frame from the video.':''}`});
+$('#psend').addEventListener('click',()=>{const t=ty.value,text=$('#ptext').value.trim(),msg=$('#pmsg');if(!text){msg.textContent='Write something first.';return}
+ const p={id:S.nextId++,type:t,by:S.me,text,votes:[],t:Date.now()};
+ if(t==='photo'||t==='video'){if(!pending||!pending.img){msg.textContent='Pick a file first.';return}p.img=pending.img;p.cap=pending.cap}
+ if(t==='debate'){const o=$('#popp').value.trim().toLowerCase(),side=$('#pside').value.trim();if(!o||!side){msg.textContent='A debate needs an opponent and their side.';return}if(!S.people[o])S.people[o]={phone:'unverified'};p.side={by:o,text:side};p.sideVotes=[]}
+ const tg=$('#ptag').value.trim().toLowerCase();if(tg&&tg!==S.me){if(!S.people[tg])S.people[tg]={phone:'unverified'};p.tag={who:tg,share:+$('#psplit').value}}
+ S.posts.push(p);log('post',S.me);pushLine(`[${new Date().toLocaleTimeString()}] POST ${S.me} ${t} #${p.id}`);commit();
+ ['#ptext','#popp','#pside','#ptag'].forEach(s=>$(s).value='');$('#pfile').value='';pending=null;$('#exif').textContent='Posted.';msg.textContent='Posted. It\'s in the feed.';setTimeout(()=>show('feed'),600)});
+// payout snapshot to ledger once per visit
+render();scr();const pr=payouts();const stamp=new Date().toDateString();if(load('pi-snap','')!==stamp){for(const k in pr.fin)if(pr.fin[k]>0)log('month-to-date payout',k,pr.fin[k]);save('pi-snap',stamp);commit()}
+
+fetch(location.pathname).then(r=>r.text()).then(t=>{$('#src').textContent=t;$('#copycode').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(t);ev.target.textContent='Copied'}catch(e){ev.target.textContent='Select the code below'}})}).catch(()=>{$('#src').textContent='Open the GitHub link above to see the code.'});
+show(location.hash.slice(1)||'feed');
+setInterval(()=>pushLine(`[${new Date().toLocaleTimeString()}] heartbeat · ledger ${S.ledger.length} entries · pool π ${pool(monthIdx()).toLocaleString()}`),6000);
+}
+</script>
+</body>
+</html>
