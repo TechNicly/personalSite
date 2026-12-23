@@ -168,7 +168,29 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <div class="todo">Nicolas: why you’re writing this, who it’s for, how to use it with AI.</div>
 </article>
 
-<article id="c1" data-sec="Forces"><div class="num">1</div><h2>Forces: pushes and pulls</h2>
+<article id="units" data-sec="Units"><div class="num">1</div><h2>Units</h2>
+<style>.flash{border:2px solid var(--ink);min-height:9.5rem;display:grid;place-items:center;text-align:center;padding:1rem;margin:1.4rem 0 .4rem;font:700 clamp(20px,4.4vw,34px)/1.3 "Roboto Mono",monospace;overflow:hidden}
+.flash small{display:block;font-size:12px;font-weight:400;color:var(--soft);margin-top:.5rem}.flash.done{font-size:clamp(15px,2.4vw,18px)}
+.um{width:100%;border-collapse:collapse;font-size:14px;margin:.8rem 0 1.2rem}.um td{padding:.5rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}.um td:first-child{font-weight:700;white-space:nowrap}
+#replay{min-height:40px;padding:0 .9rem;border:1.5px solid var(--ink);background:#fff;font:700 13px "Roboto Mono",monospace;cursor:pointer}</style>
+<p>There are a hundred ways to write the same law, and a hundred units to write it in. Watch.</p>
+<div class="flash notranslate" id="flash" translate="no" aria-live="off">F = ma</div>
+<button type="button" id="replay">Run it again</button>
+<p style="margin-top:1.4rem">Most of that is noise. Here are the ones that actually matter to an engineer.</p>
+<table class="um notranslate" translate="no">
+<tr><td><span class="k-force">F</span> = m·a</td><td>Force is mass times acceleration. 1 N = 1 kg·m/s².</td></tr>
+<tr><td><span class="k-force">W</span> = m·g</td><td>Weight. g = 9.81 m/s² (32.2 ft/s²). A 1 kg mass weighs 9.81 N.</td></tr>
+<tr><td><span class="k-stress">σ</span> = <span class="k-force">F</span> / <span class="k-dist">A</span></td><td>Stress. 1 MPa = 1 N/mm², the most useful unit fact in this book.</td></tr>
+<tr><td>E = <span class="k-force">F</span>·<span class="k-dist">d</span></td><td>Work and energy. 1 J = 1 N·m.</td></tr>
+<tr><td>T = <span class="k-force">F</span>·<span class="k-dist">r</span></td><td>Torque, a twist. Also N·m, but it isn't energy. Same units, different idea.</td></tr>
+<tr><td>P = <span class="k-force">F</span>·<span class="k-motion">v</span> = T·<span class="k-motion">ω</span></td><td>Power, energy per second. 1 W = 1 J/s. 1 hp = 745.7 W.</td></tr>
+<tr><td>Conversions</td><td>1 lbf = 4.448 N · 1 psi = 6.895 kPa · 1 ksi = 6.895 MPa · 1 in = 25.4 mm</td></tr>
+</table>
+<p><b>The rule:</b> carry the units through every step. If the units come out wrong, so does the answer. It's the fastest way to catch an AI that's confidently wrong.</p>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+</article>
+
+<article id="c1" data-sec="Forces"><div class="num">2</div><h2>Forces: pushes and pulls</h2>
 <p>A force is a push or a pull. Every part in every machine is being pushed and pulled from several directions at once, and if it isn’t moving, all those pushes and pulls cancel out. That one idea, that things standing still are balanced, solves most of the problems in this book.</p>
 <p>A lever shows it. A small weight far from the pivot can balance a big weight close to it, because what matters is the weight times its distance from the pivot.</p>
 <div class="sim notranslate" translate="no"><canvas id="s-lever" height="230" aria-label="A lever with two weights"></canvas>
@@ -178,7 +200,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c2" data-sec="Stress"><div class="num">2</div><h2>Stress: force spread out</h2>
+<article id="c2" data-sec="Stress"><div class="num">3</div><h2>Stress: force spread out</h2>
 <p>Stress is force divided by the area carrying it. Stand on snow in boots and you sink; stand on it in snowshoes and you don’t. Same weight, more area, less stress.</p>
 <p>Materials don’t fail because of force. They fail because of stress. That’s why a thin wire snaps under a load a thick rod shrugs off.</p>
 <div class="sim notranslate" translate="no"><canvas id="s-stress" height="220" aria-label="A rod under load, colored by stress"></canvas>
@@ -188,13 +210,13 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c3" data-sec="Materials"><div class="num">3</div><h2>Materials: why steel bends and glass breaks</h2>
+<article id="c3" data-sec="Materials"><div class="num">4</div><h2>Materials: why steel bends and glass breaks</h2>
 <p>Pull on any material and it stretches a little, then springs back. Pull harder and some materials stay stretched, bending for good. Pull harder still and they break. Steel bends a lot before it breaks, which is a warning. Glass doesn’t bend at all first. It gives you no warning.</p>
 <div class="todo">Nicolas: stiffness vs strength, and a picture of the stretch-vs-pull curve.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c4" data-sec="Bending"><div class="num">4</div><h2>Bending and how far things sag</h2>
+<article id="c4" data-sec="Bending"><div class="num">5</div><h2>Bending and how far things sag</h2>
 <p>A shelf, a diving board and an airplane wing are all beams. Push on the end of one and it sags. How much it sags depends on the load, the material, and especially the length: make a diving board twice as long and its tip sags eight times as far under the same person.</p>
 <div class="sim notranslate" translate="no"><canvas id="s-beam" height="240" aria-label="A cantilever beam bending under a load"></canvas>
 <div class="ctl"><label>Load <input type="range" id="bp" min="0" max="100" value="40"></label><label>Length <input type="range" id="bl" min="40" max="100" value="70"></label><label>Depth <input type="range" id="bh" min="4" max="20" value="8"></label><span class="read" id="beam-read"></span></div>
@@ -203,26 +225,26 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c5" data-sec="Failure"><div class="num">5</div><h2>Failure and the safety factor</h2>
+<article id="c5" data-sec="Failure"><div class="num">6</div><h2>Failure and the safety factor</h2>
 <p>Engineers never design right up to the breaking point. They divide the material’s strength by a safety factor, usually somewhere between 1.5 and 4, and design to that. The factor covers everything you didn’t know: bad material, a surprise load, a calculation mistake, an AI that got the units wrong.</p>
 <div class="todo">Nicolas: how to choose a safety factor.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c6" data-sec="Fatigue"><div class="num">6</div><h2>Fatigue: why paperclips snap</h2>
+<article id="c6" data-sec="Fatigue"><div class="num">7</div><h2>Fatigue: why paperclips snap</h2>
 <p>Bend a paperclip once and it’s fine. Bend it back and forth twenty times and it snaps, even though no single bend was too much. That’s fatigue, and it breaks more real machines than anything else. Shafts, springs, bolts and wings all live through millions of small loads.</p>
 <div class="todo">Nicolas: cycles, endurance limit, why sharp corners kill parts.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c7" data-sec="Shafts"><div class="num">7</div><h2>Shafts and keys</h2><div class="todo">Nicolas: twisting, keys, and why shafts break at their shoulders.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+<article id="c7" data-sec="Shafts"><div class="num">8</div><h2>Shafts and keys</h2><div class="todo">Nicolas: twisting, keys, and why shafts break at their shoulders.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
-<article id="c8" data-sec="Bolts"><div class="num">8</div><h2>Bolts and screws</h2><div class="todo">Nicolas: preload, why tight bolts last longer, thread strength.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+<article id="c8" data-sec="Bolts"><div class="num">9</div><h2>Bolts and screws</h2><div class="todo">Nicolas: preload, why tight bolts last longer, thread strength.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
-<article id="c9" data-sec="Welds"><div class="num">9</div><h2>Welds and joints</h2><div class="todo">Nicolas: fillet welds, glue, rivets.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+<article id="c9" data-sec="Welds"><div class="num">10</div><h2>Welds and joints</h2><div class="todo">Nicolas: fillet welds, glue, rivets.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c10" data-sec="Springs"><div class="num">10</div><h2>Springs</h2>
+<article id="c10" data-sec="Springs"><div class="num">11</div><h2>Springs</h2>
 <p>A spring is a part designed to bend on purpose. Push it twice as hard and it squishes twice as far, up to a point. That straight-line behavior is why springs are everywhere: they turn a force into a distance you can predict.</p>
 <div class="sim notranslate" translate="no"><canvas id="s-spring" height="240" aria-label="A coil spring compressing"></canvas>
 <div class="ctl"><label>Force <input type="range" id="kf" min="0" max="100" value="30"></label><label>Stiffness <input type="range" id="kk" min="1" max="10" value="4"></label><span class="read" id="spring-read"></span></div>
@@ -231,10 +253,10 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c11" data-sec="Bearings"><div class="num">11</div><h2>Bearings</h2><div class="todo">Nicolas: balls, rollers, plain bushings, and why bearings have lifetimes.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+<article id="c11" data-sec="Bearings"><div class="num">12</div><h2>Bearings</h2><div class="todo">Nicolas: balls, rollers, plain bushings, and why bearings have lifetimes.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c12" data-sec="Gears"><div class="num">12</div><h2>Gears</h2>
+<article id="c12" data-sec="Gears"><div class="num">13</div><h2>Gears</h2>
 <p>Two gears trade speed for force. A small gear driving a big one turns it slower but harder. Count the teeth: a 10-tooth gear driving a 30-tooth gear makes it turn three times slower and three times stronger.</p>
 <div class="sim notranslate" translate="no"><canvas id="s-gears" height="260" aria-label="Two meshing gears"></canvas>
 <div class="ctl"><label>Small gear teeth <input type="range" id="g1" min="8" max="24" value="12"></label><label>Big gear teeth <input type="range" id="g2" min="12" max="48" value="30"></label><span class="read" id="gear-read"></span></div>
@@ -243,25 +265,28 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c13" data-sec="Belts and brakes"><div class="num">13</div><h2>Belts, chains, clutches and brakes</h2><div class="todo">Nicolas: friction, grip, and why brakes get hot.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+<article id="c13" data-sec="Belts and brakes"><div class="num">14</div><h2>Belts, chains, clutches and brakes</h2><div class="todo">Nicolas: friction, grip, and why brakes get hot.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c14" data-sec="Checking the machine"><div class="num">14</div><h2>Checking the machine’s work</h2>
+<article id="c14" data-sec="Checking the machine"><div class="num">15</div><h2>Checking the machine’s work</h2>
 <p>An AI is a calculator that talks. It never gets tired and it never gets suspicious. You have to be the suspicious one. Before you trust any number, ask three questions: Is it the right size? Are the units right? Would I bet my own hand on it?</p>
 <div class="todo">Nicolas: order-of-magnitude checks, unit checks, and stories of numbers that were wrong.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c15" data-sec="CAD programs"><div class="num">15</div><h2>CAD programs</h2>
+<article id="c15" data-sec="CAD programs"><div class="num">16</div><h2>CAD programs</h2>
 <p>CAD is where a machine exists before it exists. You draw the parts, put them together into assemblies, and test them on screen before cutting any metal.</p>
 <div class="todo">Nicolas: SolidWorks is my main kit. Compare it with Onshape, Fusion, FreeCAD and the rest: what each is good at, what it costs, and where AI fits in.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c16" data-sec="Thermodynamics"><div class="num">16</div><h2>Thermodynamics</h2>
+<article id="c16" data-sec="Thermodynamics"><div class="num">17</div><h2>Thermodynamics</h2>
 <h3>The map</h3>
-<div class="todo">Nicolas: your thermo equation sheet goes here, the one you wrote from memory for Professor Amar's class. Every equation on one page, as the map for this section.</div>
-<p>Thermodynamics is the rulebook for energy: heat, work, and why engines can never turn all of one into the other. Its laws were never proven. They were observed, and nobody has ever caught them being broken.</p>
+<style>.tmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--ink);border:2px solid var(--ink);margin:1rem 0}.tmap section{background:#fff;padding:1rem}.tmap h4{font:800 17px Archivo,system-ui,sans-serif;margin:0}.tmap .lead{font-size:13px;color:var(--soft);margin:.2rem 0 .7rem}.tmap dl{margin:0}.tmap dt{font-size:12px;color:var(--soft);margin-top:.6rem}.tmap dd{margin:0;font-weight:700;font-size:14px;overflow-wrap:anywhere}</style>
+<div class="tmap notranslate" translate="no"><section><h4>First law</h4><p class="lead">Energy is conserved. It changes form, never amount.</p><dl><dt>Closed system</dt><dd>ΔE = Q − W,  E = U + KE + PE</dd><dt>Rate form</dt><dd>dE/dt = Q̇ − Ẇ</dd><dt>Mass</dt><dd>Σṁ_in = Σṁ_out</dd><dt>Steady state, steady flow</dt><dd>Q̇ − Ẇ = ṁ[(h₂ − h₁) + (V₂² − V₁²)/2 + g(z₂ − z₁)]</dd><dt>Enthalpy</dt><dd>h = u + Pv</dd><dt>Boundary work</dt><dd>W = ∫P dV</dd><dt>Ideal gas</dt><dd>Pv = RT,  Δu = c_v ΔT,  Δh = c_p ΔT,  c_p − c_v = R</dd></dl></section><section><h4>Second law</h4><p class="lead">Heat flows hot to cold. Entropy never goes down.</p><dl><dt>Entropy balance</dt><dd>ΔS = ∫δQ/T + S_gen,  S_gen ≥ 0</dd><dt>Steady flow</dt><dd>ṁ(s₂ − s₁) = Σ Q̇/T + Ṡ_gen</dd><dt>Thermal efficiency</dt><dd>η = W_net / Q_H</dd><dt>Carnot limit</dt><dd>η_max = 1 − T_L/T_H</dd><dt>Fridge and heat pump</dt><dd>COP_R = T_L/(T_H − T_L),  COP_HP = T_H/(T_H − T_L)</dd><dt>Ideal gas entropy</dt><dd>s₂ − s₁ = c_p ln(T₂/T₁) − R ln(P₂/P₁)</dd><dt>Isentropic</dt><dd>Pv^k = const,  T₂/T₁ = (P₂/P₁)^((k−1)/k)</dd><dt>Turbine efficiency</dt><dd>η_t = (h₁ − h₂)/(h₁ − h₂s)</dd></dl></section><section><h4>Third law</h4><p class="lead">There's a floor.</p><dl><dt>Absolute zero</dt><dd>S → 0 as T → 0 K, for a perfect crystal</dd><dt>Temperature</dt><dd>Always in kelvin: T(K) = T(°C) + 273.15</dd></dl></section></div>
+<p style="font-size:12px;color:var(--soft)">Draft built from Nicolas's outline and the standard forms. He's checking it against his sheet and adding the addendums.</p>
+<div class="todo">Nicolas: the addendums, and anything on your sheet that's missing here.</div>
+<p>Thermo 1 is conservation of energy. Thermo 2 is conservation of energy again, just more useful. Thermodynamics is the rulebook for energy: heat, work, and why engines can never turn all of one into the other. Its laws were never proven. They were observed, and nobody has ever caught them being broken.</p>
 <div class="todo">Nicolas: the laws, engines and cycles, heat transfer.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
@@ -406,6 +431,18 @@ document.getElementById('cf').addEventListener('submit',async e=>{e.preventDefau
   for(const n of ns){let h=n.nodeValue.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));let hit=false;
    for(const[k,re]of R)h=h.replace(re,m=>{hit=true;return `\u0001${k}\u0002${m}\u0003`});
    if(!hit)continue;h=h.replace(/\u0001(\w+)\u0002([^\u0003]*)\u0003/g,'<span class="k-$1">$2</span>');const t=document.createElement('template');t.innerHTML=h;n.replaceWith(t.content)}}}
+/* units flash */
+{const box=document.getElementById('flash'),rb=document.getElementById('replay');
+const L=['F = ma','ΣF = ma','a = F/m','m = F/a','F = dp/dt','F = m·dv/dt','F = m·d²x/dt²','F·Δt = m·Δv','F = ṁ·v','F = ma/g_c','W = mg','1 N = 1 kg·m/s²','1 lbf = 1 slug·ft/s²','1 lbf = 32.174 lbm·ft/s²','1 lbf = 4.448 N','1 kgf = 9.807 N','1 dyn = 1 g·cm/s²',
+'E = mc²','m = E/c²','E = γmc²','E² = (pc)² + (mc²)²',
+'1 J = 1 N·m','1 J = 1 kg·m²/s²','1 J = 1 W·s','1 J = 0.7376 ft·lbf','1 J = 0.000948 BTU','1 J = 0.239 cal','1 J = 6.242×10¹⁸ eV','1 kWh = 3.6 MJ',
+'1 Pa = 1 N/m²','1 MPa = 1 N/mm²','1 psi = 6895 Pa','1 ksi = 6.895 MPa','1 bar = 100 kPa','1 atm = 101 325 Pa','1 atm = 14.7 psi','1 atm = 760 mmHg',
+'1 W = 1 J/s','1 hp = 745.7 W','1 hp = 550 ft·lbf/s','1 BTU/h = 0.293 W','1 in = 25.4 mm','1 ft = 0.3048 m','1 mile = 1609 m','1 lb = 0.4536 kg','1 slug = 14.59 kg'];
+let tm;const run=()=>{clearTimeout(tm);box.classList.remove('done');let i=0,d=260;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){end();return}
+ const step=()=>{box.textContent=L[i%L.length];i++;d=Math.max(28,d*.9);if(i<L.length*2)tm=setTimeout(step,d);else tm=setTimeout(end,500)};step()};
+const end=()=>{box.classList.add('done');box.innerHTML='F = ma<small>That’s it. Everything else is the same idea in different clothes.</small>'};
+let seen=false;const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!seen){seen=true;run()}},{threshold:.6});io2.observe(box);rb.addEventListener('click',run);}
 /* contents */
 const toc=document.getElementById('toc');
 toc.innerHTML=[...document.querySelectorAll('article')].map(a=>`<li><a href="#${a.id}">${a.id==='pre'?'':a.querySelector('.num').textContent+'. '}${a.querySelector('h2').textContent}</a></li>`).join('')+'<li><a href="#writing">A. The Man in the Tower</a></li><li><a href="#about">B. About the author</a></li><li><a href="#engine">The engine: GridCalc</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#support">Keep the book going</a></li><li><a href="#terms">Terms and conditions</a></li>';
