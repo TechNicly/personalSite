@@ -93,14 +93,24 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <body>
 
 <section class="band"><div class="in">
-  <div class="home">Nicolas Camacho · maker · mechanical engineering, UCLA · <a href="#work">things I built</a> · <a href="/crystalpalace/">my novel</a> · <a href="https://github.com/TechNicly">GitHub</a></div>
+  <div class="home">Nicolas Camacho · maker · mechanical engineering, UCLA · <a href="#roadmap">roadmap</a> · <a href="#work">things I built</a> · <a href="/crystalpalace/">my novel</a> · <a href="https://github.com/TechNicly">GitHub</a> · <button type="button" id="tr-btn" class="trb" aria-expanded="false" aria-controls="tr">Translate</button></div>
+<style>.trb{font:inherit;color:var(--hot);background:none;border:0;padding:0 .2rem;min-height:32px;cursor:pointer;text-decoration:underline}
+#tr{border:2px solid var(--ink);padding:1rem;margin:1rem 0;max-width:40rem;font-size:14px}#tr[hidden]{display:none}
+#tr select{font:16px "Roboto Mono",monospace;min-height:44px;padding:0 .5rem;border:1.5px solid #bbb;max-width:100%}
+.goog-te-banner-frame,.skiptranslate iframe{display:none!important}body{top:0!important}</style>
+<div id="tr" hidden>
+  <b>Read this book in any language</b>
+  <p style="margin:.4rem 0 .8rem">Machine translation by Google for now. Native speakers: if a translation is wrong, highlight it and flag it, and your fix can go into the book.</p>
+  <div id="google_translate_element"></div>
+  <p id="tr-fb" style="margin:.8rem 0 0;font-size:13px">Not loading? <a id="tr-link" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https://iamanengineer.net/" target="_blank" rel="noopener">Open the whole site in Google Translate</a>.</p>
+</div>
   <div class="hero" style="margin-top:1.2rem">
     <div>
       <h1>The Engineering Book</h1>
       <p class="lede">How machines are designed, written for anyone. No calculus. No trig. Just how things push, bend, wear out and break, and how to check the answer when an AI hands you one.</p>
       <div class="by">by Nicolas Camacho · working draft · <a href="#how">you can fix it</a></div>
     </div>
-    <div class="sim" style="margin:0;border:0;padding:0"><canvas id="hero" height="320" aria-label="A wireframe gear pair turning"></canvas></div>
+    <div class="sim notranslate" translate="no" style="margin:0;border:0;padding:0"><canvas id="hero" height="320" aria-label="A wireframe gear pair turning"></canvas></div>
   </div>
 </div></section>
 
@@ -136,7 +146,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <article id="c1" data-sec="Forces"><div class="num">1</div><h2>Forces: pushes and pulls</h2>
 <p>A force is a push or a pull. Every part in every machine is being pushed and pulled from several directions at once, and if it isn’t moving, all those pushes and pulls cancel out. That one idea, that things standing still are balanced, solves most of the problems in this book.</p>
 <p>A lever shows it. A small weight far from the pivot can balance a big weight close to it, because what matters is the weight times its distance from the pivot.</p>
-<div class="sim"><canvas id="s-lever" height="230" aria-label="A lever with two weights"></canvas>
+<div class="sim notranslate" translate="no"><canvas id="s-lever" height="230" aria-label="A lever with two weights"></canvas>
 <div class="ctl"><label>Left weight <input type="range" id="lw" min="1" max="20" value="10"></label><label>Its distance <input type="range" id="ld" min="1" max="10" value="3"></label><label>Right weight <input type="range" id="rw" min="1" max="20" value="5"></label><span class="read" id="lever-read"></span></div>
 <div class="cap">Balanced when left weight × left distance = right weight × right distance.</div></div>
 <div class="todo">Nicolas: free body diagrams with no trig, just arrows.</div>
@@ -145,7 +155,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <article id="c2" data-sec="Stress"><div class="num">2</div><h2>Stress: force spread out</h2>
 <p>Stress is force divided by the area carrying it. Stand on snow in boots and you sink; stand on it in snowshoes and you don’t. Same weight, more area, less stress.</p>
 <p>Materials don’t fail because of force. They fail because of stress. That’s why a thin wire snaps under a load a thick rod shrugs off.</p>
-<div class="sim"><canvas id="s-stress" height="220" aria-label="A rod under load, colored by stress"></canvas>
+<div class="sim notranslate" translate="no"><canvas id="s-stress" height="220" aria-label="A rod under load, colored by stress"></canvas>
 <div class="ctl"><label>Load <input type="range" id="sf" min="1" max="100" value="40"></label><label>Thickness <input type="range" id="sa" min="2" max="30" value="12"></label><span class="read" id="stress-read"></span></div>
 <div class="cap">Halve the thickness of a round rod and its area drops to a quarter, so its stress goes up four times.</div></div>
 <div class="todo">Nicolas: units, and why MPa and psi both exist.</div>
@@ -158,7 +168,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 
 <article id="c4" data-sec="Bending"><div class="num">4</div><h2>Bending and how far things sag</h2>
 <p>A shelf, a diving board and an airplane wing are all beams. Push on the end of one and it sags. How much it sags depends on the load, the material, and especially the length: make a diving board twice as long and its tip sags eight times as far under the same person.</p>
-<div class="sim"><canvas id="s-beam" height="240" aria-label="A cantilever beam bending under a load"></canvas>
+<div class="sim notranslate" translate="no"><canvas id="s-beam" height="240" aria-label="A cantilever beam bending under a load"></canvas>
 <div class="ctl"><label>Load <input type="range" id="bp" min="0" max="100" value="40"></label><label>Length <input type="range" id="bl" min="40" max="100" value="70"></label><label>Depth <input type="range" id="bh" min="4" max="20" value="8"></label><span class="read" id="beam-read"></span></div>
 <div class="cap">Sag grows with length × length × length. Make the beam twice as deep and it sags 8 times less.</div></div>
 <div class="todo">Nicolas: why I-beams are shaped like I’s.</div>
@@ -180,7 +190,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 
 <article id="c10" data-sec="Springs"><div class="num">10</div><h2>Springs</h2>
 <p>A spring is a part designed to bend on purpose. Push it twice as hard and it squishes twice as far, up to a point. That straight-line behavior is why springs are everywhere: they turn a force into a distance you can predict.</p>
-<div class="sim"><canvas id="s-spring" height="240" aria-label="A coil spring compressing"></canvas>
+<div class="sim notranslate" translate="no"><canvas id="s-spring" height="240" aria-label="A coil spring compressing"></canvas>
 <div class="ctl"><label>Force <input type="range" id="kf" min="0" max="100" value="30"></label><label>Stiffness <input type="range" id="kk" min="1" max="10" value="4"></label><span class="read" id="spring-read"></span></div>
 <div class="cap">Squish = force ÷ stiffness, until the coils touch.</div></div>
 <div class="todo">Nicolas: wire size, coil count, and what makes a spring stiffer.</div>
@@ -190,7 +200,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 
 <article id="c12" data-sec="Gears"><div class="num">12</div><h2>Gears</h2>
 <p>Two gears trade speed for force. A small gear driving a big one turns it slower but harder. Count the teeth: a 10-tooth gear driving a 30-tooth gear makes it turn three times slower and three times stronger.</p>
-<div class="sim"><canvas id="s-gears" height="260" aria-label="Two meshing gears"></canvas>
+<div class="sim notranslate" translate="no"><canvas id="s-gears" height="260" aria-label="Two meshing gears"></canvas>
 <div class="ctl"><label>Small gear teeth <input type="range" id="g1" min="8" max="24" value="12"></label><label>Big gear teeth <input type="range" id="g2" min="12" max="48" value="30"></label><span class="read" id="gear-read"></span></div>
 <div class="cap">Speed ratio = big teeth ÷ small teeth. Force goes up by the same ratio, minus a little friction.</div></div>
 <div class="todo">Nicolas: tooth shape, gear trains, and gear stress.</div>
@@ -204,6 +214,19 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 </article>
 
 </div></main>
+
+<section class="band" id="roadmap" style="border-top:2px solid var(--ink)"><div class="in">
+<style>.rtabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}.rtabs button{min-height:40px;padding:0 .9rem;border:1.5px solid var(--ink);background:#fff;font:700 13px "Roboto Mono",monospace;cursor:pointer}.rtabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ri{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);font-size:14px}
+.vote{display:flex;flex-direction:column;align-items:center;gap:.1rem}.vote button{width:44px;height:36px;border:1.5px solid #bbb;background:#fff;cursor:pointer;font-size:14px}.vote button[aria-pressed=true]{border-color:var(--hot);background:var(--hot);color:#fff}.vote b{font-size:15px}
+.ri .tag{font-size:12px;color:var(--soft)}.ri .ok{color:var(--edit);font-weight:700}.ri del{color:#a33;background:#fbeaea;text-decoration:line-through}.ri ins{color:var(--edit);background:#e6f6ee;text-decoration:none}
+.ri p{margin:.3rem 0}</style>
+<h2>Roadmap</h2>
+<p style="max-width:44rem">Every change people propose shows up here. Vote on what should go in. Most-voted rises to the top. Nicolas reads all of it, and a ✓ means it's in the book.</p>
+<div class="rtabs" role="group" aria-label="Filter"><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="edit" aria-pressed="false">Edits</button><button type="button" data-k="translation" aria-pressed="false">Translations</button><button type="button" data-k="chapter" aria-pressed="false">New chapters</button><button type="button" class="btn go" id="newch" style="margin-left:auto">+ Propose a chapter for your field</button></div>
+<div id="rlist" aria-live="polite"><p class="tag">Loading…</p></div>
+</div></section>
+
 
 <section class="band" id="work"><div class="in">
   <div class="num" style="font-size:13px;color:var(--hot);font-weight:700">Appendix A</div><h2>Things I built</h2><p style="max-width:44rem">Every chapter in this book comes from something I made, broke, or watched break. Here they are.</p>
@@ -244,13 +267,25 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <h2>Keep the book going</h2>
 <p>I don't want money, but I need it. If you're able, contribute to the site with knowledge or money. Thank you, and happy holidays.</p>
 <style>.pay{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:14px}.pay code{overflow-wrap:anywhere}</style>
-<div id="pay"><div class="pay"><b>PayPal</b><code>nicolascam123@icloud.com</code><button class="btn cp" type="button" data-v="nicolascam123@icloud.com">Copy</button></div><div class="pay"><b>ETH</b><code>0x835fa6f9D714Da4D0A682FFD74a3bA2c4B9730FE</code><button class="btn cp" type="button" data-v="0x835fa6f9D714Da4D0A682FFD74a3bA2c4B9730FE">Copy</button></div><div class="pay"><b>SOL</b><code>BWXFd32HXrqjYAfFmjgkFW7qYvBis4JGrLRpwMbChGTS</code><button class="btn cp" type="button" data-v="BWXFd32HXrqjYAfFmjgkFW7qYvBis4JGrLRpwMbChGTS">Copy</button></div><div class="pay"><b>BTC</b><code>bc1q48wssv8wvtj63wztydtfyuhtfvawzfh34m3klz</code><button class="btn cp" type="button" data-v="bc1q48wssv8wvtj63wztydtfyuhtfvawzfh34m3klz">Copy</button></div></div>
+<div id="pay" class="notranslate" translate="no"><div class="pay"><b>PayPal</b><code>nicolascam123@icloud.com</code><button class="btn cp" type="button" data-v="nicolascam123@icloud.com">Copy</button></div><div class="pay"><b>ETH</b><code>0x835fa6f9D714Da4D0A682FFD74a3bA2c4B9730FE</code><button class="btn cp" type="button" data-v="0x835fa6f9D714Da4D0A682FFD74a3bA2c4B9730FE">Copy</button></div><div class="pay"><b>SOL</b><code>BWXFd32HXrqjYAfFmjgkFW7qYvBis4JGrLRpwMbChGTS</code><button class="btn cp" type="button" data-v="BWXFd32HXrqjYAfFmjgkFW7qYvBis4JGrLRpwMbChGTS">Copy</button></div><div class="pay"><b>BTC</b><code>bc1q48wssv8wvtj63wztydtfyuhtfvawzfh34m3klz</code><button class="btn cp" type="button" data-v="bc1q48wssv8wvtj63wztydtfyuhtfvawzfh34m3klz">Copy</button></div></div>
 <p id="venmo" hidden></p>
 <p style="font-size:13px;color:var(--soft)">The Engineering Book by Nicolas Camacho is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 (CC BY 4.0)</a>. Copy it, change it, sell it, teach from it. Just credit Nicolas Camacho and link back to iamanengineer.net. Community edits are shared under the same license.</p>
 </div></section>
 
+<section class="band" id="terms" style="padding-top:0"><div class="col" style="font-size:13px;color:var(--soft)">
+<h3 style="color:var(--ink)">Terms and conditions</h3>
+<p><b>Not professional advice.</b> This book is for learning. It is not a substitute for a licensed engineer, a building code, a manufacturer's datasheet or your own testing. Simulations are simplified on purpose. Anything that can hurt someone if it fails (structures, pressure vessels, vehicles, lifting gear, anything electrical) needs to be checked by a qualified person. You use this material at your own risk, and to the fullest extent the law allows, Nicolas Camacho is not liable for anything that results.</p>
+<p><b>License.</b> The book is CC BY 4.0: copy, adapt and sell it, with credit to Nicolas Camacho and a link to iamanengineer.net. Linked projects and the novel carry their own notices.</p>
+<p><b>Your contributions.</b> When you send an edit, translation or chapter, you confirm it's your own work (or you have the right to share it) and you license it under CC BY 4.0 so it can be published, edited and credited by the name you give. Don't paste copyrighted text from other books. Suggestions and the name you enter are public on the roadmap.</p>
+<p><b>Voting.</b> Votes guide the book; they don't bind it. Nicolas has the final say, and may edit, merge or remove anything, including spam, abuse, plagiarism or anything unsafe. One vote per person: votes and submissions are limited per network, and vote manipulation gets removed.</p>
+<p><b>Privacy.</b> No accounts, no ads, no tracking cookies. To stop spam and double voting, the server stores a one-way scrambled fingerprint of your IP address, never the address itself. The site remembers your name and your votes in your own browser so you don't have to retype them. Translation is done by Google Translate when you choose it, under Google's terms.</p>
+<p><b>Donations.</b> Contributions are gifts, not purchases. They don't buy anything, aren't refundable and aren't tax-deductible. Crypto sent to the wrong address can't be recovered, so copy carefully.</p>
+<p><b>Changes.</b> These terms may change as the book does. The version on this page is the one that applies.</p>
+<p>Last updated December 22, 2026.</p>
+</div></section>
+
 <footer class="band"><div class="in" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
-  <span>© 2026 Nicolas Camacho · CC BY 4.0 · working draft · community edits credited in place</span>
+  <span>© 2026 Nicolas Camacho · CC BY 4.0 · <a href="#terms">Terms</a> · working draft · community edits credited in place</span>
   <a href="https://github.com/TechNicly">GitHub</a>
 </div></footer>
 
@@ -264,24 +299,69 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
   <textarea id="rewrite" placeholder="Write it the way it should read."></textarea>
   <label for="who">Your name, for credit (optional)</label>
   <input id="who" autocomplete="name">
-  <p style="font-size:12px;color:var(--soft);margin:.8rem 0 0">By sending, you agree your edit can be published in the book under CC BY 4.0, credited to the name above.</p>
+  <p style="font-size:12px;color:var(--soft);margin:.8rem 0 0">By sending, you agree to the <a href="#terms">terms</a>, and that your edit can be published under CC BY 4.0, credited to the name above. It shows up on the roadmap for voting.</p>
   <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="msg" id="msg" role="status"></div>
   <div class="row"><button class="btn" value="cancel" type="button" id="cancel">Cancel</button><button class="btn go" type="submit" id="send">Send</button></div>
 </form></dialog>
 
+<dialog id="cdlg"><form id="cf" method="dialog">
+  <h3>Propose a new chapter</h3>
+  <p style="font-size:13px;margin:0 0 .4rem">Know a field this book is missing? Pitch it. If people vote it up, it can become a chapter.</p>
+  <label for="ct">Chapter name</label><input id="ct" placeholder="Hydraulics, PCB design, welding robots…">
+  <label for="cw">What would it teach?</label><textarea id="cw"></textarea>
+  <label for="cd">Draft it (optional)</label><textarea id="cd" placeholder="Show, don't tell. No drawn-out explanations."></textarea>
+  <label for="cn">Your name, for credit (optional)</label><input id="cn" autocomplete="name">
+  <input class="hp" id="chp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p style="font-size:12px;color:var(--soft);margin:.8rem 0 0">By sending, you agree to the <a href="#terms">terms</a>, and that your text can be published in the book under CC BY 4.0.</p>
+  <div class="msg" id="cmsg" role="status"></div>
+  <div class="row"><button class="btn" type="button" id="ccancel">Cancel</button><button class="btn go" type="submit" id="csend">Send</button></div>
+</form></dialog>
 <script>
 {
 document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.v);b.textContent='Copied'}catch(e){b.textContent='Select it'}setTimeout(()=>b.textContent='Copy',1600)}));
+/* translate */
+{const btn=document.getElementById('tr-btn'),box=document.getElementById('tr');let loaded=false;
+window.googleTranslateElementInit=()=>{try{new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'google_translate_element')}catch(e){}};
+const load=()=>{if(loaded)return;loaded=true;const sc=document.createElement('script');sc.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';document.body.appendChild(sc)};
+btn.addEventListener('click',()=>{const open=box.hidden;box.hidden=!open;btn.setAttribute('aria-expanded',open);if(open)load()});
+if(/googtrans=\/en\/[a-z]/i.test(document.cookie)){box.hidden=false;load()}
+const l=(navigator.language||'es').split('-')[0];document.getElementById('tr-link').href='https://translate.google.com/translate?sl=en&tl='+(l==='en'?'es':l)+'&u='+encodeURIComponent(location.origin+'/');}
+/* language + roadmap */
+const curLang=()=>{const m=document.cookie.match(/googtrans=\/[a-z-]+\/([a-zA-Z-]+)/);return m?m[1]:'en'};
+const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let RM=[],RK='all';const myv=()=>{try{return JSON.parse(localStorage.getItem('eb-votes')||'{}')}catch(e){return{}}};
+const kindName={edit:'Edit',translation:'Translation',chapter:'New chapter'};
+function renderRM(){const v=myv(),list=RM.filter(i=>RK==='all'||i.kind===RK),el=document.getElementById('rlist');
+ if(!list.length){el.innerHTML='<p class="tag">Nothing here yet. Be the first: highlight anything in the book, or propose a chapter.</p>';return}
+ el.innerHTML=list.map(i=>`<div class="ri" data-id="${+i.id}"><div class="vote"><button type="button" data-v="1" aria-label="Vote up" aria-pressed="${v[i.id]===1}">▲</button><b>${+i.score||0}</b><button type="button" data-v="-1" aria-label="Vote down" aria-pressed="${v[i.id]===-1}">▼</button></div><div>
+ <div class="tag">${kindName[i.kind]||'Edit'}${i.kind==='translation'?' ('+E(i.lang)+')':''} · ${E(i.kind==='chapter'?i.title:i.section)} · ${E(i.name||'anonymous')} ${i.status==='approved'?'· <span class="ok">✓ in the book</span>':''}</div>
+ ${i.kind==='chapter'?`<p>${E(i.issue)}</p>${i.rewrite?`<details><summary>Draft</summary><p style="white-space:pre-wrap">${E(i.rewrite)}</p></details>`:''}`:`${i.rewrite?`<p><del>${E(i.quote)}</del> <ins>${E(i.rewrite)}</ins></p>`:`<p><del>${E(i.quote)}</del></p>`}${i.issue?`<p>${E(i.issue)}</p>`:''}`}
+ </div></div>`).join('')}
+const loadRM=()=>fetch('/api/roadmap').then(r=>r.ok?r.json():[]).then(j=>{RM=j;renderRM()}).catch(()=>{document.getElementById('rlist').innerHTML='<p class="tag">Roadmap couldn’t load. Try again in a bit.</p>'});
+loadRM();
+document.querySelector('.rtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;RK=b.dataset.k;document.querySelectorAll('.rtabs button[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRM()});
+document.getElementById('rlist').addEventListener('click',async e=>{const b=e.target.closest('.vote button');if(!b)return;const id=+b.closest('.ri').dataset.id,v=myv(),want=v[id]===+b.dataset.v?0:+b.dataset.v;
+ try{const r=await fetch('/api/vote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,v:want})});const j=await r.json();if(!r.ok)throw 0;
+  if(want)v[id]=want;else delete v[id];try{localStorage.setItem('eb-votes',JSON.stringify(v))}catch(e){}const it=RM.find(x=>+x.id===id);if(it)it.score=j.score;renderRM()}catch(err){b.textContent='!';setTimeout(renderRM,1200)}});
+const cd=document.getElementById('cdlg');
+document.getElementById('newch').addEventListener('click',()=>{document.getElementById('cmsg').textContent='';try{document.getElementById('cn').value=localStorage.getItem('eb-name')||''}catch(e){}cd.showModal();document.getElementById('ct').focus()});
+document.getElementById('ccancel').addEventListener('click',()=>cd.close());
+document.getElementById('cf').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('cmsg'),b=document.getElementById('csend');
+ const body={kind:'chapter',lang:curLang(),title:document.getElementById('ct').value,section:'New chapter',quote:'',issue:document.getElementById('cw').value,rewrite:document.getElementById('cd').value,name:document.getElementById('cn').value,hp:document.getElementById('chp').value};
+ try{localStorage.setItem('eb-name',body.name)}catch(e){}b.disabled=true;m.textContent='Sending…';
+ try{const r=await fetch('/api/suggest',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+  if(r.ok){m.textContent='Sent. It’s on the roadmap now.';['ct','cw','cd'].forEach(i=>document.getElementById(i).value='');setTimeout(()=>{cd.close();loadRM()},1200)}else m.textContent=j.error||'That didn’t go through. Try again?'}
+ catch(err){m.textContent='That didn’t go through. Check your connection.'}b.disabled=false});
 /* contents */
 const toc=document.getElementById('toc');
-toc.innerHTML=[...document.querySelectorAll('article')].map(a=>`<li><a href="#${a.id}">${a.id==='pre'?'':a.querySelector('.num').textContent+'. '}${a.querySelector('h2').textContent}</a></li>`).join('')+'<li><a href="#work">A. Things I built</a></li><li><a href="#writing">B. The Man in the Tower</a></li><li><a href="#about">C. About the author</a></li><li><a href="#support">Keep the book going</a></li>';
+toc.innerHTML=[...document.querySelectorAll('article')].map(a=>`<li><a href="#${a.id}">${a.id==='pre'?'':a.querySelector('.num').textContent+'. '}${a.querySelector('h2').textContent}</a></li>`).join('')+'<li><a href="#work">A. Things I built</a></li><li><a href="#writing">B. The Man in the Tower</a></li><li><a href="#about">C. About the author</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#support">Keep the book going</a></li><li><a href="#terms">Terms and conditions</a></li>';
 
 /* community edits: approved rewrites replace the quoted text */
 fetch('/api/approved').then(r=>r.ok?r.json():[]).then(list=>{
-  for(const e of list){const art=[...document.querySelectorAll('article')].find(a=>a.dataset.sec===e.section);if(!art)continue;
+  for(const e of list){if((e.lang||'en')!==curLang())continue;const art=[...document.querySelectorAll('article')].find(a=>a.dataset.sec===e.section);if(!art)continue;
     for(const p of art.querySelectorAll('p')){const t=p.textContent,i=t.indexOf(e.quote);if(i<0)continue;
-      const s=document.createElement('span');s.className='community';s.textContent=e.rewrite;s.title='Community edit'+(e.name?' by '+e.name:'');
+      const s=document.createElement('span');s.className='community notranslate';s.translate=false;s.textContent=e.rewrite;s.title='Community edit'+(e.name?' by '+e.name:'');
       p.textContent='';p.append(t.slice(0,i),s,t.slice(i+e.quote.length));break}}
 }).catch(()=>{});
 
@@ -299,11 +379,11 @@ flag.addEventListener('click',()=>{if(!pick)return;document.getElementById('q').
   flag.style.display='none';dlg.showModal();document.getElementById('issue').focus()});
 document.getElementById('cancel').addEventListener('click',()=>dlg.close());
 document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const msg=document.getElementById('msg'),send=document.getElementById('send');
-  const body={section:pick.a.dataset.sec,quote:pick.t,issue:document.getElementById('issue').value,rewrite:document.getElementById('rewrite').value,name:document.getElementById('who').value,hp:document.getElementById('hp').value};
+  const L=curLang();const body={lang:L,kind:L==='en'?'edit':'translation',section:pick.a.dataset.sec,quote:pick.t,issue:document.getElementById('issue').value,rewrite:document.getElementById('rewrite').value,name:document.getElementById('who').value,hp:document.getElementById('hp').value};
   try{localStorage.setItem('eb-name',body.name)}catch(e){}
   send.disabled=true;msg.textContent='Sending…';
   try{const r=await fetch('/api/suggest',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
-    if(r.ok){msg.textContent='Sent. Thank you. I read every one.';setTimeout(()=>dlg.close(),1400)}else msg.textContent=j.error||'That didn’t go through. Try again?'}
+    if(r.ok){msg.textContent='Sent. It’s on the roadmap now for voting.';setTimeout(()=>{dlg.close();loadRM()},1400)}else msg.textContent=j.error||'That didn’t go through. Try again?'}
   catch(err){msg.textContent='That didn’t go through. Check your connection and try again.'}
   send.disabled=false});
 
