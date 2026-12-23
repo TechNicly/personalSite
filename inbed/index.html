@@ -130,7 +130,7 @@ main{max-width:1040px;margin:0 auto;padding:14px 0 60px}
 .form label{display:block;font-weight:700;font-size:12px;margin:1rem 0 .35rem;color:var(--soft);letter-spacing:.03em}
 .form input[type=text],.form textarea,.form select{width:100%;padding:.75rem .85rem;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
 .form textarea{min-height:7em;resize:vertical}
-.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--tint);padding:4px;border-radius:12px}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--tint);padding:4px;border-radius:12px}
 .seg button{border:0;background:none;border-radius:9px;min-height:38px;cursor:pointer;font-size:13px;color:var(--soft)}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .form .drop{display:flex;margin:0;letter-spacing:0;font-weight:500;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1.5px dashed var(--line);border-radius:12px;padding:22px;text-align:center;cursor:pointer;font-size:13px;color:var(--soft)}
@@ -161,6 +161,42 @@ dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);co
 dialog::backdrop{background:rgba(0,0,0,.35)}
 footer{max-width:720px;margin:0 auto;padding:28px 16px 40px;text-align:center;font-size:11px;color:var(--soft)}
 footer pre{font-size:10px;line-height:1.2;color:var(--faint);margin:0 0 10px}
+.mc-0{color:var(--ink)}.mc-1{color:#2a3fbf}.mc-2{color:#1f8a3a}.mc-3{color:#13838f}.mc-4{color:#b0101a}.mc-5{color:#8a2aa8}.mc-6{color:#c98a00}.mc-7{color:#8d8d8d}.mc-8{color:#5a5a5a}.mc-9{color:#4a6cf0}.mc-a{color:#3f8f6b}.mc-b{color:#22a7b8}.mc-c{color:#e0344b}.mc-d{color:#d14fd1}.mc-e{color:#c9b100}.mc-f{color:var(--faint)}
+@media (prefers-color-scheme:dark){.mc-1{color:#7f8fff}.mc-2{color:#5fd27a}.mc-3{color:#4fd0dc}.mc-4{color:#ff5a63}.mc-5{color:#d68af0}.mc-6{color:#ffbe3b}.mc-8{color:#9a9a9a}.mc-9{color:#8aa2ff}.mc-a{color:#5fbf8f}.mc-c{color:#ff6b7c}.mc-e{color:#ffe14d}}
+.mb{font-weight:700}.mi{font-style:italic}.ms{text-decoration:line-through}.mu{text-decoration:underline;text-underline-offset:3px}.ms.mu{text-decoration:underline line-through}
+.fx-k{font-variant-numeric:tabular-nums}
+.fx-sag{display:inline-block}.fx-sag i{display:inline-block;font-style:normal;transition:transform .9s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--i)*45ms);transform-origin:50% 0}
+.fx-sag.show i{transform:translateY(var(--d)) rotate(var(--r))}
+.fx-rt.typing::after{content:'▌';animation:blink .8s steps(1) infinite;color:var(--acc)}
+@keyframes blink{50%{opacity:0}}
+.am{white-space:pre}.amb{display:block;white-space:pre;font-size:12.5px;line-height:1.2;margin:.4rem 0;overflow-x:auto}
+.cap{white-space:pre-wrap}.q{white-space:pre-wrap}
+.lrow{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.ambtn{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:34px;padding:0 12px;font-size:12px;cursor:pointer;margin-bottom:.35rem}
+.pprev{margin-top:.5rem;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;white-space:pre-wrap;font-size:14px}
+.pprev::before{content:'preview';display:block;font-size:10px;letter-spacing:.08em;color:var(--faint);margin-bottom:4px}
+.cheat{margin-top:.8rem;font-size:12.5px}.cheat summary{cursor:pointer;color:var(--soft);min-height:32px;display:flex;align-items:center}
+.cheatgrid{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;padding:10px 0 0;align-items:baseline}
+.cheatgrid code{color:var(--acc);white-space:nowrap}
+.mono{font-family:"Roboto Mono",ui-monospace,monospace!important;font-size:13px!important;line-height:1.45}
+#pcode{min-height:12em;white-space:pre;overflow-x:auto}
+input[type=datetime-local]{margin-top:.5rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+.sched{border-color:var(--acc);color:var(--acc)}
+.codebox{background:#0b0c0c;aspect-ratio:1/1.08;max-height:520px;width:100%;display:grid}
+.codebox iframe{width:100%;height:100%;border:0;display:block;background:#0b0c0c}
+.playbtn{border:0;background:radial-gradient(circle at 50% 45%,#1b1d1c,#0b0c0c 70%);color:#e8e8e6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;width:100%;height:100%}
+.playbtn .pl{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#5fbf8f;color:#0b0c0c;font-size:24px;padding-left:4px}
+.playbtn small{font-size:10.5px;color:#8b8d8b;letter-spacing:.03em;padding:0 16px;text-align:center}
+#amdlg{max-width:min(560px,94vw);width:100%;max-height:86vh;overflow:auto}
+#amdlg h4{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:1.1rem 0 .5rem}
+.amgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.amt{position:relative;border:1px solid var(--line);background:var(--tint);border-radius:10px;padding:10px 6px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;min-height:74px;overflow:hidden}
+.amt .amb{font-size:9.5px;margin:0;line-height:1.15}.amt .am{font-size:14px}
+.amt small{font-size:9.5px;color:var(--soft)}
+.amt:hover{border-color:var(--acc)}
+.amdel{position:absolute;top:2px;right:6px;color:var(--soft);font-size:15px;line-height:1}
+.amform label:first-child{margin-top:0}
+.amprev{min-height:1.5em;margin:.6rem 0}
 </style>
 </head>
 <body>
@@ -198,13 +234,17 @@ footer pre{font-size:10px;line-height:1.2;color:var(--faint);margin:0 0 10px}
 
 <section class="view" id="v-post"><div class="page form">
  <h1>New post</h1><p class="lead">Something real: a photo you took, something you wrote, a side you'll argue.</p>
- <div class="seg" role="group" aria-label="What is it?"><button type="button" data-ty="photo" aria-pressed="true">Photo</button><button type="button" data-ty="video" aria-pressed="false">Video</button><button type="button" data-ty="writing" aria-pressed="false">Writing</button><button type="button" data-ty="debate" aria-pressed="false">Debate</button></div>
- <select id="ptype" class="sr" aria-hidden="true" tabindex="-1"><option value="photo">Photo</option><option value="video">Video</option><option value="writing">Writing</option><option value="debate">Debate</option></select>
+ <div class="seg" role="group" aria-label="What is it?"><button type="button" data-ty="photo" aria-pressed="true">Photo</button><button type="button" data-ty="video" aria-pressed="false">Video</button><button type="button" data-ty="writing" aria-pressed="false">Writing</button><button type="button" data-ty="debate" aria-pressed="false">Debate</button><button type="button" data-ty="code" aria-pressed="false">Code</button></div>
+ <select id="ptype" class="sr" aria-hidden="true" tabindex="-1"><option value="photo">Photo</option><option value="video">Video</option><option value="writing">Writing</option><option value="debate">Debate</option><option value="code">Code</option></select>
  <div id="f-media"><label for="pfile">File</label><label class="drop" for="pfile"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.5"/></svg><span>Choose a photo or video</span><input type="file" id="pfile" accept="image/*,video/*"></label><div class="exif" id="exif">Capture data (time, device, location) is read on your device. Location only ever shows at city level.</div></div>
- <label for="ptext" id="ptext-l">Caption</label><textarea id="ptext"></textarea>
+ <div class="lrow"><label for="ptext" id="ptext-l">Caption</label><button type="button" class="ambtn" id="amopen" aria-haspopup="dialog">( ^_^) asciimoji</button></div><textarea id="ptext"></textarea>
+ <div class="pprev" id="pprev" hidden aria-live="polite"></div>
+ <details class="cheat"><summary>Write like the Janitor</summary><div class="cheatgrid"><code>&amp;c</code><span><span class="mc-c">red</span> · <code>&amp;a</code> <span class="mc-a">green</span> · <code>&amp;9</code> <span class="mc-9">blue</span> · <code>&amp;6</code> <span class="mc-6">gold</span> (0–9, a–f)</span><code>&amp;l</code><span><b>bold</b> · <code>&amp;o</code> <i>italic</i> · <code>&amp;m</code> <s>strike</s> · <code>&amp;n</code> <u>underline</u></span><code>&amp;k</code><span>flickering glyphs · <code>&amp;r</code> resets everything</span><code>{{scramble:text}}</code><span>decodes like a cipher when it scrolls into view</span><code>{{retype:old|new}}</code><span>backspaces and retypes</span><code>{{sag:text}}</code><span>letters droop</span><code>:shrug:</code><span>asciimoji. Tap the button above for the full set, or make your own.</span></div></details>
+ <div id="f-code" hidden><label for="pcode">Code (HTML, CSS and JavaScript in one file)</label><textarea id="pcode" class="mono" spellcheck="false" placeholder="&lt;canvas id=c&gt;&lt;/canvas&gt;&lt;script&gt;…&lt;/script&gt;"></textarea><p class="meta">Runs in a sealed box: no internet, no access to inbed or your account. Up to 32 KB.</p></div>
  <div id="f-debate" hidden><label for="popp">Opponent (they argue the other side)</label><input type="text" id="popp" placeholder="e.g. ada" autocomplete="off"><label for="pside">Their side</label><textarea id="pside"></textarea></div>
  <label for="ptag">Tag a collaborator (optional)</label>
  <div class="split"><input type="text" id="ptag" placeholder="username" autocomplete="off"><select id="psplit" aria-label="Their share"><option value="0.5">50/50</option><option value="0.3">30% to them</option><option value="0.7">70% to them</option></select></div>
+ <label class="row meta schedrow" style="margin-top:1rem;font-weight:500;letter-spacing:0"><input type="checkbox" id="psched"> Schedule for later</label><input type="datetime-local" id="pwhen" hidden aria-label="When to post">
  <div class="row" style="margin-top:1.2rem"><button class="btn acc" id="psend" type="button">Post</button><span class="meta" id="pmsg" role="status"></span></div>
 </div></section>
 
@@ -265,6 +305,9 @@ footer pre{font-size:10px;line-height:1.2;color:var(--faint);margin:0 0 10px}
  |            |</pre>inbed. is a prototype, maintained by Nicolas Camacho. It doesn't fully trust itself either.<br><a href="/crystalpalace/">The Man in the Tower</a> · <a href="/">The Engineering Book</a></footer>
 
 <dialog id="ts"><h3 style="margin:0 0 .4rem">Quick check</h3><p class="meta" id="ts-why" style="margin:0 0 .8rem"></p><div id="ts-box"></div><p class="meta" id="ts-msg"></p><button class="btn ghost" type="button" id="ts-cancel">Cancel</button></dialog>
+<dialog id="amdlg" aria-labelledby="amh"><div class="row" style="justify-content:space-between"><h3 id="amh">asciimoji</h3><button type="button" class="btn ghost" id="amclose">Done</button></div>
+<h4>Classics</h4><div class="amgrid" id="am-built"></div><h4>The Janitor</h4><div class="amgrid" id="am-jan"></div><h4>Yours</h4><div class="amgrid" id="am-mine"></div>
+<h4>Make your own</h4><div class="form amform"><label for="amname">Name (becomes its :shortcode:)</label><input type="text" id="amname" placeholder="e.g. sleepy" autocomplete="off" maxlength="24"><label for="amart">Art (up to 5 lines × 20 characters)</label><textarea id="amart" class="mono" rows="5" spellcheck="false"></textarea><div class="amprev" id="amprev" aria-live="polite"></div><div class="row"><button type="button" class="btn acc" id="amsave">Save</button><span class="meta" id="ammsg" role="status"></span></div></div></dialog>
 <dialog id="earlier"><h3 style="margin:0 0 .6rem">Earlier, from The Janitor</h3><div id="earlier-list"></div><button class="btn ghost" type="button" id="earlier-close" style="margin-top:.8rem">Close</button></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js"></script>
@@ -354,7 +397,7 @@ function trustWhy(k,TR,IND){const w=[];if(FOUNDERS.includes(k))w.push('founding 
  const d=ageDays(k);if(d<90)w.push(`account is ${Math.floor(d)} days old: full say at 90 days`);if(IND[k]<1)w.push('most of their upvotes go to accounts nobody trusts yet, so their say is lower');return w}
 // economy
 function payouts(){const SS=susScores();const TR=trustScores();const flagged=new Set(Object.keys(SS).filter(k=>SS[k].score>=HOLD));const VW=weights(SS,TR),wsum=a=>a.reduce((s,x)=>s+(VW[x]??1),0);const V={},per={};
- for(const p of S.posts){const pv=wsum(p.votes);V[p.by]=(V[p.by]||0)+pv;(per[p.by]=per[p.by]||[]).push([p,pv]);if(p.type==='debate'&&p.side){V[p.side.by]=(V[p.side.by]||0)+wsum(p.sideVotes||[])}}
+ for(const p of S.posts){if(p.t>Date.now())continue;const pv=wsum(p.votes);V[p.by]=(V[p.by]||0)+pv;(per[p.by]=per[p.by]||[]).push([p,pv]);if(p.type==='debate'&&p.side){V[p.side.by]=(V[p.side.by]||0)+wsum(p.sideVotes||[])}}
  const m=monthIdx(),P=pool(m);const w={};let W=0;for(const k in V){if(flagged.has(k)||!V[k])continue;w[k]=Math.sqrt(V[k]);W+=w[k]}
  const pay={};for(const k in w){pay[k]=Math.min(P*w[k]/W,P*CAP)}
  // tagged split: share of a person's reward attributable to a post goes partly to the tagged person
@@ -366,17 +409,19 @@ const capBadge=c=>c?.grade==='full'?'<span class="badge b-ok">Verified capture</
 const UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 4 14h5v6h6v-6h5z"/></svg>';
 const upBtn=(attr,id,on,n,label)=>`<button class="up" ${attr}="${id}" aria-pressed="${on}" aria-label="${label}, ${n} upvotes">${UP}<span>${n}</span></button>`;
 let lastPop=null;
-function postCard(p,flagged){const mine=p.votes.includes(S.me);const sus=flagged.has(p.by);
- const head=`<header class="ph"><span class="av${p.by===S.me?' me':''}" aria-hidden="true">${E(initials(p.by))}</span><div><b>${E(p.by)}</b><span class="sub">${E(p.type)} · ${ago(p.t)}</span></div><span class="right">${sus?'<span class="badge b-sus">SUS · held</span>':''}</span></header>`;
- if(p.type==='debate')return `<article class="post">${head}<p class="q">${E(p.text)}</p><div class="debate"><div><span class="meta">${E(p.by)} argues</span><p>${E(p.text)}</p>${upBtn('data-up',p.id,mine,p.votes.length,'Upvote '+p.by)}</div><div><span class="meta">${E(p.side.by)} argues</span><p>${E(p.side.text)}</p>${upBtn('data-side',p.id,(p.sideVotes||[]).includes(S.me),(p.sideVotes||[]).length,'Upvote '+p.side.by)}</div></div><div class="pa"><button class="flag" data-flag="${E(p.by)}">Flag as SUS</button></div><div style="height:6px"></div></article>`;
+function postCard(p,flagged){const mine=p.votes.includes(S.me);const sus=flagged.has(p.by);const L=live(p);const M=t=>renderMarkup(t,p.am);
+ const when=L?ago(p.t):'';const sched=L?'':`<span class="chip sched">scheduled · ${E(new Date(p.t).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}))}</span>`;
+ const head=`<header class="ph"><span class="av${p.by===S.me?' me':''}" aria-hidden="true">${E(initials(p.by))}</span><div><b>${E(p.by)}</b><span class="sub">${E(p.type)}${when?' · '+when:''}</span></div><span class="right">${sched}${sus?'<span class="badge b-sus">SUS · held</span>':''}</span></header>`;
+ const vote=(attr,id,on,n,label)=>L?upBtn(attr,id,on,n,label):`<span class="chip">votes open when it posts</span>`;
+ if(p.type==='debate')return `<article class="post">${head}<div class="q">${M(p.text)}</div><div class="debate"><div><span class="meta">${E(p.by)} argues</span><p>${M(p.text)}</p>${vote('data-up',p.id,mine,p.votes.length,'Upvote '+p.by)}</div><div><span class="meta">${E(p.side.by)} argues</span><p>${M(p.side.text)}</p>${vote('data-side',p.id,(p.sideVotes||[]).includes(S.me),(p.sideVotes||[]).length,'Upvote '+p.side.by)}</div></div><div class="pa"><button class="flag" data-flag="${E(p.by)}">Flag as SUS</button></div><div style="height:6px"></div></article>`;
  const media=p.img?`<img class="media" src="${p.img}" alt="${E(p.text)}" loading="lazy" decoding="async">`:'';
- const body=p.type==='writing'?`<div class="writing">${E(p.text)}</div>`:media;
- const capline=p.cap&&p.type!=='writing'?`<div class="capmeta">${capBadge(p.cap)} ${E([p.cap.time,p.cap.device,p.cap.place].filter(Boolean).join(' · '))}</div>`:'';
- return `<article class="post">${head}${body}<div class="pa">${upBtn('data-up',p.id,mine,p.votes.length,'Upvote')}${p.tag?`<span class="chip">with ${E(p.tag.who)} · ${Math.round(p.tag.share*100)}%</span>`:''}<button class="flag" data-flag="${E(p.by)}">Flag as SUS</button></div>${p.type==='writing'?'<div style="height:12px"></div>':`<p class="cap"><b>${E(p.by)}</b>${E(p.text)}</p>`}${capline}</article>`}
+ const body=p.type==='writing'?`<div class="writing">${M(p.text)}</div>`:p.type==='code'?`<div class="codebox"><button type="button" class="playbtn" data-play="${p.id}"><span class="pl">▶</span><span>Play</span><small>runs walled off · no internet · can't touch your account</small></button></div>`:media;
+ const capline=p.cap&&p.type!=='writing'&&p.type!=='code'?`<div class="capmeta">${capBadge(p.cap)} ${E([p.cap.time,p.cap.device,p.cap.place].filter(Boolean).join(' · '))}</div>`:'';
+ return `<article class="post">${head}${body}<div class="pa">${vote('data-up',p.id,mine,p.votes.length,'Upvote')}${p.tag?`<span class="chip">with ${E(p.tag.who)} · ${Math.round(p.tag.share*100)}%</span>`:''}<button class="flag" data-flag="${E(p.by)}">Flag as SUS</button></div>${p.type==='writing'?'<div style="height:12px"></div>':`<div class="cap"><b>${E(p.by)}</b>${M(p.text)}</div>`}${capline}</article>`}
 function renderLedger(){const rows=[...S.ledger].reverse();$('#ledger').innerHTML='<tr><th>#</th><th>When</th><th>What</th><th>Who</th><th class="num">Points</th><th>Hash</th></tr>'+(rows.map(r=>`<tr><td>${r.n}</td><td>${E(new Date(r.t).toLocaleString([], {dateStyle:'short',timeStyle:'short'}))}</td><td>${E(r.what)}</td><td>${E(r.who)}</td><td class="num">${r.amt==null?'':r.amt.toFixed(2)}</td><td><code title="${E(r.h||'')}">${E((r.h||'…').slice(0,8))}</code></td></tr>`).join('')||'<tr><td colspan="6">No entries yet. Post or upvote something.</td></tr>');}
 function render(){const{P,V,fin,held,m,esc,TR}=payouts();const IND=independence(TR);const SS=susScores();const flagged=new Set(Object.keys(SS).filter(k=>SS[k].score>=HOLD));
  $('#who').textContent=`You're "${S.me}".`;
- $('#feedlist').innerHTML=[...S.posts].sort((a,b)=>b.t-a.t).map(p=>postCard(p,flagged)).join('')||'<p class="meta" style="text-align:center">Nothing yet.</p>';
+ $('#feedlist').innerHTML=[...S.posts].filter(p=>live(p)||p.by===S.me).sort((a,b)=>b.t-a.t).map(p=>postCard(p,flagged)).join('')||'<p class="meta" style="text-align:center">Nothing yet.</p>';activateFX($('#feedlist'));
  if(lastPop){const b=document.querySelector(`[data-${lastPop[0]}="${lastPop[1]}"]`);if(b&&!reduced){b.classList.add('pop');if(lastPop[2]){const r=b.getBoundingClientRect(),f=document.createElement('span');f.className='plus1';f.textContent='+1';f.style.left=(r.left+r.width/2-8+scrollX)+'px';f.style.top=(r.top-6+scrollY)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),850)}}lastPop=null}
  const tot=Object.values(fin).reduce((a,b)=>a+b,0);
  $('#side-stats').innerHTML=`<div class="stat"><span>Pool</span><b>${pt(P)}</b></div><div class="stat"><span>Your share</span><b>${pt(fin[S.me])}</b></div><div class="stat"><span>Paid out</span><b>${pt(tot)}</b></div><div class="stat"><span>Held (SUS)</span><b>${Object.keys(held).length}</b></div>`;
@@ -411,8 +456,86 @@ $('#ts-cancel').addEventListener('click',()=>$('#ts').close());
 
 // ---- the Janitor's daily post (first thing everyone sees) ----
 const DAILY='/inbed/daily/';
-// markup renderer hook: the 4am shift replaces this with colors, scramble, retype and sag
-const renderMarkup=s=>E(s.replace(/\{\{(?:sag|scramble):([^}]*)\}\}/g,'$1').replace(/\{\{retype:[^|}]*\|([^}]*)\}\}/g,'$1').replace(/&[0-9a-fk-or]/gi,''));
+// ---- expressive markup: write like the Janitor ----
+// &0-&f colors, &k flicker, &l bold, &o italic, &m strike, &n underline, &r reset
+// {{scramble:text}} {{retype:old|new}} {{sag:text}} and :asciimoji: shortcodes
+const AM_BUILTIN={shrug:'¯\\_(ツ)_/¯',cat:'(=^.^=)',flip:'(╯°□°)╯︵ ┻━┻',deal:'( •_•)>⌐■-■',heart:'<3',smirk:':^)',yay:'\\o/',salute:'o7',tie:'}{',x:'><',tinymop:'-|=#',pi:'π',
+ tower:'  /\\\n |[]|\n |[]|\n |[]|\n_|__|_',bed:'|\\_______\n||  zzz  |\n||_______|\n||       ||',kitty:' /\\_/\\\n( o.o )\n > ^ <',coffee:'  ( (\n ._____.\n |     |]\n \\_____/',minimop:'   ||\n   ||\n  /||\\\n //||\\\\'};
+const AM_JANITOR={};
+const AM_KEY='inbed-am';
+const myAM=()=>load(AM_KEY,{});
+const GLYPHS='!#$%&*+<>?@[]^{}|~=/\\ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+const rg=()=>GLYPHS[Math.random()*GLYPHS.length|0];
+const scrambleStr=t=>[...t].map(ch=>ch===' '||ch==='\n'?ch:rg()).join('');
+function amLookup(name,extra){return (extra&&extra[name])??myAM()[name]??AM_JANITOR[name]??AM_BUILTIN[name]}
+function renderMarkup(raw,extra){raw=String(raw??'');let out='',st={c:null,k:0,l:0,o:0,m:0,n:0};
+ const cls=()=>[st.c!=null?'mc-'+st.c:'',st.l?'mb':'',st.o?'mi':'',st.m?'ms':'',st.n?'mu':'',st.k?'fx-k':''].filter(Boolean).join(' ');
+ const wrap=html=>{const c=cls();return c?`<span class="${c}">${html}</span>`:html};
+ const text=t=>{if(!t)return'';const c=cls();if(!c)return E(t);return `<span class="${c}"${st.k?` data-t="${E(t)}"`:''}>${E(st.k?scrambleStr(t):t)}</span>`};
+ const re=/\{\{(scramble|sag|retype):([^}]*)\}\}|&([0-9a-fk-or])|:([a-z][a-z0-9-]{0,23}):/gi;let last=0,m;
+ while((m=re.exec(raw))){out+=text(raw.slice(last,m.index));last=re.lastIndex;
+  if(m[1]){const kind=m[1].toLowerCase(),inner=m[2];
+   if(kind==='scramble')out+=wrap(`<span class="fx-scr" data-t="${E(inner)}">${E(inner)}</span>`);
+   else if(kind==='sag')out+=wrap(`<span class="fx-sag">${[...inner].map((ch,i)=>`<i style="--d:${Math.min(i*1.1,9).toFixed(1)}px;--r:${Math.min(i*2,14)}deg;--i:${i}">${ch===' '?'&nbsp;':E(ch)}</i>`).join('')}</span>`);
+   else{const [a,b=a]=inner.split('|');out+=wrap(`<span class="fx-rt" data-a="${E(a)}" data-b="${E(b)}">${E(b)}</span>`)}}
+  else if(m[3]){const c=m[3].toLowerCase();if(c==='r')st={c:null,k:0,l:0,o:0,m:0,n:0};else if(c==='k')st.k=1;else if(c==='l')st.l=1;else if(c==='o')st.o=1;else if(c==='m')st.m=1;else if(c==='n')st.n=1;else{st.c=c;st.k=st.l=st.o=st.m=st.n=0}}
+  else{const art=amLookup(m[4].toLowerCase(),extra);if(art==null)out+=text(m[0]);else out+=art.includes('\n')?`<span class="amb" title=":${E(m[4])}:">${E(art)}</span>`:`<span class="am" title=":${E(m[4])}:">${E(art)}</span>`}}
+ out+=text(raw.slice(last));return out}
+// effects play once, when scrolled into view; reduced motion shows the final text
+function play(el){
+ if(el.classList.contains('fx-sag')){requestAnimationFrame(()=>el.classList.add('show'));return}
+ if(el.classList.contains('fx-scr')){const t=el.dataset.t,n=t.length,t0=performance.now(),dur=Math.max(700,n*45);const tick=now=>{const k=Math.min(1,(now-t0)/dur),rev=Math.floor(k*n);el.textContent=t.slice(0,rev)+scrambleStr(t.slice(rev));if(k<1)requestAnimationFrame(tick);else el.textContent=t};requestAnimationFrame(tick);return}
+ if(el.classList.contains('fx-rt')){const a=el.dataset.a,b=el.dataset.b;el.textContent=a;el.classList.add('typing');let s=a;const back=()=>{if(s.length){s=s.slice(0,-1);el.textContent=s;setTimeout(back,45)}else setTimeout(fwd,200)};let i=0;const fwd=()=>{if(i<b.length){el.textContent=b.slice(0,++i);setTimeout(fwd,65)}else el.classList.remove('typing')};setTimeout(back,700)}}
+const FXIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){FXIO.unobserve(en.target);play(en.target)}}),{threshold:.5}):null;
+function activateFX(root=document){root.querySelectorAll('.fx-scr,.fx-rt,.fx-sag').forEach(el=>{if(el.dataset.fx)return;el.dataset.fx='1';if(reduced){if(el.classList.contains('fx-sag'))el.classList.add('show');return}
+ if(el.classList.contains('fx-scr'))el.textContent=scrambleStr(el.dataset.t);if(el.classList.contains('fx-rt'))el.textContent=el.dataset.a;FXIO?FXIO.observe(el):play(el)})}
+setInterval(()=>{document.querySelectorAll('.fx-k[data-t]').forEach(el=>{if(reduced&&el.dataset.done)return;el.textContent=scrambleStr(el.dataset.t);el.dataset.done='1'})},reduced?1000:80);
+// a small text check, shared by posts and custom asciimoji (the real server adds a proper classifier)
+function textCheck(s,{maxLen=2000}={}){if(s.length>maxLen)return`Keep it under ${maxLen} characters.`;if(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u202A-\u202E\u2066-\u2069]/.test(s))return'That has hidden control characters in it.';if(/(.)\1{60,}/.test(s))return'That looks like spam.';return null}
+// ---- asciimoji picker ----
+let amTarget=null;document.addEventListener('focusin',e=>{if(e.target.matches('#ptext,#pside'))amTarget=e.target});
+const amTile=(name,art,mine)=>`<button type="button" class="amt" data-am="${E(name)}" title=":${E(name)}:"><span class="${art.includes('\n')?'amb':'am'}">${E(art)}</span><small>:${E(name)}:</small>${mine?`<span class="amdel" data-amdel="${E(name)}" role="button" aria-label="Delete :${E(name)}:">×</span>`:''}</button>`;
+function renderPicker(){const mine=myAM();
+ $('#am-built').innerHTML=Object.entries(AM_BUILTIN).map(([k,v])=>amTile(k,v)).join('');
+ const j=Object.entries(AM_JANITOR);$('#am-jan').innerHTML=j.length?j.map(([k,v])=>amTile(k,v)).join(''):'<p class="meta">The Janitor\'s art shows up here, one new piece a day.</p>';
+ const y=Object.entries(mine);$('#am-mine').innerHTML=y.length?y.map(([k,v])=>amTile(k,v,1)).join(''):'<p class="meta">Nothing yet. Make one below.</p>'}
+function insertAt(el,txt){el=el||$('#ptext');const a=el.selectionStart??el.value.length,b=el.selectionEnd??a;el.value=el.value.slice(0,a)+txt+el.value.slice(b);el.selectionStart=el.selectionEnd=a+txt.length;el.dispatchEvent(new Event('input'));el.focus()}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#amopen')){renderPicker();$('#amdlg').showModal();return}
+ if(e.target.closest('#amclose')){$('#amdlg').close();return}
+ const del=e.target.closest('[data-amdel]');if(del){e.stopPropagation();const m=myAM();delete m[del.dataset.amdel];save(AM_KEY,m);renderPicker();return}
+ const t=e.target.closest('[data-am]');if(t){$('#amdlg').close();insertAt(amTarget,`:${t.dataset.am}:`)}
+ if(e.target.closest('#amsave')){const name=$('#amname').value.trim().toLowerCase(),art=$('#amart').value.replace(/\s+$/,''),msg=$('#ammsg');const lines=art.split('\n');
+  if(!/^[a-z][a-z0-9-]{1,23}$/.test(name)){msg.textContent='Name: 2 to 24 lowercase letters, numbers or dashes, starting with a letter.';return}
+  if(AM_BUILTIN[name]||AM_JANITOR[name]){msg.textContent=`:${name}: is taken. Try another name.`;return}
+  if(!art.trim()){msg.textContent='Draw something first.';return}
+  if(lines.length>5||lines.some(l=>[...l].length>20)){msg.textContent='Keep it to 5 lines of 20 characters or fewer.';return}
+  const bad=textCheck(art,{maxLen:120});if(bad){msg.textContent=bad;return}
+  const m=myAM();m[name]=art;save(AM_KEY,m);msg.textContent=`Saved. Use it as :${name}:`;$('#amname').value='';$('#amart').value='';$('#amprev').innerHTML='';renderPicker()}});
+document.addEventListener('input',e=>{if(e.target.id==='amart'){const v=e.target.value;$('#amprev').innerHTML=v?`<span class="${v.includes('\n')?'amb':'am'}">${E(v)}</span>`:''}
+ if(e.target.id==='ptext'){const v=e.target.value;const pv=$('#pprev');pv.hidden=!v.trim();pv.innerHTML=renderMarkup(v);activateFX(pv)}});
+async function loadJanitorArt(){for(const d of DAYS){try{const e=await getDay(d);if(e.arts[0]){const nm=(e.fm.art||('janitor-'+d)).toLowerCase();AM_JANITOR[nm]=e.arts[0]}}catch(x){}}}
+// ---- code posts: sandboxed, no network, no access to the site ----
+const CSP=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">`;
+const CODE_MAX=32768;
+const codeDoc=code=>`<!doctype html><html><head><meta charset="utf-8">${CSP}<meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;background:#0b0c0c;color:#e8e8e6;font-family:ui-monospace,Menlo,monospace}</style></head><body>${code}</body></html>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;const p=S.posts.find(x=>x.id===+b.dataset.play);if(!p)return;const box=b.closest('.codebox');const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.setAttribute('title',p.text||'A game');f.setAttribute('referrerpolicy','no-referrer');f.setAttribute('loading','lazy');f.srcdoc=codeDoc(p.code);box.innerHTML='';box.appendChild(f);f.focus();setTimeout(()=>f.focus(),300)});
+const SNAKE=`<canvas id=c width=320 height=320 style="display:block;margin:10px auto 0;max-width:100%;touch-action:none"></canvas><p id=s style="text-align:center;margin:8px;font-size:13px">score 0 · arrows or swipe</p><script>
+const c=document.getElementById('c'),g=c.getContext('2d'),N=16,Z=20;let sn,d,nd,f,sc,dead;
+function food(){do{f=[Math.random()*N|0,Math.random()*N|0]}while(sn.some(p=>p[0]==f[0]&&p[1]==f[1]))}
+function reset(){sn=[[8,8],[7,8],[6,8]];d=[1,0];nd=d;sc=0;dead=false;food();draw()}
+function draw(){g.fillStyle='#0b0c0c';g.fillRect(0,0,320,320);g.strokeStyle='#1d1f1e';for(let i=0;i<=N;i++){g.beginPath();g.moveTo(i*Z,0);g.lineTo(i*Z,320);g.moveTo(0,i*Z);g.lineTo(320,i*Z);g.stroke()}g.fillStyle='#5fbf8f';sn.forEach(p=>g.fillRect(p[0]*Z+2,p[1]*Z+2,Z-4,Z-4));g.fillStyle='#e23d93';g.fillRect(f[0]*Z+5,f[1]*Z+5,Z-10,Z-10);document.getElementById('s').textContent=dead?'score '+sc+' · tap or press a key to restart':'score '+sc+' · arrows or swipe'}
+function step(){if(dead)return;d=nd;const h=[(sn[0][0]+d[0]+N)%N,(sn[0][1]+d[1]+N)%N];if(sn.some(p=>p[0]==h[0]&&p[1]==h[1])){dead=true;draw();return}sn.unshift(h);if(h[0]==f[0]&&h[1]==f[1]){sc++;food()}else sn.pop();draw()}
+function turn(x,y){if(dead){reset();return}if(x==-d[0]&&y==-d[1])return;nd=[x,y]}
+addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1],a:[-1,0],d:[1,0],w:[0,-1],s:[0,1]}[e.key];if(k){e.preventDefault();turn(k[0],k[1])}else if(dead)reset()});
+let sx=0,sy=0;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<20){if(dead)reset();return}Math.abs(dx)>Math.abs(dy)?turn(Math.sign(dx),0):turn(0,Math.sign(dy))});
+addEventListener('pointerdown',()=>focus());
+reset();setInterval(step,matchMedia('(prefers-reduced-motion: reduce)').matches?190:120);
+<\/script>`;
+if(!S.posts.some(p=>p.type==='code')){S.posts.push({id:S.nextId++,type:'code',by:'marco',text:'Snake. Arrow keys or swipe. Eat the pink.',code:SNAKE,votes:['ada','lena'],t:Date.now()-1.5e7});save('inbed-state1',S)}
+const live=p=>!p.t||p.t<=Date.now();
+
 function parseDaily(md){const fm={};let body=md;const m=md.match(/^---\n([\s\S]*?)\n---\n?/);if(m){m[1].split('\n').forEach(l=>{const i=l.indexOf(':');if(i>0)fm[l.slice(0,i).trim()]=l.slice(i+1).trim()});body=md.slice(m[0].length)}
  const arts=[];const text=body.replace(/```[^\n]*\n([\s\S]*?)```/g,(_,a)=>{arts.push(a.replace(/\n$/,''));return ''}).trim();return{fm,text,arts}}
 const fmtDay=d=>new Date(d+'T12:00:00').toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'});
@@ -420,8 +543,8 @@ const janitorCard=(d,e)=>`<a class="janitor" href="/crystalpalace/" aria-label="
 let DAYS=[];const DCACHE={};
 const getDay=d=>DCACHE[d]?Promise.resolve(DCACHE[d]):fetch(DAILY+d+'.md').then(r=>r.ok?r.text():Promise.reject()).then(t=>DCACHE[d]=parseDaily(t));
 async function loadJanitor(){try{DAYS=await fetch(DAILY+'index.json').then(r=>r.json());if(!DAYS.length)return;const today=new Date();const iso=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;const d=DAYS.find(x=>x<=iso)||DAYS[DAYS.length-1];
- const e=await getDay(d);$('#janitor').innerHTML=janitorCard(d,e)+(DAYS.length>1?'<button class="jmore" type="button" id="jmore">earlier</button>':'<div style="height:12px"></div>')}catch(err){$('#janitor').innerHTML=''}}
-document.addEventListener('click',async e=>{if(e.target.id==='jmore'){const L=$('#earlier-list');L.innerHTML='<p class="meta">Loading…</p>';$('#earlier').showModal();const parts=[];for(const d of DAYS.slice(0,30)){try{parts.push(janitorCard(d,await getDay(d)))}catch(x){}}L.innerHTML=parts.join('')}
+ const e=await getDay(d);$('#janitor').innerHTML=janitorCard(d,e)+(DAYS.length>1?'<button class="jmore" type="button" id="jmore">earlier</button>':'<div style="height:12px"></div>');activateFX($('#janitor'));loadJanitorArt()}catch(err){$('#janitor').innerHTML=''}}
+document.addEventListener('click',async e=>{if(e.target.id==='jmore'){const L=$('#earlier-list');L.innerHTML='<p class="meta">Loading…</p>';$('#earlier').showModal();const parts=[];for(const d of DAYS.slice(0,30)){try{parts.push(janitorCard(d,await getDay(d)))}catch(x){}}L.innerHTML=parts.join('');activateFX(L)}
  if(e.target.id==='earlier-close')$('#earlier').close()});
 // ---- screen sim ----
 const lines=['$ tail -f ledger.log'];const scr=()=>{$('#screen').textContent=lines.slice(-14).join('\n')};
@@ -459,13 +582,19 @@ $('#pfile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)
  else{const im=new Image();im.onload=()=>done(im);im.src=url}
  pending.cap=cap;ex.innerHTML=`${capBadge(cap)}<br>${E([cap.time||'no time',cap.device||'no device',cap.place||'no location'].join(' · '))}${f.type.startsWith('video')?'<br>Prototype keeps one still frame from the video.':''}`});
 $('#psend').addEventListener('click',()=>guarded('post',doPost));
-function doPost(){const t=ty.value,text=$('#ptext').value.trim(),msg=$('#pmsg');if(!text){msg.textContent='Write something first.';return}
- const p={id:S.nextId++,type:t,by:S.me,text,votes:[],t:Date.now()};
+ty.addEventListener('change',()=>{const t=ty.value;$('#f-code').hidden=t!=='code';if(t==='code'){$('#f-media').hidden=true;$('#ptext-l').textContent='Title'}});
+$('#psched').addEventListener('change',e=>{const w=$('#pwhen');w.hidden=!e.target.checked;if(e.target.checked&&!w.value){const d=new Date(Date.now()+36e5);d.setMinutes(0,0,0);w.value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)}});
+function doPost(){const t=ty.value,text=$('#ptext').value.trim(),msg=$('#pmsg');if(!text){msg.textContent=t==='code'?'Give it a title.':'Write something first.';return}
+ const bad=textCheck(text);if(bad){msg.textContent=bad;return}
+ let at=Date.now();if($('#psched').checked){const v=$('#pwhen').value;const w=v?new Date(v).getTime():NaN;if(!(w>Date.now()+30000)){msg.textContent='Pick a time in the future.';return}at=w}
+ const p={id:S.nextId++,type:t,by:S.me,text,votes:[],t:at};
+ if(t==='code'){const code=$('#pcode').value;if(!code.trim()){msg.textContent='Paste some code first.';S.nextId--;return}if(new Blob([code]).size>CODE_MAX){msg.textContent='Keep it under 32 KB.';S.nextId--;return}p.code=code}
+ {const used=[...text.matchAll(/:([a-z][a-z0-9-]{0,23}):/gi)].map(m=>m[1].toLowerCase()),mine=myAM(),am={};for(const n of used){if(mine[n]&&!AM_BUILTIN[n])am[n]=mine[n];else if(AM_JANITOR[n])am[n]=AM_JANITOR[n]}if(Object.keys(am).length)p.am=am}
  if(t==='photo'||t==='video'){if(!pending||!pending.img){msg.textContent='Pick a file first.';return}p.img=pending.img;p.cap=pending.cap}
  if(t==='debate'){const o=$('#popp').value.trim().toLowerCase(),side=$('#pside').value.trim();if(!o||!side){msg.textContent='A debate needs an opponent and their side.';return}if(!S.people[o])S.people[o]={phone:'unverified'};p.side={by:o,text:side};p.sideVotes=[]}
  const tg=$('#ptag').value.trim().toLowerCase();if(tg&&tg!==S.me){if(!S.people[tg])S.people[tg]={phone:'unverified'};p.tag={who:tg,share:+$('#psplit').value}}
- S.posts.push(p);log('post',S.me);pushLine(`[${new Date().toLocaleTimeString()}] POST ${S.me} ${t} #${p.id}`);commit();
- ['#ptext','#popp','#pside','#ptag'].forEach(s=>$(s).value='');$('#pfile').value='';pending=null;$('#exif').textContent='Posted.';msg.textContent='Posted. It\'s in the feed.';setTimeout(()=>show('feed'),600)}
+ S.posts.push(p);log(p.t>Date.now()?'post scheduled':'post',S.me);pushLine(`[${new Date().toLocaleTimeString()}] POST ${S.me} ${t} #${p.id}`);commit();
+ ['#ptext','#popp','#pside','#ptag','#pcode'].forEach(s=>$(s).value='');$('#psched').checked=false;$('#pwhen').hidden=true;$('#pprev').hidden=true;$('#pfile').value='';pending=null;$('#exif').textContent='Posted.';msg.textContent='Posted. It\'s in the feed.';setTimeout(()=>show('feed'),600)}
 
 document.addEventListener('click',async e=>{
  if(e.target.id==='verify'){const o=$('#vres');o.textContent='Checking every hash…';await chainP;const r=await verifyLedger();o.innerHTML=r.ok?`<b style="color:var(--acc)">Verified.</b> All ${r.n} entries chain correctly. Latest hash <code>${E((r.head||'').slice(0,16))}…</code>`:`<b style="color:var(--fail)">Tampering detected at entry #${r.at}:</b> ${E(r.why)}.`}
@@ -476,6 +605,7 @@ document.addEventListener('click',async e=>{
 loadJanitor();
 analyze().then(()=>{render();scr();const pr=payouts();const stamp=new Date().toDateString();if(load('inbed-snap','')!==stamp){for(const k in pr.fin)if(pr.fin[k]>0)log('month so far',k,pr.fin[k]);save('inbed-snap',stamp);commit()}});
 show(location.hash.slice(1)||'feed');
+setInterval(()=>{if(S.posts.some(p=>p.t<=Date.now()&&p.t>Date.now()-20000))render()},10000);
 setInterval(()=>pushLine(`[${new Date().toLocaleTimeString()}] heartbeat · ledger ${S.ledger.length} entries · pool ${pool(monthIdx()).toFixed(1)} pts`),6000);
 }
 </script>
