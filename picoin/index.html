@@ -115,7 +115,7 @@ th{font-size:11px;color:var(--soft);font-weight:700}
 
 <section class="view" id="v-ledger"><div class="card"><h2>The ledger</h2><p class="meta">Every coin, where it came from and where it went. Public, in order, nothing hidden.</p><div class="scroll"><table id="ledger"></table></div></div></section>
 
-<section class="view" id="v-sus"><div class="card"><h2>SUS</h2><p class="meta">Accounts and posts that look off, with the evidence. Flagged isn't guilty: payouts are held while it's checked, and anyone can appeal.</p><div id="suslist"></div></div></section>
+<section class="view" id="v-sus"><div class="card"><h2>SUS</h2><p class="meta">Everyone is on the SUS page, ranked by their SUS meter, with the reasons. The meter reads the math, not opinions: how random each photo is (real camera sensors leave noise; fakes and AI images are often too smooth), duplicate pictures across accounts, posts that arrive in batches or on a clockwork schedule, and a correlation matrix of who upvotes, tags and shares with whom. At 60 or above, payouts are held until it's checked. Flagged isn't guilty, and anyone can appeal.</p><div id="suslist"></div></div></section>
 
 <style>
 .screen{background:#0d0f14;color:#cfe3d4;font:13px/1.5 "Roboto Mono",monospace;padding:14px;min-height:220px;border:1.5px solid var(--ink);white-space:pre-wrap;overflow:auto;max-height:360px}
@@ -145,21 +145,58 @@ const pool=m=>P0*Math.pow(.5,Math.floor(m/HALF));
 // state
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){$('#pmsg').textContent='Your browser storage is full. Delete some posts or use a smaller file.'}};
-function art(seed,hue){const c=document.createElement('canvas');c.width=640;c.height=400;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,640,400);g.strokeStyle=`hsl(${hue},60%,40%)`;g.lineWidth=1.2;let r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
-  for(let i=0;i<60;i++){g.beginPath();const y=40+i*5.5;for(let x=0;x<=640;x+=8){const h=Math.sin(x/90+seed)*30*Math.sin(i/9)+rnd()*4;x?g.lineTo(x,y+h):g.moveTo(x,y+h)}g.stroke()}return c.toDataURL('image/jpeg',.7)}
-let S=load('pi-state',null);
+function art(seed,hue,grain=0){const c=document.createElement('canvas');c.width=640;c.height=400;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,640,400);g.strokeStyle=`hsl(${hue},60%,40%)`;g.lineWidth=1.2;let r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+  for(let i=0;i<60;i++){g.beginPath();const y=40+i*5.5;for(let x=0;x<=640;x+=8){const h=Math.sin(x/90+seed)*30*Math.sin(i/9)+rnd()*4;x?g.lineTo(x,y+h):g.moveTo(x,y+h)}g.stroke()}if(grain){const d=g.getImageData(0,0,640,400);for(let i=0;i<d.data.length;i+=4){const n=(rnd()-.5)*grain;d.data[i]+=n;d.data[i+1]+=n;d.data[i+2]+=n}g.putImageData(d,0,0)}return c.toDataURL('image/jpeg',.8)}
+let S=load('pi-state2',null);
 if(!S){S={me:'you',people:{you:{phone:'this device'},ada:{phone:'Pixel 8'},marco:{phone:'iPhone 15'},lena:{phone:'iPhone 13'},bot_771:{phone:'none'},bot_772:{phone:'none'}},
  posts:[
-  {id:1,type:'photo',by:'ada',text:'Sunrise over the 405, no filter.',img:art(3,210),cap:{grade:'full',time:'Dec 21, 2026 6:58 AM',device:'Google Pixel 8',place:'Los Angeles area'},votes:['marco','lena','you'],tag:null,t:Date.now()-8e7},
+  {id:1,type:'photo',by:'ada',text:'Sunrise over the 405, no filter.',img:art(3,210,46),cap:{grade:'full',time:'Dec 21, 2026 6:58 AM',device:'Google Pixel 8',place:'Los Angeles area'},votes:['marco','lena','you'],tag:null,t:Date.now()-8e7},
   {id:2,type:'debate',by:'marco',text:'Brushless motors are always worth it for small robots.',side:{by:'lena',text:'Brushed is cheaper, simpler, and fine for most beginner builds.'},votes:['ada'],sideVotes:['you','ada'],t:Date.now()-5e7},
   {id:3,type:'writing',by:'lena',text:'Tighten your 3D printer belts. Pluck them like a guitar string. Wavy walls are usually a loose belt, not a bad slicer setting.',votes:['ada','marco'],tag:null,t:Date.now()-3e7},
   {id:4,type:'photo',by:'bot_771',text:'amazing view!!!',img:art(9,330),cap:{grade:'none'},votes:['bot_772'],tag:null,t:Date.now()-2e7},
-  {id:5,type:'photo',by:'bot_772',text:'amazing view!!!',img:art(9,330),cap:{grade:'none'},votes:['bot_771'],tag:null,t:Date.now()-1.9e7}],
- flags:[{who:'bot_771',why:'Upvotes only bot_772, posts identical images, no capture data, same network as bot_772.'},{who:'bot_772',why:'Upvotes only bot_771, posts identical images, no capture data, same network as bot_771.'}],
- ledger:[],nextId:6};save('pi-state',S)}
-const commit=()=>{save('pi-state',S);render()};
+  {id:5,type:'photo',by:'bot_772',text:'amazing view!!!',img:art(9,330),cap:{grade:'none'},votes:['bot_771'],tag:null,t:Date.now()-2e7+40000}],
+ flags:[],cleared:[],
+ ledger:[],nextId:6};save('pi-state2',S)}
+const commit=()=>{save('pi-state2',S);analyze().then(render)};
+
+// ---- SUS engine: everyone gets a meter, with reasons ----
+const FEAT={};const HOLD=60;
+function imgFeat(src){return new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),W=96,H=64;c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(im,0,0,W,H);const d=g.getImageData(0,0,W,H).data;const L=new Float32Array(W*H);for(let i=0;i<W*H;i++)L[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+ // brightness entropy (bits): real scenes spread out, flat fakes don't
+ const hist=new Array(32).fill(0);L.forEach(v=>hist[Math.min(31,v>>3)]++);let ent=0;hist.forEach(h=>{if(h){const q=h/L.length;ent-=q*Math.log2(q)}});
+ // fine-grain noise (Laplacian energy): camera sensors leave randomness in every pixel
+ let lap=0,n=0;for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;const v=4*L[i]-L[i-1]-L[i+1]-L[i-W]-L[i+W];lap+=v*v;n++}lap=Math.sqrt(lap/n);
+ // perceptual hash: catches the same picture posted by different accounts
+ const c2=document.createElement('canvas');c2.width=8;c2.height=8;const g2=c2.getContext('2d');g2.drawImage(im,0,0,8,8);const e=g2.getImageData(0,0,8,8).data;const v=[];for(let i=0;i<64;i++)v.push(e[i*4]+e[i*4+1]+e[i*4+2]);const avg=v.reduce((a,b)=>a+b)/64;res({ent,lap,hash:v.map(x=>x>avg?1:0)})};im.onerror=()=>res(null);im.src=src})}
+async function analyze(){for(const p of S.posts)if(p.img&&!FEAT[p.id])FEAT[p.id]=await imgFeat(p.img)}
+const ham=(a,b)=>a.reduce((s,x,i)=>s+(x!==b[i]),0);
+function susScores(){const ppl=Object.keys(S.people),out={};
+ const votesBy={};ppl.forEach(k=>votesBy[k]=new Set());for(const p of S.posts){p.votes.forEach(v=>votesBy[v]&&votesBy[v].add(p.by));(p.sideVotes||[]).forEach(v=>votesBy[v]&&votesBy[v].add(p.side.by))}
+ for(const k of ppl){let score=0;const why=[];const mine=S.posts.filter(p=>p.by===k);
+  // 1 capture data
+  const media=mine.filter(p=>p.type==='photo'||p.type==='video');if(media.length){const none=media.filter(p=>!p.cap||p.cap.grade==='none').length/media.length;if(none>0){score+=25*none;why.push(`${Math.round(none*100)}% of their photos and videos have no capture data`)}}
+  // 2 image entropy and sensor noise
+  const fs=media.map(p=>FEAT[p.id]).filter(Boolean);if(fs.length){const lap=fs.reduce((a,f)=>a+f.lap,0)/fs.length,ent=fs.reduce((a,f)=>a+f.ent,0)/fs.length;
+   if(lap<6){score+=20;why.push(`their images are unusually smooth (noise ${lap.toFixed(1)}); real camera sensors leave grain`)}if(ent<3){score+=8;why.push(`low brightness entropy (${ent.toFixed(2)} bits)`)}}
+  // 3 duplicates across accounts
+  for(const p of media){const f=FEAT[p.id];if(!f)continue;for(const q of S.posts){if(q.by===k||!FEAT[q.id])continue;if(ham(f.hash,FEAT[q.id].hash)<=4){score+=25;why.push(`posted the same picture as ${q.by}`);break}}}
+  // 4 batch posting: real moments don't arrive in bursts
+  const ts=S.posts.map(p=>p.t).sort((a,b)=>a-b);for(const p of mine){const near=S.posts.filter(q=>q.by!==p.by&&Math.abs(q.t-p.t)<120000&&q.text===p.text).length;if(near){score+=15;why.push(`posted the same thing within 2 minutes of another account`);break}}
+  if(mine.length>=4){const iv=mine.map(p=>p.t).sort((a,b)=>a-b).slice(1).map((t,i,a)=>t-(i?a[i-1]:mine.map(p=>p.t).sort((x,y)=>x-y)[0]));const mean=iv.reduce((a,b)=>a+b,0)/iv.length,sd=Math.sqrt(iv.reduce((a,b)=>a+(b-mean)**2,0)/iv.length);if(sd/mean<.15){score+=15;why.push('posts on a clockwork schedule')}}
+  // 5 vote correlation matrix: who they boost, and whether it's a closed loop
+  const V=votesBy[k];if(V.size){for(const j of ppl){if(j===k)continue;const W2=votesBy[j];const inter=[...V].filter(x=>W2.has(x)).length,uni=new Set([...V,...W2]).size;const jac=uni?inter/uni:0;
+    const mutual=V.has(j)&&W2.has(k)&&V.size===1&&W2.size===1;if(mutual){score+=25;why.push(`only upvotes ${j}, and ${j} only upvotes them back`);break}if(jac>.9&&V.size>=3){score+=15;why.push(`upvotes almost exactly the same accounts as ${j}`);break}}}
+  // 6 tags: revenue loops
+  const tagsOut=mine.filter(p=>p.tag).map(p=>p.tag.who);const back=S.posts.filter(p=>p.tag&&p.tag.who===k&&tagsOut.includes(p.by)).length;if(back>=2){score+=15;why.push('keeps tagging the same account that tags them back')}
+  // 7 community flags and the phone check
+  const fl=S.flags.filter(f=>f.who===k).length;if(fl){score+=10*fl;why.push(`flagged by ${fl} ${fl>1?'people':'person'}`)}
+  if(S.people[k].phone==='none'){score+=10;why.push('no verified phone')}
+  if(S.cleared.includes(k)){score=Math.min(score,HOLD-1);why.push('appeal accepted, payouts released')}
+  if(!why.length)why.push('nothing unusual so far');out[k]={score:Math.min(100,Math.round(score)),why}}
+ return out}
+
 // economy
-function payouts(){const flagged=new Set(S.flags.map(f=>f.who));const V={},per={};
+function payouts(){const SS=susScores();const flagged=new Set(Object.keys(SS).filter(k=>SS[k].score>=HOLD));const V={},per={};
  for(const p of S.posts){V[p.by]=(V[p.by]||0)+p.votes.length;(per[p.by]=per[p.by]||[]).push([p,p.votes.length]);if(p.type==='debate'&&p.side){V[p.side.by]=(V[p.side.by]||0)+(p.sideVotes||[]).length}}
  const m=monthIdx(),P=pool(m);const w={};let W=0;for(const k in V){if(flagged.has(k)||!V[k])continue;w[k]=Math.sqrt(V[k]);W+=w[k]}
  const pay={};for(const k in w){pay[k]=Math.min(P*w[k]/W,P*CAP)}
@@ -168,7 +205,7 @@ function payouts(){const flagged=new Set(S.flags.map(f=>f.who));const V={},per={
  const held={};for(const k of flagged)held[k]=V[k]||0;return{P,V,fin,held,m}}
 // render
 const capBadge=c=>c?.grade==='full'?'<span class="badge b-ok">Verified capture</span>':c?.grade==='partial'?'<span class="badge b-part">Partial capture data</span>':'<span class="badge b-no">No capture data</span>';
-function render(){const{P,V,fin,held,m}=payouts();const flagged=new Set(S.flags.map(f=>f.who));
+function render(){const{P,V,fin,held,m}=payouts();const SS=susScores();const flagged=new Set(Object.keys(SS).filter(k=>SS[k].score>=HOLD));
  $('#who').textContent=`You're posting as "${S.me}".`;
  $("#feedlist").innerHTML=[...S.posts].sort((a,b)=>b.t-a.t).map(p=>{const mine=p.votes.includes(S.me);const sus=flagged.has(p.by);
   const body=p.type==='debate'?`<p><b>${E(p.text)}</b></p><div class="debate"><div><div class="meta">${E(p.by)} argues</div><p>${E(p.text)}</p><button class="up" data-up="${p.id}" aria-pressed="${mine}">▲ ${p.votes.length}</button></div><div><div class="meta">${E(p.side.by)} argues</div><p>${E(p.side.text)}</p><button class="up" data-side="${p.id}" aria-pressed="${(p.sideVotes||[]).includes(S.me)}">▲ ${(p.sideVotes||[]).length}</button></div></div>`
@@ -183,7 +220,8 @@ function render(){const{P,V,fin,held,m}=payouts();const flagged=new Set(S.flags.
  // ledger
  const rows=[...S.ledger].reverse();$('#ledger').innerHTML='<tr><th>#</th><th>When</th><th>What</th><th>Who</th><th class="num">π</th></tr>'+(rows.map(r=>`<tr><td>${r.n}</td><td>${E(new Date(r.t).toLocaleString())}</td><td>${E(r.what)}</td><td>${E(r.who)}</td><td class="num">${r.amt==null?'':r.amt.toFixed(2)}</td></tr>`).join('')||'<tr><td colspan="5">No entries yet. Post or upvote something.</td></tr>');
  // sus
- $('#suslist').innerHTML=S.flags.map((f,i)=>`<div class="card"><div class="top"><b>${E(f.who)}</b><span class="badge b-sus">payouts held</span></div><p>${E(f.why)}</p><button class="flag" data-appeal="${i}">Clear (appeal accepted)</button></div>`).join('')||'<p>Nobody flagged. Nice.</p>';
+ $('#suslist').innerHTML=Object.entries(SS).sort((a,b)=>b[1].score-a[1].score).map(([k,v])=>{const col=v.score>=HOLD?'var(--fail)':v.score>=30?'var(--warn)':'var(--pass)';
+  return `<div class="card"><div class="top"><b>${E(k)}${k===S.me?' (you)':''}</b><span>${v.score>=HOLD?'<span class="badge b-sus">payouts held</span>':''} SUS ${v.score}/100</span></div><div style="height:10px;background:var(--line);margin:.5rem 0"><div style="height:10px;width:${v.score}%;background:${col}"></div></div><ul style="margin:.3rem 0;padding-left:1.2rem;font-size:13px">${v.why.map(w=>`<li>${E(w)}</li>`).join('')}</ul>${v.score>=HOLD&&!S.cleared.includes(k)?`<button class="flag" data-appeal="${E(k)}">Accept appeal</button>`:''}</div>`}).join('');
  // where it lives
  $('#notepad').textContent=`HERE'S WHERE THE COIN LIVES\n\nserver: one Linux box (for now)\nledger: ${S.ledger.length} entries\npool this month: π ${P.toLocaleString()}\nnext halving: month ${(Math.floor(m/HALF)+1)*HALF+1}\npeople: ${ppl.length}\nheld (SUS): ${Object.keys(held).join(', ')||'none'}\n\nrules:\n- one person, one phone\n- √ upvotes, per person\n- cap ${CAP*100}% of the pool per person\n- tags split after the math\n- everything public`;
 }
@@ -198,8 +236,8 @@ addEventListener('hashchange',()=>show(location.hash.slice(1)||'feed'));
 document.addEventListener('click',e=>{const up=e.target.closest('[data-up]'),sd=e.target.closest('[data-side]'),fl=e.target.closest('[data-flag]'),ap=e.target.closest('[data-appeal]');
  if(up||sd){const p=S.posts.find(x=>x.id===+(up||sd).dataset[up?'up':'side']);const arr=up?p.votes:(p.sideVotes=p.sideVotes||[]);const owner=up?p.by:p.side.by;
   if(owner===S.me){return}const i=arr.indexOf(S.me);if(i<0){arr.push(S.me);log('upvote',`${S.me} → ${owner}`);pushLine(`[${new Date().toLocaleTimeString()}] UPVOTE ${S.me} -> ${owner} (post ${p.id})`)}else{arr.splice(i,1);log('upvote removed',`${S.me} → ${owner}`);pushLine(`[${new Date().toLocaleTimeString()}] UNVOTE ${S.me} -> ${owner}`)}commit()}
- if(fl){const who=fl.dataset.flag;if(who===S.me||S.flags.some(f=>f.who===who))return;S.flags.push({who,why:`Flagged by ${S.me}. Waiting for evidence review.`});log('flagged',who);pushLine(`[${new Date().toLocaleTimeString()}] SUS ${who} flagged by ${S.me}`);commit()}
- if(ap){const f=S.flags.splice(+ap.dataset.appeal,1)[0];log('cleared',f.who);pushLine(`[${new Date().toLocaleTimeString()}] CLEARED ${f.who}`);commit()}});
+ if(fl){const who=fl.dataset.flag;if(who===S.me||S.flags.some(f=>f.who===who&&f.by===S.me))return;S.flags.push({who,by:S.me});log('flagged',who);pushLine(`[${new Date().toLocaleTimeString()}] SUS ${who} flagged by ${S.me}`);commit()}
+ if(ap){const who=ap.dataset.appeal;S.cleared.push(who);log('appeal accepted',who);pushLine(`[${new Date().toLocaleTimeString()}] CLEARED ${who}`);commit()}});
 // composer
 const ty=$('#ptype');ty.addEventListener('change',()=>{const t=ty.value;$('#f-media').hidden=!(t==='photo'||t==='video');$('#f-debate').hidden=t!=='debate';$('#ptext-l').textContent=t==='photo'||t==='video'?'Caption':t==='debate'?'Your side':'What do you want to say?'});
 let pending=null;
@@ -222,7 +260,7 @@ $('#psend').addEventListener('click',()=>{const t=ty.value,text=$('#ptext').valu
  S.posts.push(p);log('post',S.me);pushLine(`[${new Date().toLocaleTimeString()}] POST ${S.me} ${t} #${p.id}`);commit();
  ['#ptext','#popp','#pside','#ptag'].forEach(s=>$(s).value='');$('#pfile').value='';pending=null;$('#exif').textContent='Posted.';msg.textContent='Posted. It\'s in the feed.';setTimeout(()=>show('feed'),600)});
 // payout snapshot to ledger once per visit
-render();scr();const pr=payouts();const stamp=new Date().toDateString();if(load('pi-snap','')!==stamp){for(const k in pr.fin)if(pr.fin[k]>0)log('month-to-date payout',k,pr.fin[k]);save('pi-snap',stamp);commit()}
+analyze().then(()=>{render();scr();const pr=payouts();const stamp=new Date().toDateString();if(load('pi-snap','')!==stamp){for(const k in pr.fin)if(pr.fin[k]>0)log('month-to-date payout',k,pr.fin[k]);save('pi-snap',stamp);commit()}});
 
 fetch(location.pathname).then(r=>r.text()).then(t=>{$('#src').textContent=t;$('#copycode').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(t);ev.target.textContent='Copied'}catch(e){ev.target.textContent='Select the code below'}})}).catch(()=>{$('#src').textContent='Open the GitHub link above to see the code.'});
 show(location.hash.slice(1)||'feed');
