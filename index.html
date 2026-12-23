@@ -249,10 +249,11 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <p>There are a lot of different kinds of forces.</p>
 <div class="unc"><p>The everyday ones: gravity, the push of a surface holding you up, friction, tension in a rope, compression in a column, a spring pushing back, air and water drag, pressure, and magnets.</p>
 <p>Underneath, physics only has four: gravity, electromagnetism, and two that only matter inside atoms. Almost every force you'll touch as an engineer, from friction to a bolt's grip, is electromagnetism between atoms.</p></div>
-<h3>Stress in one dimension</h3>
-<p>You can break stress down into one dimension.</p>
-<div class="unc"><p>In real life, a chunk of material inside a part gets pushed and pulled from every direction at once, plus twisted sideways. Full 3D stress has six numbers at every point: three pushes or pulls, one along each axis, and three sideways shears.</p>
-<p>But pull a rod straight along its length, and only one of those numbers matters: the pull along the rod. Everything else is zero. That's 1D stress, σ = F/A, and it's the version this chapter uses. A huge amount of real engineering is a 3D problem that turns out to be 1D if you look at it the right way, the same trick as [[Units|unitless numbers]].</p></div>
+<h3>Stress in one, two and three dimensions</h3>
+<p><b>One dimension:</b> a line. Look at a rope and ask how much tension it can hold. That's technically not stress yet, just a force. Then you move on to two dimensions.</p>
+<div class="unc"><p><b>Two dimensions:</b> cut the rope and look at the cut end. Now there's an area. Spread the force over it and you get stress: σ = F/A. A thicker rope has a bigger cut face, so the same pull is spread thinner.</p>
+<p><b>Three dimensions:</b> a real chunk of material inside a part gets pushed and pulled from every direction at once, plus twisted sideways. That takes six numbers at every point: a push or pull along each of the three directions, and three sideways shears. Most of the time engineers find the one direction that matters and drop back down to σ = F/A, the same trick as [[Units|unitless numbers]].</p></div>
+
 <div class="todo">Nicolas: units, and why MPa and psi both exist.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
