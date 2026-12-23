@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nicolas Camacho · The Engineering Book</title>
@@ -239,8 +240,15 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
   </div>
 </div></section>
 
+<section class="band" id="support" style="border-top:2px solid var(--ink)"><div class="col">
+<h2>Keep the book going</h2>
+<p>I don't want money, but I need it. If you're able, contribute to the site with knowledge or money. Thank you, and happy holidays.</p>
+<p id="venmo" hidden></p>
+<p style="font-size:13px;color:var(--soft)">The Engineering Book by Nicolas Camacho is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 (CC BY 4.0)</a>. Copy it, change it, sell it, teach from it. Just credit Nicolas Camacho and link back to iamanengineer.net. Community edits are shared under the same license.</p>
+</div></section>
+
 <footer class="band"><div class="in" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
-  <span>© 2026 Nicolas Camacho · working draft · community edits credited in place</span>
+  <span>© 2026 Nicolas Camacho · CC BY 4.0 · working draft · community edits credited in place</span>
   <a href="https://github.com/TechNicly">GitHub</a>
 </div></footer>
 
@@ -254,6 +262,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
   <textarea id="rewrite" placeholder="Write it the way it should read."></textarea>
   <label for="who">Your name, for credit (optional)</label>
   <input id="who" autocomplete="name">
+  <p style="font-size:12px;color:var(--soft);margin:.8rem 0 0">By sending, you agree your edit can be published in the book under CC BY 4.0, credited to the name above.</p>
   <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="msg" id="msg" role="status"></div>
   <div class="row"><button class="btn" value="cancel" type="button" id="cancel">Cancel</button><button class="btn go" type="submit" id="send">Send</button></div>
@@ -263,7 +272,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 {
 /* contents */
 const toc=document.getElementById('toc');
-toc.innerHTML=[...document.querySelectorAll('article')].map(a=>`<li><a href="#${a.id}">${a.id==='pre'?'':a.querySelector('.num').textContent+'. '}${a.querySelector('h2').textContent}</a></li>`).join('')+'<li><a href="#work">A. Things I built</a></li><li><a href="#writing">B. The Man in the Tower</a></li><li><a href="#about">C. About the author</a></li>';
+toc.innerHTML=[...document.querySelectorAll('article')].map(a=>`<li><a href="#${a.id}">${a.id==='pre'?'':a.querySelector('.num').textContent+'. '}${a.querySelector('h2').textContent}</a></li>`).join('')+'<li><a href="#work">A. Things I built</a></li><li><a href="#writing">B. The Man in the Tower</a></li><li><a href="#about">C. About the author</a></li><li><a href="#support">Keep the book going</a></li>';
 
 /* community edits: approved rewrites replace the quoted text */
 fetch('/api/approved').then(r=>r.ok?r.json():[]).then(list=>{
