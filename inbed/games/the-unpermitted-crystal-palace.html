@@ -1,0 +1,15 @@
+<canvas id=c style="display:block;width:100vw;height:100vh;touch-action:none"></canvas><script>
+const G=/*G*/{"pal": ["#000000", "#ffffff", "#ffffff", "#888888"], "speed": 6, "width": 0.464, "ramp": 0.117, "rowh": 25, "perfect": 2}/*G*/;
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches?.7:1;let S,cur,dir,sc,dead,msg;
+function reset(){const w=W*G.width;S=[{x:(W-w)/2,w}];cur={x:0,w};dir=1;sc=0;dead=false;msg='tap to drop'}reset();
+function drop(){if(dead){reset();return}const top=S[S.length-1];let l=Math.max(cur.x,top.x),r=Math.min(cur.x+cur.w,top.x+top.w);
+ if(r-l<=0){dead=true;msg='missed. '+sc+' floors · tap';window.inbed&&inbed.score(sc);return}
+ if(Math.abs(cur.x-top.x)<G.perfect){l=top.x;r=top.x+top.w;msg='perfect'}else msg='';S.push({x:l,w:r-l});sc++;cur={x:dir>0?0:W-(r-l),w:r-l}}
+addEventListener('pointerdown',drop);addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();drop()}});
+function loop(){if(!dead){cur.x+=dir*(G.speed+sc*G.ramp)*R;if(cur.x<0){cur.x=0;dir=1}if(cur.x+cur.w>W){cur.x=W-cur.w;dir=-1}}
+ g.fillStyle=G.pal[0];g.fillRect(0,0,W,H);const off=Math.max(0,(S.length+2)*G.rowh-H*.7);
+ S.forEach((s,i)=>{g.fillStyle=i%2?G.pal[2]:G.pal[3];g.fillRect(s.x,H-(i+1)*G.rowh+off,s.w,G.rowh-2)});
+ if(!dead){g.fillStyle=G.pal[1];g.fillRect(cur.x,H-(S.length+1)*G.rowh+off,cur.w,G.rowh-2)}
+ g.fillStyle=G.pal[1];g.font='15px monospace';g.fillText(sc+'  '+msg,12,24);requestAnimationFrame(loop)}loop();
+</script>

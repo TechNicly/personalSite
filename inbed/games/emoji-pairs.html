@@ -1,0 +1,8 @@
+<style>body{margin:0;background:#2d00f7;font:15px system-ui;touch-action:none;user-select:none;color:#fff;text-align:center}#b{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px;max-width:380px;margin:auto}.k{aspect-ratio:1;border-radius:12px;background:#f20089;display:flex;align-items:center;justify-content:center;font-size:30px}.k.o{background:#fff}.k.d{background:#ffd60a}</style>
+<p id=m>find the pairs</p><div id=b></div><script>
+const E=['🍕','🌭','🧹','🪣','🦋','🗼','🎲','🌵'];let D,open=[],tries,done,lock=false;const b=document.getElementById('b'),m=document.getElementById('m');
+function reset(){D=[...E,...E].sort(()=>Math.random()-.5).map(e=>({e,o:0,d:0}));tries=0;done=0;draw()}
+function draw(){b.innerHTML='';D.forEach((c,i)=>{const k=document.createElement('div');k.className='k'+(c.d?' d':c.o?' o':'');k.textContent=c.o||c.d?c.e:'';k.onpointerdown=()=>flip(i);b.appendChild(k)})}
+function flip(i){if(done==8){reset();return}const c=D[i];if(lock||c.o||c.d)return;c.o=1;open.push(c);if(open.length==2){tries++;const[a,z]=open;if(a.e==z.e){a.d=z.d=1;a.o=z.o=0;open=[];done++;if(done==8){m.textContent='all pairs in '+tries+' tries · tap to replay';window.inbed&&inbed.score(Math.max(1,100-tries))}}else{lock=true;setTimeout(()=>{a.o=z.o=0;open=[];lock=false;draw()},650)}}m.textContent=done<8?'tries '+tries:m.textContent;draw()}
+let cur=0;addEventListener('keydown',e=>{if(e.key==' '){e.preventDefault();flip(cur);cur=(cur+1)%16}});reset();
+</script>

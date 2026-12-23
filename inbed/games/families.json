@@ -645,6 +645,63 @@
 ],
 "fmt": "the {adj} {noun}"
 },
+"runnerfam": {
+"file": "families/runnerfam.html",
+"tags": [
+"arcade",
+"onebutton"
+],
+"params": {
+"pal": [
+"pal"
+],
+"grav": [
+"f",
+0.35,
+0.95
+],
+"jump": [
+"f",
+8,
+14
+],
+"speed": [
+"f",
+2.5,
+7
+],
+"every": [
+"f",
+45,
+120
+],
+"tall": [
+"f",
+12,
+48
+],
+"dbl": [
+"b"
+]
+},
+"adj": [
+"late",
+"sprinting",
+"tiny",
+"overcaffeinated",
+"jogging",
+"haunted"
+],
+"noun": [
+"intern",
+"dasher",
+"cube",
+"man",
+"janitor",
+"shopper"
+],
+"fmt": "the {adj} {noun} runs"
+},
 "simon": {
 "file": "families/simon.html",
 "tags": [

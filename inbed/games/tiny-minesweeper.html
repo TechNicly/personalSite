@@ -1,0 +1,12 @@
+<style>body{margin:0;background:#fff;color:#000;font:15px monospace;touch-action:none;user-select:none;text-align:center}#b{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:10px;max-width:340px;margin:auto}#b div{aspect-ratio:1;border:1px solid #000;display:flex;align-items:center;justify-content:center;background:#ddd}#b div.o{background:#fff}button{-webkit-appearance:none;font:inherit;border:1px solid #000;background:#fff;padding:4px 10px}</style>
+<p id=m>tap to dig · <button id=f>mode: dig</button></p><div id=b></div><script>
+let M,O,F,dead,flag=false,opened;const N=8,K=9,b=document.getElementById('b'),m=document.getElementById('m');document.getElementById('f').onclick=e=>{flag=!flag;e.target.textContent='mode: '+(flag?'flag':'dig')};
+function reset(){M=Array(64).fill(0);O=Array(64).fill(0);F=Array(64).fill(0);dead=false;opened=0;let k=0;while(k<K){const i=Math.floor(Math.random()*64);if(!M[i]){M[i]=1;k++}}draw()}
+const nb=i=>{const r=[],x=i%N,y=Math.floor(i/N);for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){const X=x+dx,Y=y+dy;if((dx||dy)&&X>=0&&Y>=0&&X<N&&Y<N)r.push(Y*N+X)}return r},cnt=i=>nb(i).filter(j=>M[j]).length;
+function dig(i){if(O[i]||F[i])return;O[i]=1;opened++;if(M[i]){dead=true;return}if(!cnt(i))nb(i).forEach(dig)}
+function tap(i){if(dead||opened==64-K){reset();return}if(flag){if(!O[i])F[i]^=1}else{if(!opened&&M[i]){M[i]=0;M[M.indexOf(0,i+1)>=0?M.indexOf(0,i+1):M.indexOf(0)]=1}dig(i)}
+ if(dead)window.inbed&&inbed.score(opened);if(opened==64-K)window.inbed&&inbed.score(100);draw()}
+function draw(){b.innerHTML='';for(let i=0;i<64;i++){const d=document.createElement('div');if(O[i]){d.className='o';d.textContent=M[i]?'*':(cnt(i)||'')}else if(F[i])d.textContent='F';else if(dead&&M[i])d.textContent='*';d.onpointerdown=()=>tap(i);b.appendChild(d)}
+ m.firstChild.textContent=dead?'boom. tap to retry · ':opened==64-K?'cleared! tap · ':'opened '+opened+' · '}
+reset();
+</script>

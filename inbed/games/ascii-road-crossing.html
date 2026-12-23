@@ -1,0 +1,10 @@
+<pre id=o style="margin:0;padding:10px;font:15px/1.15 monospace;color:#dfd;background:#111;height:100vh;box-sizing:border-box;touch-action:none"></pre><script>
+const o=document.getElementById('o'),W=24,H=11;let fx,fy,L,sc,dead,t,best=0;
+function reset(){fx=12;fy=H-1;sc=0;dead=false;t=0;L=[];for(let y=1;y<H-1;y++)L.push({y,d:(y%2?1:-1),sp:1+Math.floor(Math.random()*3),cars:[...Array(3)].map((_,i)=>i*8+Math.floor(Math.random()*4)),road:y!=5})}reset();
+function mv(dx,dy){if(dead){reset();return}fx=Math.max(0,Math.min(W-1,fx+dx));fy=Math.max(0,Math.min(H-1,fy+dy));if(fy==0){sc++;fy=H-1;L.forEach(l=>l.sp=Math.min(4,l.sp+(Math.random()<.4?1:0)))}}
+let sx,sy;addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<20)mv(0,-1);else if(Math.abs(dx)>Math.abs(dy))mv(dx>0?1:-1,0);else mv(0,dy>0?1:-1)});
+addEventListener('keydown',e=>{const k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(k){e.preventDefault();mv(...k)}});
+setInterval(()=>{if(!dead){t++;L.forEach(l=>{if(l.road&&t%(5-l.sp)==0)l.cars=l.cars.map(x=>(x+l.d+W)%W)});const l=L.find(l=>l.y==fy);if(l&&l.road&&l.cars.some(x=>x==fx||x+l.d*-1==fx&&0)){dead=true;best=Math.max(best,sc);window.inbed&&inbed.score(sc)}}
+ const g=[];for(let y=0;y<H;y++)g.push(Array(W).fill(y==0||y==H-1||y==5?'.':' '));L.forEach(l=>{if(l.road)l.cars.forEach(x=>{g[l.y][x]=l.d>0?'>':'<';g[l.y][(x-l.d+W)%W]='=';})});g[fy][fx]=dead?'X':'@';
+ o.textContent=' crossings '+sc+'  best '+best+'\n'+g.map(r=>r.join('')).join('\n')+'\n'+(dead?' splat. tap':' tap = hop up, swipe to move')},60);
+</script>

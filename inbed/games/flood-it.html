@@ -1,0 +1,11 @@
+<style>body{margin:0;background:#111;color:#fff;font:15px system-ui;touch-action:none;user-select:none;text-align:center}canvas{display:block;margin:8px auto;width:min(92vw,340px);height:min(92vw,340px)}#p button{-webkit-appearance:none;width:40px;height:40px;margin:4px;border:2px solid #fff;border-radius:50%}</style>
+<p id=m>flood the board in 22 moves</p><canvas id=c width=280 height=280></canvas><div id=p></div><script>
+const C=['#ff595e','#ffca3a','#8ac926','#1982c4','#6a4c93','#ff924c'],N=14;let B,moves,end;const g=document.getElementById('c').getContext('2d'),m=document.getElementById('m');
+function reset(){B=[...Array(N*N)].map(()=>Math.floor(Math.random()*6));moves=0;end=false;draw()}
+function fill(col){if(end){reset();return}const o=B[0];if(o==col)return;const st=[0],seen=new Set([0]);while(st.length){const i=st.pop();B[i]=col;const x=i%N,y=Math.floor(i/N);[[x-1,y],[x+1,y],[x,y-1],[x,y+1]].forEach(([X,Y])=>{const j=Y*N+X;if(X>=0&&Y>=0&&X<N&&Y<N&&!seen.has(j)&&B[j]==o){seen.add(j);st.push(j)}})}moves++;
+ if(B.every(v=>v==col)){end=true;m.textContent='flooded in '+moves+'! tap a color';window.inbed&&inbed.score(Math.max(1,40-moves))}else if(moves>=22){end=true;m.textContent='out of moves · tap a color';window.inbed&&inbed.score(0)}else m.textContent=moves+' / 22';draw()}
+function draw(){const s=280/N;B.forEach((v,i)=>{g.fillStyle=C[v];g.fillRect(i%N*s,Math.floor(i/N)*s,s+.5,s+.5)})}
+C.forEach((c,i)=>{const b=document.createElement('button');b.style.background=c;b.onclick=()=>fill(i);document.getElementById('p').appendChild(b)});
+document.getElementById('c').onpointerdown=e=>{const r=e.target.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*N),y=Math.floor((e.clientY-r.top)/r.height*N);fill(B[y*N+x])};
+addEventListener('keydown',e=>{const i='123456'.indexOf(e.key);if(i>=0)fill(i)});reset();
+</script>

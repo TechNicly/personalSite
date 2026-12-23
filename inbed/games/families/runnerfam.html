@@ -1,0 +1,12 @@
+<canvas id=c style="display:block;width:100vw;height:100vh;touch-action:none"></canvas><script>
+const G=/*G*/{"pal":["#ffffff","#000000","#000000","#888888"],"grav":0.6,"jump":11,"speed":4,"every":70,"tall":28,"dbl":false}/*G*/;
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches?.75:1;let y,v,O,t,sc,dead,on,jumps;const GR=()=>H*.72;function reset(){y=0;v=0;O=[];t=0;sc=0;dead=false;on=false;jumps=0}reset();
+function jump(){if(dead){reset();return}on=true;if(y==0){v=G.jump;jumps=1}else if(G.dbl&&jumps<2){v=G.jump*.8;jumps=2}}
+addEventListener('pointerdown',jump);addEventListener('keydown',e=>{if(e.key==' '||e.key=='ArrowUp'){e.preventDefault();jump()}});
+function loop(){if(on&&!dead){t++;sc=Math.floor(t/6);const sp=(G.speed+t/700)*R;v-=G.grav*R;y=Math.max(0,y+v*R);if(y==0){v=0;jumps=0}
+ if(t%Math.max(30,Math.round(G.every/R)-Math.floor(t/150))==0&&Math.random()<.85)O.push({x:W+20,h:12+Math.random()*G.tall,w:12+Math.random()*16});
+ O.forEach(o=>o.x-=sp);O=O.filter(o=>o.x>-40);for(const o of O)if(o.x<70&&o.x+o.w>50&&y<o.h){dead=true;window.inbed&&inbed.score(sc)}}
+ g.fillStyle=G.pal[0];g.fillRect(0,0,W,H);g.fillStyle=G.pal[3];g.fillRect(0,GR(),W,2);g.fillStyle=G.pal[2];for(const o of O)g.fillRect(o.x,GR()-o.h,o.w,o.h);
+ g.fillStyle=G.pal[1];g.fillRect(50,GR()-22-y,20,20);g.font='15px monospace';g.fillText(dead?'tripped at '+sc+' · tap':on?String(sc):'tap to run, tap to jump'+(G.dbl?' (twice!)':''),12,24);requestAnimationFrame(loop)}loop();
+</script>
