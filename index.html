@@ -272,6 +272,19 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <p>Unitless measurements and tests are some of the most powerful tools you have. They can turn a 3D problem into a 2D problem into a 1D problem, and they keep you right.</p>
 <div class="unc"><p>Divide one quantity by another with the same units and the units cancel. What's left is a pure number that means the same thing in any unit system: strain, the safety factor, the Reynolds number, the Mach number.</p>
 <p>The idea behind it is the Buckingham π theorem: if a problem has 7 variables built from 3 basic units (mass, length, time), it really only has 7 − 3 = 4 unitless numbers that matter. Fewer knobs, same physics. That's why a small model in a wind tunnel can tell you about a full-size plane: match the unitless numbers, and the small one behaves like the big one.</p></div>
+<h3>Important numbers</h3>
+<p>Some numbers show up so often they're worth knowing by heart, and they tie units to plain numbers. Take the square root of 2. It ties right into unitless numbers. In a truss, you can gauge how much a bar is going to be loaded, and how close it is to breaking, just from the square root of 2.</p>
+<div class="unc"><table class="um notranslate" translate="no">
+<tr><td>√2 ≈ 1.414</td><td>A 45° diagonal is √2 times longer than its side, and carries √2 times the load it passes down. That's the [[Trusses|truss]] shortcut.</td></tr>
+<tr><td>√3 ≈ 1.732</td><td>Steel starts to fail in shear at about its yield strength ÷ √3, about 58%. Shows up in every shaft and bolt check.</td></tr>
+<tr><td>π ≈ 3.1416</td><td>Circles: every shaft, bearing, pipe and gear.</td></tr>
+<tr><td>2π ≈ 6.283</td><td>One full turn in radians. rpm × 2π ÷ 60 = radians per second.</td></tr>
+<tr><td>e ≈ 2.718</td><td>Anything that grows or fades by a fixed percentage: cooling, damping, capacitors charging.</td></tr>
+<tr><td>9.81 m/s²</td><td>Gravity. 1 kg weighs 9.81 N.</td></tr>
+<tr><td>0.5</td><td>A polished steel bar's endurance limit is about half its ultimate strength. See [[Fatigue]].</td></tr>
+<tr><td>273.15</td><td>Add it to °C to get kelvin. Thermo only works in kelvin.</td></tr>
+<tr><td>3 × 10⁸ m/s</td><td>The speed of light. See [[Relativity]].</td></tr>
+</table></div>
 <p class="unc"><b>The rule:</b> carry the units through every step. If the units come out wrong, so does the answer. It's the fastest way to catch an AI that's confidently wrong.</p>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
