@@ -469,7 +469,18 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c11" data-sec="Bearings"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">15</div><h2>Bearings</h2>
+<article id="vib" data-sec="Vibrations"><div class="cite unc">Learned in<br><b>not yet taken: everything here needs checking</b></div><div class="num">15</div><h2>Vibrations</h2>
+<div class="uline unc notranslate" translate="no"><b>Units</b>Hz (cycles per second) · N/m stiffness · kg · damping ratio (no units)</div>
+<p class="yap">I haven't taken vibrations yet, so this whole chapter is drafted for me to check.</p>
+<div class="unc"><p>Anything with mass and springiness wants to bounce at its own speed, its <b>natural frequency</b>. A mass on a spring bounces at f = (1/2π)·√(k/m): stiffer goes faster, heavier goes slower. Guitar strings, car suspensions, buildings and wings all have one.</p>
+<p><b>Resonance</b> is when something keeps pushing at exactly that frequency. Each push adds to the last, and the bouncing grows until something breaks. It's why soldiers break step crossing bridges, why a washing machine with an off-balance load walks across the floor, and why engineers check that a machine's running speed isn't near any natural frequency.</p>
+<p><b>Damping</b> eats the energy each bounce: shocks in a car, rubber mounts under a motor. And <b>isolation</b> is the trick from the old rocket-board problem in [[References|Cannon's book]]: mount the delicate electronics on soft springs so the shaking can't get through.</p>
+<p>A famous example that's often told wrong: the Tacoma Narrows Bridge didn't fall from simple resonance. Wind made it twist in a self-feeding motion called flutter, a cousin of resonance that engineers now test every long bridge for.</p></div>
+<div class="todo">Nicolas: check all of this once you take the class, and add a test.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+</article>
+
+<article id="c11" data-sec="Bearings"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">16</div><h2>Bearings</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>N/mm stiffness · mm</div><h3>Who makes good bearings</h3>
 <div class="unc"><p>The names engineers trust: <b>SKF</b> (Sweden, the biggest), <b>NSK</b> and <b>NTN</b> (Japan), <b>Timken</b> (USA, tapered roller bearings), and <b>Schaeffler</b>, which sells under FAG and INA (Germany). For most builds, any of them is a safe pick.</p>
 <p>At the other end: unbranded bearings with no maker's name, from marketplaces, at a fraction of the price. Some are fine. Many have loose tolerances, cheap steel and thin grease, and they fail early and without warning.</p></div>
@@ -478,7 +489,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <div class="todo">Nicolas: balls, rollers, plain bushings, and why bearings have lifetimes.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c12" data-sec="Gears"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">16</div><h2>Gears</h2>
+<article id="c12" data-sec="Gears"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">17</div><h2>Gears</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>N load · rpm · hours of life</div>
 <p class="unc">Two gears trade speed for force. A small gear driving a big one turns it slower but harder. Count the teeth: a 10-tooth gear driving a 30-tooth gear makes it turn three times slower and three times stronger.</p>
 <div class="sim notranslate" translate="no"><canvas id="s-gears" height="260" aria-label="Two meshing gears"></canvas>
@@ -488,7 +499,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c13" data-sec="Belts and brakes"><div class="cite unc">Learned in<br><b>MAE 162A · Intro to Mechanisms and Mechanical Systems</b></div><div class="num">17</div><h2>Belts, chains, clutches and brakes</h2>
+<article id="c13" data-sec="Belts and brakes"><div class="cite unc">Learned in<br><b>MAE 162A · Intro to Mechanisms and Mechanical Systems</b></div><div class="num">18</div><h2>Belts, chains, clutches and brakes</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>teeth · mm module · N·m · rpm</div><h3>Tighten your belts</h3>
 <p>Belts matter more than people think, especially on 3D printers and CNC machines.</p>
 <div class="unc"><p>A loose belt stretches and slips a little every time the motor reverses, so the machine thinks it moved 10 mm when it really moved 9.8. On a 3D printer that shows up as wavy walls, layer shift and circles that come out oval. On a CNC it's a ruined part. Too tight is bad too: it overloads the motor bearings and wears the belt.</p>
@@ -496,7 +507,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <div class="todo">Nicolas: friction, grip, and why brakes get hot.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="power" data-sec="Power transmission"><div class="cite unc">Learned in<br><b>MAE 162A · Intro to Mechanisms and Mechanical Systems</b></div><div class="num">18</div><h2>Power transmission: powertrains and gear trains</h2>
+<article id="power" data-sec="Power transmission"><div class="cite unc">Learned in<br><b>MAE 162A · Intro to Mechanisms and Mechanical Systems</b></div><div class="num">19</div><h2>Power transmission: powertrains and gear trains</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>N·m torque · rpm · W or hp · ratio (no units)</div>
 <div class="unc"><p>Power has to get from where it's made, a [[Motors|motor]] or an engine, to where it's used, a wheel or a weapon. Everything in between is the powertrain: [[Shafts|shafts]], [[Gears|gears]], [[Belts and brakes|belts and chains]], and the [[Bearings|bearings]] that hold it all.</p>
 <p><b>The one rule:</b> power in = power out, minus friction. Power is torque times speed, so a gear train can trade one for the other but never make more. Slow it down 5 times and you get about 5 times the torque.</p>
@@ -513,14 +524,14 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Open the gear trains workbook in GridCalc →</a>
 </article>
 
-<article id="c14" data-sec="Checking the machine"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">19</div><h2>Checking the machine’s work</h2>
+<article id="c14" data-sec="Checking the machine"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">20</div><h2>Checking the machine’s work</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>N tension · m/s · kW · °C</div>
 <p class="unc">An AI is a calculator that talks. It never gets tired and it never gets suspicious. You have to be the suspicious one. Before you trust any number, ask three questions: Is it the right size? Are the units right? Would I bet my own hand on it?</p>
 <div class="todo">Nicolas: order-of-magnitude checks, unit checks, and stories of numbers that were wrong.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="fluids" data-sec="Fluids"><div class="cite unc">Learned in<br><b>MAE 103 · Elementary Fluid Mechanics</b></div><div class="num">20</div><h2>Fluids</h2>
+<article id="fluids" data-sec="Fluids"><div class="cite unc">Learned in<br><b>MAE 103 · Elementary Fluid Mechanics</b></div><div class="num">21</div><h2>Fluids</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>Pa · kPa · m/s · m³/s · kg/m³ · Reynolds number (no units)</div>
 <div class="unc"><p>A fluid is anything that flows: water, air, oil, even the gas in a jet engine. Pressure pushes it, flow is how much moves, and narrow pipes fight back. Sound familiar? It's the same picture as [[Circuits|circuits]], which is why fluids made circuits click for me.</p>
 <p>Two ideas carry most of it. Bernoulli: where a fluid speeds up, its pressure drops. And the Reynolds number from [[Units]]: small means smooth, slow flow, big means turbulence.</p></div>
@@ -531,7 +542,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c16" data-sec="Thermodynamics"><div class="cite">Learned in<br><b>MAE 105A and 133A · with Prof. Ravnesh Amar</b></div><div class="num">21</div><h2>Thermodynamics</h2>
+<article id="c16" data-sec="Thermodynamics"><div class="cite">Learned in<br><b>MAE 105A and 133A · with Prof. Ravnesh Amar</b></div><div class="num">22</div><h2>Thermodynamics</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>mm or inches, pick one and stay there</div>
 <h3>The map</h3>
 <style>.tmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--ink);border:2px solid var(--ink);margin:1rem 0}.tmap section{background:#fff;padding:1rem}.tmap h4{font:800 17px Archivo,system-ui,sans-serif;margin:0}.tmap .lead{font-size:13px;color:var(--soft);margin:.2rem 0 .7rem}.tmap dl{margin:0}.tmap dt{font-size:12px;color:var(--soft);margin-top:.6rem}.tmap dd{margin:0;font-weight:700;font-size:14px;overflow-wrap:anywhere}</style>
@@ -543,8 +554,10 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="heat" data-sec="Heat transfer"><div class="cite unc">Learned in<br><b>MAE 105D · Transport Phenomena</b></div><div class="num">22</div><h2>Heat transfer</h2>
+<article id="heat" data-sec="Heat transfer"><div class="cite unc">Learned in<br><b>MAE 105D · Transport Phenomena</b></div><div class="num">23</div><h2>Heat transfer</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>W (watts) · °C or K · W/(m·K) conductivity · W/(m²·K)</div>
+<h3>The map</h3>
+<div class="todo">Nicolas: your heat transfer equation sheet goes here.</div>
 <p class="yap">I hated heat transfer. I took it at probably one of the hardest times in my life. And now I love it, because it's a lot easier once you look back.</p>
 <div class="unc"><p>Heat moves three ways, always from hot to cold. <b>Conduction:</b> through a solid, atom to atom. A metal spoon in hot soup burns your fingers and a wooden one doesn't, because steel conducts heat roughly a hundred times better than wood. <b>Convection:</b> carried away by moving air or liquid, which is why blowing on soup cools it. <b>Radiation:</b> straight through space as light you can't see, which is how the sun warms you and how a campfire heats your face from across the circle.</p>
 <p>The one equation worth knowing: heat flow = conductivity × area × temperature difference ÷ thickness. Want less heat through a wall? Thicker, or a worse conductor. Want more heat out of a computer chip? More area: that's why heat sinks have fins.</p></div>
@@ -552,7 +565,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c18" data-sec="Relativity"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">23</div><h2>Relativity: why an engineer should care</h2>
+<article id="c18" data-sec="Relativity"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">24</div><h2>Relativity: why an engineer should care</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>μs · m/s · J</div>
 <p class="yap">I took the class and got an A, and it still felt fake. Clocks slowing down? Mass turning into energy? It sounds out of touch with reality. It isn't. You use it every time you open a map on your phone.</p>
 <div class="unc"><p><b>GPS.</b> The satellites' clocks feel weaker gravity, so they run fast by about 45 microseconds a day. They're also moving fast, which slows them by about 7. Net: about 38 microseconds a day fast. Ignore that and your position drifts by roughly 10 km every day. So engineers set the satellite clocks to tick slightly slow before launch.</p>
@@ -563,7 +576,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="circuits" data-sec="Circuits"><div class="cite">Learned in<br><b>ECE 100 with Professor Aydin Babakhani</b></div><div class="num">24</div><h2>Circuits</h2>
+<article id="circuits" data-sec="Circuits"><div class="cite">Learned in<br><b>ECE 100 with Professor Aydin Babakhani</b></div><div class="num">25</div><h2>Circuits</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>V (volts) · A (amps) · Ω (ohms) · W (watts)</div>
 <div class="ed-note" style="display:block"><span class="who">Start here</span>Before any math, watch Steve Mould build circuits out of chains and gears with <a href="https://upperstory.com/spintronics/" target="_blank" rel="noopener">Spintronics</a>: batteries, resistors, capacitors and transistors with no electricity at all. It gives you a physical feel for circuits that equations don't. <a href="https://hackaday.com/2023/01/01/electronics-explained-with-mechanical-devices" target="_blank" rel="noopener">Here's a write-up with his video.</a></div>
 <p class="yap">EE 100 was probably the hardest class I ever took. I watched every single lecture from a famous UCLA professor, Behzad Razavi, the GOAT, and took notes on every one. I learned it mostly from him.</p>
@@ -576,7 +589,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="statespace" data-sec="State space"><div class="cite">Learned in<br><b>MAE 107 with Professor Robert M'Closkey</b></div><div class="num">25</div><h2>State space and control</h2>
+<article id="statespace" data-sec="State space"><div class="cite">Learned in<br><b>MAE 107 with Professor Robert M'Closkey</b></div><div class="num">26</div><h2>State space and control</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>whatever each state is measured in: m, m/s, rad, V</div>
 <div class="unc"><p>Describe a machine with a short list of numbers that tells you everything about it right now: an elevator's position and speed, a pendulum's angle and spin. That list is the state. Picture each number as an axis, like x and y on a graph, and the machine is a single point moving through that space. Control is the art of steering that point where you want it.</p></div>
 <p class="yap">A friend of mine, Tyler Veness, wrote the book on this, literally: <a href="https://github.com/calcmogul/controls-engineering-in-frc" target="_blank" rel="noopener"><i>Controls Engineering in the FIRST Robotics Competition</i></a>, graduate-level control theory for high schoolers. It's free.</p>
@@ -585,7 +598,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 </article>
 
 <div class="part" id="making"><span>Part II</span><h2>Making</h2><p>Only here if you want it. The theory above stands on its own; this is where it meets a workbench. Pick an edition at the top and it adapts to you: prototyping, hardware, code, or Mom.</p></div>
-<article id="c15" data-sec="CAD programs"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">26</div><h2>CAD programs</h2>
+<article id="c15" data-sec="CAD programs"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">27</div><h2>CAD programs</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>whatever the problem uses: check them all</div>
 <p class="unc">CAD is where a machine exists before it exists. You draw the parts, put them together into assemblies, and test them on screen before cutting any metal.</p>
 <p class="unc">SolidWorks also has tools for a lot of what's in this book: DFMXpress flags parts that are hard to machine, TolAnalyst adds up tolerance stacks, and Simulation runs stress and fatigue checks. See [[DFM]].</p>
@@ -593,7 +606,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="motors" data-sec="Motors"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">27</div><h2>Motors: brushed and brushless</h2>
+<article id="motors" data-sec="Motors"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">28</div><h2>Motors: brushed and brushless</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>V · A · W · rpm · N·m · Kv (rpm per volt)</div>
 <div class="unc"><p>A motor turns electricity into turning [[Forces|force]]. Every electric motor works the same way underneath: a magnet and a coil push on each other, and something keeps switching the current so they never settle.</p>
 <p><b>Brushed motors</b> do the switching with carbon brushes rubbing on a spinning copper ring. Two wires, connect a battery, it spins. Cheap and simple, but the brushes wear out and spark.</p>
@@ -604,7 +617,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="software" data-sec="Software"><div class="cite">Learned in<br><b>P20 · professor: Nicolas adds</b></div><div class="num">28</div><h2>Software engineering</h2>
+<article id="software" data-sec="Software"><div class="cite">Learned in<br><b>P20 · professor: Nicolas adds</b></div><div class="num">29</div><h2>Software engineering</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>none, but test everything like it has them</div>
 <p class="yap">An Iranian professor taught my P20 class at UCLA and helped me learn to code. Now I do almost everything in Python with AI.</p>
 <div class="unc"><p>Code is just instructions a computer follows exactly. Most of it is four ideas: values you store, decisions (if this, do that), loops (do it again), and functions (name a chunk so you can reuse it).</p>
@@ -613,7 +626,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="sheets" data-sec="Spreadsheets"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">29</div><h2>Spreadsheets</h2>
+<article id="sheets" data-sec="Spreadsheets"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">30</div><h2>Spreadsheets</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>whatever your cells hold: label them</div>
 <div class="unc"><p>Most engineering in the real world happens in a spreadsheet. Excel, Google Sheets, or [[The engine: GridCalc|GridCalc]], the engineering spreadsheet this book runs on.</p>
 <p>The habits that matter: inputs in one place, clearly labeled with units. Formulas that point at cells, never typed-in numbers. One calculation per cell so you can check each step. And a sanity check at the end: does the answer have the right units and the right size?</p></div>
@@ -621,7 +634,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="dfm" data-sec="DFM"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">30</div><h2>Design for manufacturing and assembly</h2>
+<article id="dfm" data-sec="DFM"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">31</div><h2>Design for manufacturing and assembly</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>mm · µm · ± tolerance</div>
 <p class="yap">At an internship I designed parts for a press fit and laser cut them all to a tolerance. Then I realized: oh shoot, the bushings themselves have a tolerance too. My holes were right, but the parts going into them weren't exactly the size on the drawing. Next time the company makes more, they're going to ask the machinist to design for assembly.</p>
 <div class="unc"><p><b>Every part is a little wrong.</b> A 10 mm bushing might really be anywhere from 9.98 to 10.02 mm. A laser-cut hole has its own spread. A press fit only works if the smallest hole is still smaller than the biggest pin, by the right amount. Add up every part's worst case and that's a tolerance stack.</p>
@@ -630,7 +643,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="sheetmetal" data-sec="Sheet metal"><div class="cite">Learned in<br><b>internships and building: Nicolas adds</b></div><div class="num">31</div><h2>Sheet metal</h2>
+<article id="sheetmetal" data-sec="Sheet metal"><div class="cite">Learned in<br><b>internships and building: Nicolas adds</b></div><div class="num">32</div><h2>Sheet metal</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>mm or inches of thickness · gauge · bend radius</div>
 <p class="yap"><a href="https://fabworks.com" target="_blank" rel="noopener">Fabworks</a>, based in Ventura, is my favorite. They're great for rapid prototyping, and I also built a $20,000 machine for a company using them, and the company was surprised how efficient it was. There are other shops like that out there too, like <a href="https://oshcut.com" target="_blank" rel="noopener">OSHCut</a>, which has even more options. For individuals, and especially for FRC teams, this changes everything.</p>
 <div class="unc"><p><b>How it works now:</b> you draw a flat part in [[CAD programs|CAD]], upload the file, pick a material and thickness, and a few days later laser-cut and bent metal parts show up at your door. No machine shop, no minimum order.</p>
@@ -644,7 +657,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="buying" data-sec="Buying parts"><div class="cite">Learned in<br><b>building things: Nicolas adds</b></div><div class="num">32</div><h2>Buying parts</h2>
+<article id="buying" data-sec="Buying parts"><div class="cite">Learned in<br><b>building things: Nicolas adds</b></div><div class="num">33</div><h2>Buying parts</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>part numbers · lead time in days · $</div>
 <p><a href="https://www.mcmaster.com" target="_blank" rel="noopener">McMaster.com</a> is very important.</p>
 <div class="unc"><p>McMaster-Carr sells almost every bolt, bearing, spring, shaft and bracket you'll ever need, ships fast, and has a free CAD model for most of it, so you can drop the real part straight into your assembly. Even if you buy somewhere cheaper, it's the catalog engineers check first.</p>
@@ -653,7 +666,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="safety" data-sec="Safety"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">33</div><h2>Safety: working with people</h2>
+<article id="safety" data-sec="Safety"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">34</div><h2>Safety: working with people</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>hours · cycles · days between inspections</div>
 <p>How do you work with people to make things safe? How do you work with technicians and repairmen, and how do you make sure your stuff actually gets inspected? I've ridden elevators at UCLA where the certificate said it was inspected a year ago, and it was a month overdue. Not my job. But it should be someone's.</p>
 <p>And you can build safety nets right into a system. Great example: engine hours.</p>
@@ -664,7 +677,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="econ" data-sec="Economics"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">34</div><h2>Engineering economics</h2>
+<article id="econ" data-sec="Economics"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">35</div><h2>Engineering economics</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>$ · hours · units per year</div>
 <div class="unc"><p>Every design is also a price. The best part is often not the strongest one; it's the one that's strong enough, cheap enough, and can be made fast enough.</p>
 <p>The basics: a bill of materials (every part and what it costs), the difference between one-time costs (tooling, design time) and per-part costs (material, machine time), and the break-even point where making it yourself beats buying it. And money now is worth more than money later, which is why companies care when a design pays for itself.</p></div>
@@ -1105,6 +1118,7 @@ const M={
  'Fatigue':{t:'Bend a paperclip',c:[['fb','Bend',0,100,50]],b:(p,T)=>{const a=p.fb/100*1.4*Math.sin(T*2);const pts=[];for(let i=0;i<=30;i++){const s=i/30*2.4-1.2;const k=s>0?a:0;pts.push(s>0?[Math.sin(k)*s*0+s*Math.cos(k),s*Math.sin(k),0]:[s,0,0])}loop(pts,C.i,1);ring(0,0,0,.08,'x',12,Math.abs(a)>1?'#ff3fa4':C.s)}},
  'Calculus':{t:'Zoom in until it\'s smooth',c:[['cg','Pieces',2,40,6]],b:p=>{const n=p.cg,f=(x,z)=>.6*Math.sin(x*1.6)*Math.cos(z*1.3);for(let i=0;i<=n;i++)for(let j=0;j<n;j++){const x=-1.5+i/n*3,z0=-1.5+j/n*3,z1=-1.5+(j+1)/n*3;sg([x,f(x,z0),z0],[x,f(x,z1),z1],C.i);sg([z0,f(z0,x),x],[z1,f(z1,x),x],C.i)}}},
  'Heat transfer':{t:'Grow a heat sink',c:[['hn','Fins',2,16,8],['hh','Fin height',4,20,12]],b:p=>{const n=p.hn,h=p.hh/10,W=2;box(-W/2,-.6,-.6,W/2,-.45,.6,C.i);for(let i=0;i<n;i++){const x=-W/2+(i+.5)*W/n;box(x-.025,-.45,-.6,x+.025,-.45+h,.6,C.g)}box(-.4,-.75,-.4,.4,-.6,.4,C.f);for(let i=0;i<3;i++){const x=-.6+i*.6;sg([x,-.45+h+.1,0],[x+.1,-.45+h+.45,0],C.f);sg([x+.1,-.45+h+.45,0],[x,-.45+h+.8,0],C.f)}}},
+ 'Vibrations':{t:'Bounce a mass on a spring',c:[['vk','Stiffness',1,20,8],['vm','Mass',1,20,6],['vd','Damping',0,30,4]],b:(p,T)=>{const w=Math.sqrt(p.vk/p.vm)*2.2,z=p.vd/100,y=.7*Math.exp(-z*w*(T%8))*Math.cos(w*(T%8));const top=1.4,bot=-.3+y,n=10,pts=[];for(let i=0;i<=n*16;i++){const t=i/16*Math.PI*2;pts.push([Math.cos(t)*.25,top-i/(n*16)*(top-bot),Math.sin(t)*.25])}loop(pts,C.i,1);box(-.7,top,-.4,.7,top+.08,.4,C.g);const s2=.3+p.vm/60;box(-s2,bot-2*s2,-s2,s2,bot,s2,C.i)}},
  'Failure':{t:'Pick a safety factor',c:[['sf2','Safety factor',5,40,20]],b:p=>{const n=p.sf2/10,lw=.08*n;box(-.6,0,-.6,.6,.08,.6,C.i);for(const[x,z]of[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]])box(x-lw/2,-1,z-lw/2,x+lw/2,0,z+lw/2,n<1?'#ff3fa4':n<1.5?'#e8b10c':'#00b4d8');box(-.6,.08,-.6,.6,1.1,.6,C.g);arw([0,2,0],[0,1.15,0])}},
 };
 const view={},tm={};
