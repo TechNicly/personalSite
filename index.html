@@ -308,6 +308,10 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <p class="unc"><b>Kinematics</b> describes motion: where something is, how fast it's <span>moving</span>, and how fast that speed is changing. <b>Dynamics</b> asks why: which <span>forces</span> made it move.</p>
 <p class="unc">Speed is distance per second. Acceleration is how much the speed changes each second. Drop anything, a bolt or a bowling ball, and without air in the way it speeds up by 9.81 m/s every second.</p>
 <p class="unc">Spinning things follow the same rules in a circle. The rim of a wheel moves faster than its hub: speed = radius × spin rate.</p>
+<h3>Weighing yourself in an elevator</h3>
+<p>Something that always stuck with me: put a scale on the floor of an elevator and stand on it. The doors close, it starts going up, and you look down: I don't weigh that. Well, that's acceleration.</p>
+<div class="unc"><p>The scale doesn't measure your mass. It measures how hard the floor has to push on you. Standing still, that push is just your weight. When the elevator speeds up going up, the floor has to push harder to speed you up too, so the scale reads more. When it slows down at the top, the scale reads less. Snap the cable and the scale reads zero, because the floor isn't pushing on you at all.</p>
+<p>The numbers: an 80 kg person in an elevator speeding up at 1 m/s² reads about 88 kg, because the push is m·(g + a) = 80 × (9.81 + 1).</p></div>
 <h3>Imaginary forces</h3>
 <p class="yap">Imaginary forces freaked me out just as much as imaginary numbers. Then I realized, just like forces and energy, this stuff is actually all real.</p>
 <div class="unc"><p>Engineers call them fictitious forces: centrifugal, Coriolis. They show up when you do the math from inside something that's spinning or speeding up, like a car taking a sharp turn. Nothing is actually pushing you into the door. The car is turning and your body wants to keep going straight. But you still get slammed into the door, so in that frame you treat it as a force and it gives the right answer.</p>
@@ -365,6 +369,8 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 
 <article id="c5" data-sec="Failure"><div class="cite unc">Learned in<br><b>MAE 101 · Statics and Strength of Materials</b></div><div class="num">8</div><h2>Failure and the safety factor</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>N · mm · GPa · mm⁴</div>
+<p>Imagine if the car you're driving, the building you're in, or the chair you're sitting on was designed to a factor of safety of one. If you're 180 pounds and the chair holds exactly 180 pounds, then if you gain a pound or eat a burger, it breaks. So engineers throw on a factor of safety of 2 to 3 for things that aren't human-rated, and a lot more for things people's lives hang on, like an elevator.</p>
+<div class="unc" style="margin-bottom:1rem"><p>Elevator cables are a good example: codes require their strength to be roughly 8 to 12 times the heaviest load they'll carry, depending on the elevator's speed.</p></div>
 <p class="unc">Engineers never design right up to the breaking point. They divide the material’s strength by a safety factor, usually somewhere between 1.5 and 4, and design to that. The factor covers everything you didn’t know: bad material, a surprise load, a calculation mistake, an AI that got the units wrong.</p>
 <div class="todo">Nicolas: how to choose a safety factor.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
