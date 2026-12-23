@@ -1,0 +1,13 @@
+<style>body{margin:0;background:#e9f5db;color:#283618;font:15px monospace;touch-action:none;user-select:none;text-align:center}pre{font-size:20px;line-height:1.1;margin:16px 0 6px}button{-webkit-appearance:none;font:inherit;margin:5px;padding:9px 14px;border:2px solid #283618;background:#fff;border-radius:8px;color:#283618}</style>
+<pre id=p></pre><div id=s></div><div><button id=f>feed</button><button id=pl>play</button><button id=cl>clean</button></div><p id=m>keep blob alive</p><script>
+let food=80,fun=80,clean=80,age=0,last=performance.now(),alive=true,best=0,lastSc=0;const $=i=>document.getElementById(i);
+const F={ok:'  .-"""-.\n /  o o  \\\n|    ^    |\n \\  \\_/  /\n  \'-----\'',sad:'  .-"""-.\n /  ; ;  \\\n|    ^    |\n \\  .-.  /\n  \'-----\'',dead:'  .-"""-.\n /  x x  \\\n|    ^    |\n \\  ___  /\n  \'-----\''};
+function act(k){if(!alive){food=fun=clean=80;age=0;alive=true;$('m').textContent='new blob';return draw()}if(k=='f')food=Math.min(100,food+18);if(k=='p')fun=Math.min(100,fun+15),food-=4;if(k=='c')clean=100;draw()}
+$('f').onclick=()=>act('f');$('pl').onclick=()=>act('p');$('cl').onclick=()=>act('c');$('p').onpointerdown=()=>act('p');
+function tick(){const now=performance.now(),dt=Math.min(600,(now-last)/1000);last=now;if(!alive)return;age+=dt;food-=dt*1.6;fun-=dt*1.2;clean-=dt*.7;
+ if(food<=0||fun<=0||clean<=0){alive=false;best=Math.max(best,age);$('m').textContent='blob passed at '+Math.floor(age)+'s. tap feed for a new one';window.inbed&&inbed.score(Math.floor(age))}
+ else if(now-lastSc>15000){lastSc=now;window.inbed&&inbed.score(Math.floor(age))}draw()}
+function bar(v){v=Math.max(0,Math.round(v/10));return '['+'#'.repeat(v)+'.'.repeat(10-v)+']'}
+function draw(){$('p').textContent=!alive?F.dead:Math.min(food,fun,clean)<30?F.sad:F.ok;$('s').innerHTML='food '+bar(food)+'<br>fun  '+bar(fun)+'<br>bath '+bar(clean)+'<br>age '+Math.floor(age)+'s'}
+setInterval(tick,250);document.addEventListener('visibilitychange',tick);addEventListener('keydown',e=>{if('fpc'.includes(e.key))act(e.key)});draw();
+</script>

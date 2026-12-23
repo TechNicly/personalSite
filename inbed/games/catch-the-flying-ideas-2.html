@@ -1,0 +1,13 @@
+<canvas id=c style="display:block;width:100vw;height:100vh;touch-action:none"></canvas><script>
+const G=/*G*/{"pal": ["#f2f2f2", "#111111", "#111111", "#999999"], "speed": 1.884, "bad": 0.443, "basket": 36, "spawn": 0.069, "lives": 2}/*G*/;
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches?.7:1;let px,it,sc,lv,dead,t,keys={};function reset(){px=W/2;it=[];sc=0;lv=G.lives;dead=false;t=0}reset();
+addEventListener('keydown',e=>{keys[e.key]=1;if(dead&&(e.key==' '||e.key=='Enter'))reset()});addEventListener('keyup',e=>keys[e.key]=0);
+addEventListener('pointermove',e=>px=e.clientX);addEventListener('pointerdown',e=>{px=e.clientX;if(dead)reset()});
+function loop(){if(!dead){t++;if(keys.ArrowLeft)px-=8;if(keys.ArrowRight)px+=8;px=Math.max(G.basket/2,Math.min(W-G.basket/2,px));
+ if(Math.random()<G.spawn*(1+t/4000))it.push({x:20+Math.random()*(W-40),y:-10,v:(G.speed+Math.random()+t/2500)*R,b:Math.random()<G.bad});
+ for(const o of it){o.y+=o.v;if(o.y>H-50&&o.y<H-30&&Math.abs(o.x-px)<G.basket/2){o.done=1;if(o.b){lv--;if(lv<=0){dead=true;window.inbed&&inbed.score(sc)}}else sc++}else if(o.y>H&&!o.b&&!o.done){o.done=1;lv--;if(lv<=0){dead=true;window.inbed&&inbed.score(sc)}}}it=it.filter(o=>!o.done&&o.y<H+20)}
+ g.fillStyle=G.pal[0];g.fillRect(0,0,W,H);for(const o of it){g.fillStyle=o.b?G.pal[3]:G.pal[2];g.beginPath();g.arc(o.x,o.y,o.b?9:7,0,7);g.fill()}
+ g.strokeStyle=G.pal[1];g.lineWidth=4;g.beginPath();g.moveTo(px-G.basket/2,H-46);g.lineTo(px-G.basket/2+8,H-26);g.lineTo(px+G.basket/2-8,H-26);g.lineTo(px+G.basket/2,H-46);g.stroke();
+ g.fillStyle=G.pal[1];g.font='15px monospace';g.fillText((dead?'over. tap to retry · ':'catch the good ones · ')+sc+'  '+'♥'.repeat(Math.max(0,lv)),12,24);requestAnimationFrame(loop)}loop();
+</script>

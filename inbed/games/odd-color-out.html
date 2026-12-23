@@ -1,0 +1,9 @@
+<style>body{margin:0;background:#fff;font:15px system-ui;touch-action:none;user-select:none;text-align:center}#b{display:grid;gap:4px;padding:10px;max-width:360px;margin:auto}#b div{aspect-ratio:1;border-radius:8px}</style>
+<p id=m>tap the odd color</p><div id=b></div><script>
+let lvl=1,left=30,run=false,iv;const b=document.getElementById('b'),m=document.getElementById('m');
+function round(){const n=Math.min(8,2+Math.floor(lvl/3)),h=Math.random()*360,d=Math.max(3,30-lvl*1.2),odd=Math.floor(Math.random()*n*n);b.style.gridTemplateColumns=`repeat(${n},1fr)`;b.innerHTML='';
+ for(let i=0;i<n*n;i++){const e=document.createElement('div');e.style.background=`hsl(${h},70%,${i==odd?55+d/2:55}%)`;e.onpointerdown=()=>pick(i==odd);b.appendChild(e)}}
+function pick(ok){if(!run){run=true;lvl=1;left=30;round();iv=setInterval(()=>{left--;m.textContent='level '+lvl+' · '+left+'s';if(left<=0){clearInterval(iv);run=false;m.textContent='time. level '+lvl+' · tap to retry';window.inbed&&inbed.score(lvl)}},1000);return}
+ if(ok){lvl++;round()}else left=Math.max(0,left-3);m.textContent='level '+lvl+' · '+left+'s'}
+addEventListener('keydown',e=>{if(e.key==' '){e.preventDefault();pick(false)}});round();
+</script>

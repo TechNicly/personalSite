@@ -1,0 +1,8 @@
+<style>body{margin:0;background:#9ef01a;font:15px "Comic Sans MS",cursive;touch-action:none;user-select:none}#t{position:relative;height:150px;margin:20px 10px;background:#777;border-top:4px dashed #fff;border-bottom:4px dashed #fff}.r{position:absolute;font-size:34px;transform:scaleX(-1)}#m{text-align:center;padding:0 10px}button{-webkit-appearance:none;display:block;margin:10px auto;font:inherit;font-size:20px;padding:12px 30px;background:red;color:#fff;border:0}</style>
+<div id=m>the slowest race car in the world. tap GAS.</div><div id=t><span class=r id=car style="top:20px">🚗</span><span class=r id=sn style="top:85px">🐌</span></div><button id=g>GAS</button><script>
+let car=0,sn=0,cv=0,done=false,taps=0;const T=document.getElementById('t'),m=document.getElementById('m'),E=['the engine coughed','check engine light','you are now going 1 mph','the snail looked at you','a leaf passed you','you stalled','tire fell off (it\'s fine)'];
+document.getElementById('g').onclick=()=>{if(done){car=sn=cv=taps=0;done=false;return}taps++;cv+=.04;if(Math.random()<.15){cv=0;m.textContent=E[Math.floor(Math.random()*E.length)]}};
+setInterval(()=>{if(done)return;car+=cv;cv*=.97;sn+=.11;const w=T.clientWidth-44;document.getElementById('car').style.left=Math.min(w,car/100*w)+'px';document.getElementById('sn').style.left=Math.min(w,sn/100*w)+'px';
+ if(sn>=100||car>=100){done=true;m.textContent=car>=100?'you beat a snail. '+taps+' taps. tap GAS':'the snail won. as is tradition. tap GAS';window.inbed&&inbed.score(car>=100?Math.max(1,500-taps):0)}},50);
+addEventListener('keydown',e=>{if(e.key==' '){e.preventDefault();document.getElementById('g').click()}});
+</script>

@@ -1,0 +1,14 @@
+<pre id=o style="margin:0;padding:10px;font:15px/1.15 monospace;color:#ddd;background:#000;height:100vh;box-sizing:border-box;touch-action:none"></pre><script>
+const o=document.getElementById('o'),W=22,H=12;let M,px,py,hp,depth,gold,mon,msg;
+function level(){M=[];for(let y=0;y<H;y++){M.push([]);for(let x=0;x<W;x++)M[y].push(x==0||y==0||x==W-1||y==H-1||Math.random()<.14?'#':'.')}
+ const free=()=>{let x,y;do{x=1+Math.floor(Math.random()*(W-2));y=1+Math.floor(Math.random()*(H-2))}while(M[y][x]!='.');return[x,y]};[px,py]=free();const[sx,sy]=free();M[sy][sx]='>';
+ for(let i=0;i<3;i++){const[gx,gy]=free();M[gy][gx]='$'}mon=[...Array(1+depth)].map(()=>{const[x,y]=free();return{x,y}});msg='depth '+depth}
+function reset(){hp=5;depth=1;gold=0;level()}reset();
+function mv(dx,dy){if(hp<=0){reset();return draw()}const nx=px+dx,ny=py+dy;const m=mon.find(m=>m.x==nx&&m.y==ny);if(m){mon=mon.filter(q=>q!==m);msg='you bonk the goblin';gold+=2}
+ else if(M[ny][nx]!='#'){px=nx;py=ny;if(M[py][px]=='$'){gold+=5;M[py][px]='.';msg='+5 gold'}if(M[py][px]=='>'){depth++;level()}}
+ for(const m of mon){const ex=Math.sign(px-m.x),ey=Math.sign(py-m.y);if(Math.abs(px-m.x)+Math.abs(py-m.y)==1){if(Math.random()<.5){hp--;msg='goblin hits you'}}else if(Math.random()<.6){const tx=m.x+(Math.random()<.5?ex:0),ty=m.y+(tx==m.x?ey:0);if(M[ty][tx]!='#'&&!(tx==px&&ty==py)&&!mon.some(q=>q.x==tx&&q.y==ty)){m.x=tx;m.y=ty}}}
+ if(hp<=0){msg='you died on depth '+depth+' with '+gold+' gold · tap';window.inbed&&inbed.score(depth*10+gold)}draw()}
+function draw(){const g=M.map(r=>[...r]);mon.forEach(m=>g[m.y][m.x]='g');g[py][px]='@';o.textContent=' hp '+'♥'.repeat(Math.max(0,hp))+'  gold '+gold+'  depth '+depth+'\n'+g.map(r=>r.join('')).join('\n')+'\n '+msg+'\n swipe/arrows to move. find >'}
+let sx,sy;addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<20){const r=o.getBoundingClientRect(),cx=(e.clientX-r.left)/r.width*W,cy=(e.clientY-r.top-20)/(r.height*.6)*H;const ax=cx-px,ay=cy-py;Math.abs(ax)>Math.abs(ay)?mv(Math.sign(ax),0):mv(0,Math.sign(ay))}else if(Math.abs(dx)>Math.abs(dy))mv(Math.sign(dx),0);else mv(0,Math.sign(dy))});
+addEventListener('keydown',e=>{const k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(k){e.preventDefault();mv(...k)}});draw();
+</script>

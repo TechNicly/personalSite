@@ -1,0 +1,11 @@
+<canvas id=c style="display:block;width:100vw;height:100vh;touch-action:none"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+let B=[],P=[],sc=0,lost=0,t=0;const C=['#ff99c8','#fcf6bd','#d0f4de','#a9def9','#e4c1f9'];
+function tap(x,y){if(lost>=10){B=[];sc=0;lost=0;t=0;return}for(let i=B.length-1;i>=0;i--){const b=B[i];if(Math.hypot(b.x-x,b.y-y)<b.r+8){sc++;for(let k=0;k<8;k++)P.push({x:b.x,y:b.y,vx:Math.cos(k)*3,vy:Math.sin(k)*3,a:1,c:b.c});B.splice(i,1);return}}}
+addEventListener('pointerdown',e=>tap(e.clientX,e.clientY));addEventListener('keydown',e=>{if(e.key==' '&&B.length){e.preventDefault();tap(B[0].x,B[0].y)}});
+function loop(){if(lost<10){t++;if(t%Math.max(14,40-Math.floor(t/150))==0)B.push({x:30+Math.random()*(W-60),y:H+30,r:16+Math.random()*22,v:1+Math.random()*1.5+t/3000,c:C[Math.floor(Math.random()*5)],w:Math.random()*6});
+ B.forEach(b=>{b.y-=b.v;b.x+=Math.sin((t+b.w*40)/30)*.6});B=B.filter(b=>{if(b.y<-b.r){lost++;if(lost==10)window.inbed&&inbed.score(sc);return false}return true})}
+ g.fillStyle='#22223b';g.fillRect(0,0,W,H);for(const b of B){g.fillStyle=b.c;g.globalAlpha=.85;g.beginPath();g.arc(b.x,b.y,b.r,0,7);g.fill();g.globalAlpha=1;g.fillStyle='#fff';g.beginPath();g.arc(b.x-b.r/3,b.y-b.r/3,b.r/5,0,7);g.fill()}
+ for(const p of P){p.x+=p.vx;p.y+=p.vy;p.a-=.04;g.globalAlpha=Math.max(0,p.a);g.fillStyle=p.c;g.fillRect(p.x,p.y,4,4)}g.globalAlpha=1;P=P.filter(p=>p.a>0);
+ g.fillStyle='#fff';g.font='15px monospace';g.fillText(lost>=10?'10 got away. popped '+sc+' · tap':'popped '+sc+'  escaped '+lost+'/10',12,24);requestAnimationFrame(loop)}loop();
+</script>

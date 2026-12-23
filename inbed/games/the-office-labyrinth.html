@@ -1,0 +1,10 @@
+<pre id=v style="font:15px/1 ui-monospace,Menlo,monospace;margin:12px auto;width:max-content;user-select:none"></pre><p id=m style="text-align:center;font-size:13px;margin:4px">arrows / swipe · reach the &gt;</p><script>
+const G=/*G*/{"pal": ["#2b1331", "#ffd5a8", "#ff7b54", "#ffb26b"], "w": 6, "h": 10, "fog": 2, "seed": 28315, "wall": "█", "floor": " "}/*G*/;
+document.body.style.background=G.pal[0];document.getElementById('v').style.color=G.pal[1];document.getElementById('m').style.color=G.pal[2];
+let r=G.seed;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;const W=G.w*2+1,H=G.h*2+1;let M,x,y,steps,lvl=0,t0;
+function gen(){M=[...Array(H)].map(()=>Array(W).fill(G.wall));const st=[[1,1]];M[1][1]=G.floor;while(st.length){const[cx,cy]=st[st.length-1];const n=[[2,0],[-2,0],[0,2],[0,-2]].filter(([dx,dy])=>M[cy+dy]&&M[cy+dy][cx+dx]==G.wall&&cx+dx>0&&cy+dy>0&&cx+dx<W-1&&cy+dy<H-1);if(!n.length){st.pop();continue}const[dx,dy]=n[rnd()*n.length|0];M[cy+dy/2][cx+dx/2]=G.floor;M[cy+dy][cx+dx]=G.floor;st.push([cx+dx,cy+dy])}M[H-2][W-2]='>';x=1;y=1;steps=0;t0=Date.now();draw()}
+function draw(){document.getElementById('v').textContent=M.map((row,j)=>row.map((c,i)=>i==x&&j==y?'@':G.fog&&Math.hypot(i-x,j-y)>G.fog?'·':c).join('')).join('\n')}
+function mv(dx,dy){const c=M[y+dy]&&M[y+dy][x+dx];if(!c||c==G.wall)return;x+=dx;y+=dy;steps++;if(c=='>'){lvl++;const s=Math.max(10,300-Math.round((Date.now()-t0)/1000)*5-steps);window.inbed&&inbed.score(lvl*100+s);document.getElementById('m').textContent='level '+lvl+' done. next one.';gen();return}draw()}
+addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){e.preventDefault();mv(k[0],k[1])}});
+let sx,sy;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<15)return;Math.abs(dx)>Math.abs(dy)?mv(Math.sign(dx),0):mv(0,Math.sign(dy))});gen();
+</script>

@@ -1,0 +1,12 @@
+<style>body{margin:0;background:#1a1a1a;color:#ff3008;font:15px monospace;touch-action:none;user-select:none;text-align:center}pre{font-size:15px;line-height:1.05;margin:14px 0 4px;color:#fff}button{-webkit-appearance:none;display:block;width:88%;max-width:340px;margin:6px auto;padding:9px;border:1px solid #ff3008;background:#2a2a2a;font:inherit;color:#ff3008;border-radius:8px}button:disabled{opacity:.35}</style>
+<div id=n>$0</div><div id=ps>$0/s</div><pre id=d>   ______
+  /|_||_\`.__
+ (   _    _ _\
+ =`-(_)--(_)-'</pre><div id=u></div><script>
+let n=0,per=1,auto=0,mult=1,last=performance.now(),lastSc=0;const U=[['accept a $2 order',10,'c',1,0],['dash during dinner rush',60,'a',1,0],['second app (instacart)',320,'a',6,0],['hot bag',1600,'a',28,0],['top dasher status',7000,'m',2,0]];
+const $=i=>document.getElementById(i),cost=i=>Math.floor(U[i][1]*Math.pow(1.6,U[i][4]));
+function ui(){$('n').textContent='$'+Math.floor(n);$('ps').textContent='$'+(auto*mult).toFixed(0)+'/s · $'+per*mult+' per delivery';$('u').querySelectorAll('button').forEach((b,i)=>b.disabled=n<cost(i))}
+U.forEach((u,i)=>{const b=document.createElement('button');b.onclick=e=>{e.stopPropagation();if(n<cost(i))return;n-=cost(i);u[4]++;if(u[2]=='c')per+=u[3];else if(u[2]=='a')auto+=u[3];else mult*=u[3];b.innerHTML=u[0]+' ×'+u[4]+'<br>$'+cost(i);ui()};b.innerHTML=u[0]+'<br>$'+cost(i);$('u').appendChild(b)});
+$('d').onpointerdown=()=>{n+=per*mult;ui()};function tick(){const now=performance.now(),dt=Math.min(3600,(now-last)/1000);last=now;if(auto){n+=auto*mult*dt;ui()}if(now-lastSc>15000){lastSc=now;window.inbed&&inbed.score(Math.floor(n))}}
+setInterval(tick,100);document.addEventListener('visibilitychange',tick);addEventListener('keydown',e=>{if(e.key==' '){e.preventDefault();$('d').onpointerdown()}});ui();
+</script>

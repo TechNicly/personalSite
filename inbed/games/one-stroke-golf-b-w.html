@@ -1,0 +1,14 @@
+<canvas id=c style="display:block;width:100vw;height:100vh;touch-action:none;background:#fff"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+let b,v,hole,walls,strokes,holeN=1,total=0,drag=null;
+function course(){b={x:W*.2,y:H*.75};v={x:0,y:0};hole={x:W*(.6+Math.random()*.3),y:H*(.2+Math.random()*.3)};strokes=0;walls=[];for(let i=0;i<Math.min(4,holeN);i++)walls.push({x:W*(.3+Math.random()*.4),y:H*(.25+Math.random()*.5),w:W*.2,h:8})}course();
+const still=()=>Math.hypot(v.x,v.y)<.08;addEventListener('pointerdown',e=>{if(still())drag={x:e.clientX,y:e.clientY,cx:e.clientX,cy:e.clientY}});addEventListener('pointermove',e=>{if(drag){drag.cx=e.clientX;drag.cy=e.clientY}});
+addEventListener('pointerup',()=>{if(!drag)return;const dx=drag.x-drag.cx,dy=drag.y-drag.cy;drag=null;if(Math.hypot(dx,dy)<6)return;v={x:dx*.12,y:dy*.12};strokes++});
+addEventListener('keydown',e=>{if(e.key==' '&&still()){e.preventDefault();v={x:(hole.x-b.x)*.03,y:(hole.y-b.y)*.03};strokes++}});
+function loop(){b.x+=v.x;b.y+=v.y;v.x*=.975;v.y*=.975;if(b.x<6||b.x>W-6){v.x*=-1;b.x=Math.max(6,Math.min(W-6,b.x))}if(b.y<6||b.y>H-6){v.y*=-1;b.y=Math.max(6,Math.min(H-6,b.y))}
+ for(const w of walls)if(b.x>w.x&&b.x<w.x+w.w&&b.y>w.y-6&&b.y<w.y+w.h+6){v.y*=-1;b.y+=v.y*2}
+ if(Math.hypot(b.x-hole.x,b.y-hole.y)<12&&Math.hypot(v.x,v.y)<6){total+=strokes;window.inbed&&inbed.score(Math.max(1,holeN*10-total));holeN++;course()}
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#000';for(const w of walls)g.fillRect(w.x,w.y,w.w,w.h);g.beginPath();g.arc(hole.x,hole.y,11,0,7);g.fill();
+ g.strokeStyle='#000';g.lineWidth=2;g.beginPath();g.arc(b.x,b.y,6,0,7);g.stroke();if(drag){g.setLineDash([4,4]);g.beginPath();g.moveTo(b.x,b.y);g.lineTo(b.x+(drag.x-drag.cx),b.y+(drag.y-drag.cy));g.stroke();g.setLineDash([])}
+ g.font='15px monospace';g.fillText('hole '+holeN+' · strokes '+strokes+' · total '+total+(holeN==1&&!strokes?' · drag back + let go':''),12,24);requestAnimationFrame(loop)}loop();
+</script>
