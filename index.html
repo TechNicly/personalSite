@@ -184,6 +184,19 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 
 </article>
 
+<section id="butterfly" class="notranslate" translate="no" style="margin:3rem 0">
+<style>#butterfly canvas{width:100%;display:block;touch-action:pan-y}#butterfly .ctl{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:13px;justify-content:center}#butterfly label{display:flex;gap:.6rem;align-items:center}#butterfly input[type=range]{width:150px;accent-color:var(--ink);min-height:44px}</style>
+<canvas id="s-bfly" height="360" aria-label="A wireframe butterfly you can change"></canvas>
+<div class="ctl">
+<label>Wings <input type="range" id="bw" min="40" max="100" value="70"></label>
+<label>Shape <input type="range" id="bs" min="0" max="40" value="20"></label>
+<label>Tails <input type="range" id="bt" min="0" max="20" value="10"></label>
+<label>Color <input type="range" id="bh" min="0" max="360" value="280"></label>
+<label>Second color <input type="range" id="bh2" min="0" max="360" value="190"></label>
+<label>Flap <input type="range" id="bf" min="0" max="100" value="45"></label>
+<label>Lines <input type="range" id="bl" min="20" max="160" value="80"></label>
+</div>
+</section>
 <article id="references" class="yap" data-sec="References"><div class="num">Before we start</div><h2>References</h2>
 <p>Here's where all of this came from.</p>
 <h3>Where I learned it: UCLA</h3>
@@ -440,6 +453,9 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <p>A <b>dead axle</b> doesn't turn. It's a fixed pin, and the wheel spins on bearings around it. The axle only has to hold the weight (it only sees bending), so it can be simple and light. A trailer axle is a dead axle.</p>
 <p>A <b>live axle</b> turns with the wheel and carries the torque to it. Now the shaft sees bending and twisting at the same time, needs keys or splines to grip the wheel, and needs bearings at its ends. A car's driven rear axle is a live axle.</p>
 <p>In combat robots this is a real decision: dead axles survive hits better, because the shaft isn't also carrying torque, so the drive usually goes into the wheel through a sprocket or pulley bolted to its side.</p></div>
+<h3>Mechanical fuses</h3>
+<div class="unc"><p>Electrical circuits have [[Circuits|fuses]]: a cheap part that fails on purpose so the expensive parts don't. Machines have them too. A <b>shear pin</b> is a soft pin that snaps when the torque gets too high, so a snowblower hitting a rock breaks a 50-cent pin instead of its gearbox. A <b>slip clutch</b> or <b>torque limiter</b> slips instead of breaking. A <b>breakaway</b> feature, like a sign post designed to snap off at the base when a car hits it, protects the people instead of the machine.</p>
+<p>The rule: decide where it breaks, and make that the cheapest, easiest part to replace.</p></div>
 <p>GridCalc has a whole gear trains workbook for this: involute spur gears, AGMA gear stress, and STEP export so you can drop the gears straight into CAD.</p>
 <div class="todo">Nicolas: your battlebot drivetrain, and a GridCalc gear-train embed.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Open the gear trains workbook in GridCalc →</a>
@@ -493,6 +509,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <p class="yap">Circuits are important, and I'm still bad at them. So this is the chapter where I need the most help. If you know circuits, highlight anything here and fix it.</p>
 <div class="unc"><p>Think of water in pipes. Voltage is the pressure pushing it. Current is how much flows. Resistance is how narrow the pipe is. They're tied together by one rule: V = I × R.</p>
 <p>Power is voltage times current: P = V × I. That's the number that decides whether a wire gets warm, a motor spins, or a battery dies by lunch.</p></div>
+<div class="unc"><p><b>Fuses.</b> A fuse is a thin wire designed to melt when too much current flows, cutting the circuit before the wires overheat or something catches fire. A circuit breaker does the same job but can be reset. Mechanical engineers have the same trick: see [[Power transmission|mechanical fuses]].</p></div>
 <div class="todo">Nicolas and the community: series and parallel, capacitors, a wireframe circuit sim.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
@@ -844,18 +861,26 @@ const sims={
    g.fillStyle=ST;g.textAlign='left';g.fillText('Goodman line',X(Sut*.45)+6,Y(Se*.55)-4);g.fillText('n = 2',X(Sut*.18),Y(Se*.38)+14);
    const n=1/(aa/Se+m/Sut||1e-9),col=n<1?'#ff3fa4':n<2?'#e8b10c':'#00b4d8';g.fillStyle=col;g.beginPath();g.arc(X(m),Y(aa),7,0,7);g.fill();
    document.getElementById('goodman-read').innerHTML=`<span class="verdict" style="background:${col}">${n<1?'Fails in fatigue':n<2?'Survives, thin margin':'Pass'}</span> safety factor ${isFinite(n)?n.toFixed(2):'∞'}`},
+ bfly(o,t){const{g,w,h}=o;g.clearRect(0,0,w,h);const W=v('bw')/100,S=v('bs')/10,Tl=v('bt')/10,H1=v('bh'),H2=v('bh2'),fl=v('bf')/100,L=v('bl');
+   const cx=w/2,cy=h*.54,sc=Math.min(w/4.4,h/5)*W,flap=reduce?1:(.25+.75*Math.abs(Math.cos(t*(1+fl*6)*.9)));const N=1400,pts=[];
+   for(let i=0;i<=N;i++){const u=i/N*12*Math.PI,r=Math.exp(Math.cos(u))-S*Math.cos(4*u)/2-Tl*Math.pow(Math.sin(u/12),5);pts.push([Math.sin(u)*r,-Math.cos(u)*r,i/N])}
+   const P=p=>[cx+p[0]*sc*flap,cy+p[1]*sc];g.lineWidth=1;
+   const step=Math.max(1,Math.round(N/L));for(let i=0;i<=N;i+=step){const p=P(pts[i]);const k=Math.abs(pts[i][0]);g.strokeStyle=`hsla(${H1+(H2-H1)*Math.min(1,k/3)},85%,55%,.55)`;g.beginPath();g.moveTo(cx,cy);g.lineTo(...p);g.stroke()}
+   g.lineWidth=1.6;for(let i=1;i<=N;i++){const a=P(pts[i-1]),b=P(pts[i]);g.strokeStyle=`hsl(${H1+(H2-H1)*pts[i][2]},85%,45%)`;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
+   g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.moveTo(cx,cy-sc*.9);g.lineTo(cx,cy+sc*1.1);g.stroke();
+   g.lineWidth=1.2;g.beginPath();g.moveTo(cx,cy-sc*.9);g.quadraticCurveTo(cx-sc*.4,cy-sc*1.6,cx-sc*.7,cy-sc*1.7);g.moveTo(cx,cy-sc*.9);g.quadraticCurveTo(cx+sc*.4,cy-sc*1.6,cx+sc*.7,cy-sc*1.7);g.stroke()},
  gears(o,t){const{g,w,h}=o;g.clearRect(0,0,w,h);const n1=v('g1'),n2=v('g2');const m=Math.min(w/((n1+n2)*1.3),h/(n2*1.25));const r1=n1*m/2,r2=n2*m/2;const cy=h/2,c1=w/2-(r1+r2)/2,c2=c1+r1+r2;
    gear(g,c1,cy,r1,n1,t,INK);gear(g,c2,cy,r2,n2,-t*n1/n2+Math.PI/n2,P2);spin(g,c1,cy,r1*1.3,1,t);spin(g,c2,cy,r2*1.18,-1,t*n1/n2);
    document.getElementById('gear-read').textContent=`${(n2/n1).toFixed(2)}× slower, ${(n2/n1).toFixed(2)}× more turning force`}
 };
-const map={hero:'hero','s-lever':'lever','s-stress':'stress','s-beam':'beam','s-spring':'spring','s-gears':'gears','s-truss':'truss','s-ibeam':'ibeam','s-goodman':'goodman'};
+const map={hero:'hero','s-lever':'lever','s-stress':'stress','s-beam':'beam','s-spring':'spring','s-gears':'gears','s-truss':'truss','s-ibeam':'ibeam','s-goodman':'goodman','s-bfly':'bfly'};
 const live={};for(const id in map){live[id]=cv(id)}
-const anim=new Set(['hero','s-gears']);let vis=new Set();
+const anim=new Set(['hero','s-gears','s-bfly']);let vis=new Set();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target.id):vis.delete(e.target.id)));
 for(const id in map)io.observe(live[id].c);
 const draw=(id,t)=>sims[map[id]](live[id],t||0);
 for(const id in map)draw(id,0);
-document.querySelectorAll('.sim input,.sim select').forEach(i=>i.addEventListener('input',()=>{const c=i.closest('.sim').querySelector('canvas')||i.closest('.test').querySelector('canvas');draw(c.id,T)}));
+document.querySelectorAll('.sim input,.sim select,#butterfly input').forEach(i=>i.addEventListener('input',()=>{const c=(i.closest('.sim')||i.closest('.test')||i.closest('#butterfly')).querySelector('canvas');draw(c.id,T)}));
 let T=0,last=performance.now();const loop=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;T+=dt;for(const id of anim)if(vis.has(id))draw(id,T);requestAnimationFrame(loop)};
 if(!reduce)requestAnimationFrame(loop);
 let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth===w0)return;w0=innerWidth;for(const id in map){live[id]=cv(id);draw(id,T)}});
