@@ -11,7 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Roboto+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#141414;--soft:#666;--line:#e4e4e4;--hot:#ff4f00;--edit:#1f7a55}
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--soft:#666;--line:#e4e4e4;--hot:#141414;--edit:#141414;--force:#e5484d;--dist:#2f6fdb;--stress:#e8890c;--motion:#1f9d55;--mat:#8250df;--part2:#8a8a8a;--code:#0f766e}
+.k-force{color:var(--force);font-weight:700}.k-dist{color:var(--dist);font-weight:700}.k-stress{color:var(--stress);font-weight:700}.k-motion{color:var(--motion);font-weight:700}.k-mat{color:var(--mat);font-weight:700}
+code,.k-code{color:var(--code);font-family:"Roboto Mono",monospace}
+.key{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:13px;padding:.9rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.key span{display:inline-flex;align-items:center;gap:.45rem}.key i{display:inline-block;width:22px;height:0;border-top:3px solid currentColor}.key i.d{border-top-style:dashed}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Roboto Mono",ui-monospace,Menlo,monospace;overflow-x:clip}
@@ -44,7 +47,7 @@ article p{margin:0 0 1.1em}
 .sim input[type=range]{width:160px;accent-color:var(--hot);min-height:44px}
 .sim .read{font-weight:700}
 .sim .cap{font-size:12px;color:var(--soft);margin-top:.4rem}
-.community{background:linear-gradient(transparent 62%,#c9f0dc 62%);cursor:help}
+.community{text-decoration:underline dotted 2px;text-underline-offset:4px;cursor:help}
 #flag{position:fixed;z-index:20;display:none;min-height:44px;padding:0 1rem;background:var(--ink);color:#fff;border:0;font:700 14px "Roboto Mono",monospace;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 #flag:focus-visible{outline:3px solid var(--hot)}
 dialog{border:2px solid var(--ink);padding:0;max-width:min(560px,92vw);width:100%}
@@ -119,6 +122,13 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
     <div><b>Read</b>Every chapter has a live wireframe simulation. Drag the sliders. Break things.</div>
     <div><b>Highlight</b>See something wrong, unclear or outdated? Select the text and tap “Flag this.”</div>
     <div><b>Rewrite</b>Say what’s wrong, or write a better version. I read every one, and the good ones go into the book with your name on them.</div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <div class="key" aria-label="Color key"><b>Color key</b>
+    <span class="k-force"><i></i>Force</span><span class="k-dist"><i></i>Distance &amp; size</span><span class="k-stress"><i></i>Stress</span><span class="k-motion"><i></i>Motion &amp; speed</span><span class="k-mat"><i></i>Material &amp; stiffness</span>
+    <span style="color:var(--ink)"><i></i>Part</span><span style="color:var(--part2)"><i></i>Second part / assembly</span><span style="color:var(--part2)"><i class="d"></i>Ground, or before it moved</span><span class="k-code"><i></i>Code</span>
   </div>
 </div></section>
 
@@ -347,6 +357,12 @@ document.getElementById('cf').addEventListener('submit',async e=>{e.preventDefau
  try{const r=await fetch('/api/suggest',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
   if(r.ok){m.textContent='Sent. It’s on the roadmap now.';['ct','cw','cd'].forEach(i=>document.getElementById(i).value='');setTimeout(()=>{cd.close();loadRM()},1200)}else m.textContent=j.error||'That didn’t go through. Try again?'}
  catch(err){m.textContent='That didn’t go through. Check your connection.'}b.disabled=false});
+/* key words take their color */
+{const R=[['force',/\b(forces?|pushe?s?|pull(s|ing)?|loads?|weights?|preload)\b/gi],['dist',/\b(distances?|lengths?|long|area|thickness|thick|depth|deep|sags?|sagging|squish(es)?|size)\b/gi],['stress',/\b(stress(es)?|MPa|psi|fatigue)\b/gi],['motion',/\b(speed|turns?|turning|spins?|rotat\w*|slower|faster|moving|motion)\b/gi],['mat',/\b(materials?|stiff(ness|er)?|strength|steel|glass|stretch(es|ed)?)\b/gi]];
+ for(const p of document.querySelectorAll('article p')){if(p.closest('.todo'))continue;const tw=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+  for(const n of ns){let h=n.nodeValue.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));let hit=false;
+   for(const[k,re]of R)h=h.replace(re,m=>{hit=true;return `\u0001${k}\u0002${m}\u0003`});
+   if(!hit)continue;h=h.replace(/\u0001(\w+)\u0002([^\u0003]*)\u0003/g,'<span class="k-$1">$2</span>');const t=document.createElement('template');t.innerHTML=h;n.replaceWith(t.content)}}}
 /* contents */
 const toc=document.getElementById('toc');
 toc.innerHTML=[...document.querySelectorAll('article')].map(a=>`<li><a href="#${a.id}">${a.id==='pre'?'':a.querySelector('.num').textContent+'. '}${a.querySelector('h2').textContent}</a></li>`).join('')+'<li><a href="#writing">A. The Man in the Tower</a></li><li><a href="#about">B. About the author</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#support">Keep the book going</a></li><li><a href="#terms">Terms and conditions</a></li>';
@@ -385,43 +401,49 @@ document.getElementById('f').addEventListener('submit',async e=>{e.preventDefaul
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function cv(id){const c=document.getElementById(id);const dpr=Math.min(devicePixelRatio||1,2.5);const w=c.clientWidth,h=+c.getAttribute('height');
   c.width=w*dpr;c.height=h*dpr;c.style.height=h+'px';const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.lineCap='round';g.lineJoin='round';return{c,g,w,h}}
-const v=id=>+document.getElementById(id).value;const INK='#141414',HOT='#ff4f00',SOFT='#bdbdbd';
+const v=id=>+document.getElementById(id).value;
 function gear(g,cx,cy,r,n,a,col){g.strokeStyle=col;g.lineWidth=1.4;g.beginPath();const t=r*.16;
   for(let i=0;i<=n*4;i++){const k=i%4,ang=a+(i/(n*4))*Math.PI*2,rr=(k===1||k===2)?r+t:r-t;const x=cx+Math.cos(ang)*rr,y=cy+Math.sin(ang)*rr;i?g.lineTo(x,y):g.moveTo(x,y)}
   g.closePath();g.stroke();g.beginPath();g.arc(cx,cy,r*.25,0,7);g.stroke();
   for(let s=0;s<5;s++){const ang=a+s*Math.PI*2/5;g.beginPath();g.moveTo(cx+Math.cos(ang)*r*.25,cy+Math.sin(ang)*r*.25);g.lineTo(cx+Math.cos(ang)*(r-t*1.6),cy+Math.sin(ang)*(r-t*1.6));g.stroke()}}
+const CS=getComputedStyle(document.documentElement),K=n=>CS.getPropertyValue('--'+n).trim();
+const INK=K('ink'),P2=K('part2'),F=K('force'),D=K('dist'),ST=K('stress'),MO=K('motion'),SOFT='#cfcfcf';
+function arrow(g,x1,y1,x2,y2,col,w){g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);const a=Math.atan2(y2-y1,x2-x1),h=8;g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-.45),y2-h*Math.sin(a-.45));g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a+.45),y2-h*Math.sin(a+.45));g.stroke()}
+function dim(g,x1,y1,x2,y2,txt){g.strokeStyle=D;g.fillStyle=D;g.lineWidth=1.2;g.setLineDash([]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();const a=Math.atan2(y2-y1,x2-x1),nx=-Math.sin(a)*5,ny=Math.cos(a)*5;
+ g.beginPath();g.moveTo(x1+nx,y1+ny);g.lineTo(x1-nx,y1-ny);g.moveTo(x2+nx,y2+ny);g.lineTo(x2-nx,y2-ny);g.stroke();if(txt){g.font='12px "Roboto Mono",monospace';g.textAlign='center';g.fillText(txt,(x1+x2)/2-nx*2.6,(y1+y2)/2-ny*2.6+4)}}
+function ground(g,x1,y1,x2,y2){g.strokeStyle=P2;g.lineWidth=1.2;g.setLineDash([4,4]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([])}
+function spin(g,cx,cy,r,dir,t){g.strokeStyle=MO;g.lineWidth=1.6;const a0=t*dir,a1=a0+dir*1.1;g.beginPath();g.arc(cx,cy,r,Math.min(a0,a1),Math.max(a0,a1));g.stroke();const ex=cx+Math.cos(a1)*r,ey=cy+Math.sin(a1)*r,ta=a1+dir*Math.PI/2;arrow(g,ex-Math.cos(ta)*6,ey-Math.sin(ta)*6,ex,ey,MO,1.6)}
 const sims={
- hero(o,t){const{g,w,h}=o;g.clearRect(0,0,w,h);const r1=h*.3,r2=r1*.6,cx=w*.42,cy=h*.5;const n1=20,n2=12;
-   gear(g,cx,cy,r1,n1,t*.5,INK);gear(g,cx+(r1+r2)*1.03*.8,cy-(r1+r2)*1.03*.6,r2,n2,-t*.5*n1/n2+.13,HOT)},
+ hero(o,t){const{g,w,h}=o;g.clearRect(0,0,w,h);const r1=h*.3,r2=r1*.6,cx=w*.42,cy=h*.5,n1=20,n2=12;const c2x=cx+(r1+r2)*1.03*.8,c2y=cy-(r1+r2)*1.03*.6;
+   gear(g,cx,cy,r1,n1,t*.5,INK);gear(g,c2x,c2y,r2,n2,-t*.5*n1/n2+.13,P2);spin(g,cx,cy,r1*1.32,1,t*.5);spin(g,c2x,c2y,r2*1.45,-1,t*.5*n1/n2)},
  lever(o){const{g,w,h}=o;g.clearRect(0,0,w,h);const L=v('lw'),Ld=v('ld'),R=v('rw'),Rd=5;const tq=L*Ld-R*Rd;const ang=Math.max(-.32,Math.min(.32,-tq*.012));
-   const cx=w/2,cy=h*.62,len=Math.min(w*.42,300);g.strokeStyle=INK;g.lineWidth=1.5;
+   const cx=w/2,cy=h*.55,len=Math.min(w*.42,300);ground(g,cx-60,cy+40,cx+60,cy+40);g.strokeStyle=P2;g.lineWidth=1.4;
    g.beginPath();g.moveTo(cx-18,cy+40);g.lineTo(cx,cy);g.lineTo(cx+18,cy+40);g.closePath();g.stroke();
-   const ex=Math.cos(ang),ey=Math.sin(ang);g.beginPath();g.moveTo(cx-ex*len,cy-ey*len);g.lineTo(cx+ex*len,cy+ey*len);g.stroke();
-   const box=(d,wt,side,col)=>{const p=d/10*len*side;const x=cx+ex*p,y=cy+ey*p;const s=10+wt*1.6;g.strokeStyle=col;g.strokeRect(x-s/2,y-s,s,s);g.fillStyle=col;g.font='12px "Roboto Mono",monospace';g.textAlign='center';g.fillText(wt,x,y-s-6)};
-   box(Ld,L,-1,INK);box(Rd,R,1,HOT);
+   const ex=Math.cos(ang),ey=Math.sin(ang);g.strokeStyle=INK;g.lineWidth=1.6;g.beginPath();g.moveTo(cx-ex*len,cy-ey*len);g.lineTo(cx+ex*len,cy+ey*len);g.stroke();
+   const load=(d,wt,side)=>{const p=d/10*len*side,x=cx+ex*p,y=cy+ey*p,l=14+wt*3;arrow(g,x,y-l,x,y-3,F,2);g.fillStyle=F;g.font='12px "Roboto Mono",monospace';g.textAlign='center';g.fillText(wt,x,y-l-6);return{x,y}};
+   const A=load(Ld,L,-1),B=load(Rd,R,1);dim(g,cx,cy+56,A.x,cy+56,String(Ld));dim(g,cx,cy+56,B.x,cy+56,String(Rd));
    document.getElementById('lever-read').textContent=Math.abs(tq)<1?'Balanced':tq>0?`Left wins: ${L}×${Ld}=${L*Ld} vs ${R}×${Rd}=${R*Rd}`:`Right wins: ${R}×${Rd}=${R*Rd} vs ${L}×${Ld}=${L*Ld}`},
- stress(o){const{g,w,h}=o;g.clearRect(0,0,w,h);const F=v('sf'),d=v('sa');const area=Math.PI*(d/2)**2,s=F*1000/area;const frac=Math.min(1,s/600);
-   const cx=w/2,top=30,bot=h-30,rw=d*3;g.strokeStyle=INK;g.lineWidth=1.4;g.beginPath();g.moveTo(cx-90,top);g.lineTo(cx+90,top);g.stroke();
-   const lines=Math.max(3,Math.round(d/2));for(let i=0;i<=lines;i++){const x=cx-rw/2+rw*i/lines;g.strokeStyle=i===0||i===lines?INK:SOFT;g.beginPath();g.moveTo(x,top);g.lineTo(x,bot-20);g.stroke()}
-   for(let y=top+12;y<bot-20;y+=12){g.strokeStyle=`rgba(255,79,0,${.15+frac*.85})`;g.beginPath();g.moveTo(cx-rw/2,y);g.lineTo(cx+rw/2,y);g.stroke()}
-   const bw=20+F*.5;g.strokeStyle=HOT;g.lineWidth=1.6;g.strokeRect(cx-bw/2,bot-20,bw,18);
-   g.beginPath();g.moveTo(cx,bot+8);g.lineTo(cx,bot+24);g.stroke();
+ stress(o){const{g,w,h}=o;g.clearRect(0,0,w,h);const Fo=v('sf'),d=v('sa');const area=Math.PI*(d/2)**2,s=Fo*1000/area;const frac=Math.min(1,s/600);
+   const cx=w/2,top=30,bot=h-48,rw=d*3;ground(g,cx-90,top,cx+90,top);
+   g.strokeStyle=INK;g.lineWidth=1.4;g.strokeRect(cx-rw/2,top,rw,bot-top);
+   g.strokeStyle=ST;g.globalAlpha=.2+frac*.8;for(let y=top+10;y<bot;y+=10){g.beginPath();g.moveTo(cx-rw/2,y);g.lineTo(cx+rw/2,y);g.stroke()}g.globalAlpha=1;
+   arrow(g,cx,bot,cx,bot+14+Fo*.28,F,2.2);dim(g,cx-rw/2,top+18,cx+rw/2,top+18,'');g.fillStyle=D;g.font='12px "Roboto Mono",monospace';g.textAlign='left';g.fillText(d+' mm',cx+rw/2+8,top+22);
    document.getElementById('stress-read').textContent=`${Math.round(s)} MPa ${s>400?'· mild steel would be yielding':s>250?'· getting serious':''}`},
- beam(o){const{g,w,h}=o;g.clearRect(0,0,w,h);const P=v('bp'),L=v('bl'),H=v('bh');const len=w*.75*L/100,x0=w*.1,y0=h*.35;
-   const defl=Math.min(h*.5,P*(L/70)**3*(8/H)**3*.9);g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(x0-14,y0-40,14,80+H);
-   const N=24,th=H*1.6;for(const off of[0,th]){g.beginPath();for(let i=0;i<=N;i++){const x=i/N,y=defl*x*x*(3-x)/2;const px=x0+x*len,py=y0+off+y;i?g.lineTo(px,py):g.moveTo(px,py)}g.stroke()}
-   g.strokeStyle=SOFT;for(let i=0;i<=N;i+=2){const x=i/N,y=defl*x*x*(3-x)/2;g.beginPath();g.moveTo(x0+x*len,y0+y);g.lineTo(x0+x*len,y0+th+y);g.stroke()}
-   g.strokeStyle=SOFT;g.setLineDash([4,5]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x0+len,y0);g.stroke();g.setLineDash([]);
-   const ex=x0+len,ey=y0+defl;g.strokeStyle=HOT;g.lineWidth=1.8;g.beginPath();g.moveTo(ex,ey-50);g.lineTo(ex,ey-6);g.moveTo(ex-6,ey-14);g.lineTo(ex,ey-6);g.lineTo(ex+6,ey-14);g.stroke();
+ beam(o){const{g,w,h}=o;g.clearRect(0,0,w,h);const P=v('bp'),L=v('bl'),H=v('bh');const len=w*.75*L/100,x0=w*.1,y0=h*.3;
+   const defl=Math.min(h*.5,P*(L/70)**3*(8/H)**3*.9);ground(g,x0,y0-40,x0,y0+80+H);
+   const N=24,th=H*1.6,yy=x=>defl*x*x*(3-x)/2;g.strokeStyle=SOFT;g.setLineDash([4,5]);g.lineWidth=1;g.strokeRect(x0,y0,len,th);g.setLineDash([]);
+   g.strokeStyle=INK;g.lineWidth=1.5;for(const off of[0,th]){g.beginPath();for(let i=0;i<=N;i++){const x=i/N;i?g.lineTo(x0+x*len,y0+off+yy(x)):g.moveTo(x0,y0+off)}g.stroke()}
+   g.lineWidth=.8;for(let i=0;i<=N;i+=2){const x=i/N;g.beginPath();g.moveTo(x0+x*len,y0+yy(x));g.lineTo(x0+x*len,y0+th+yy(x));g.stroke()}
+   const ex=x0+len,ey=y0+defl;arrow(g,ex,ey-14-P*.4,ex,ey-3,F,2.2);if(defl>6)dim(g,ex+16,y0+th,ex+16,ey+th,'');dim(g,x0,y0+th+defl+26,ex,y0+th+defl+26,'length');
    document.getElementById('beam-read').textContent=`Tip sag: ${defl.toFixed(1)} units`},
- spring(o){const{g,w,h}=o;g.clearRect(0,0,w,h);const F=v('kf'),k=v('kk');const free=h*.72,minL=h*.22;const L=Math.max(minL,free-F/k*6);const cx=w/2,bot=h-14,top=bot-L;
-   const coils=9,r=Math.min(60,w*.12);g.lineWidth=1.4;g.strokeStyle=INK;g.beginPath();g.moveTo(cx-r-20,bot);g.lineTo(cx+r+20,bot);g.stroke();
-   for(let i=0;i<=coils*24;i++){const t=i/(coils*24),ang=t*coils*Math.PI*2,x=cx+Math.cos(ang)*r,y=bot-t*L,back=Math.sin(ang)<0;g.strokeStyle=back?SOFT:INK;
-     if(i){g.beginPath();g.moveTo(px,py);g.lineTo(x,y);g.stroke()}var px=x,py=y}
-   g.strokeStyle=HOT;g.lineWidth=1.8;g.strokeRect(cx-r-12,top-14,2*r+24,12);g.beginPath();g.moveTo(cx,top-60);g.lineTo(cx,top-18);g.moveTo(cx-6,top-26);g.lineTo(cx,top-18);g.lineTo(cx+6,top-26);g.stroke();
+ spring(o){const{g,w,h}=o;g.clearRect(0,0,w,h);const Fo=v('kf'),k=v('kk');const free=h*.66,minL=h*.2;const L=Math.max(minL,free-Fo/k*6);const cx=w/2,bot=h-14,top=bot-L;
+   const coils=9,r=Math.min(60,w*.12);ground(g,cx-r-30,bot,cx+r+30,bot);let px,py;
+   for(let i=0;i<=coils*24;i++){const t=i/(coils*24),ang=t*coils*Math.PI*2,x=cx+Math.cos(ang)*r,y=bot-t*L;g.strokeStyle=Math.sin(ang)<0?SOFT:INK;g.lineWidth=1.4;if(i){g.beginPath();g.moveTo(px,py);g.lineTo(x,y);g.stroke()}px=x;py=y}
+   g.strokeStyle=P2;g.lineWidth=1.6;g.strokeRect(cx-r-12,top-14,2*r+24,12);arrow(g,cx,top-30-Fo*.35,cx,top-17,F,2.2);
+   g.strokeStyle=SOFT;g.setLineDash([4,4]);g.beginPath();g.moveTo(cx+r+18,bot-free);g.lineTo(cx+r+44,bot-free);g.stroke();g.setLineDash([]);if(free-L>4)dim(g,cx+r+36,bot-free,cx+r+36,top,'');
    document.getElementById('spring-read').textContent=L<=minL?'Coils touching: it’s solid now':`Squish: ${(free-L).toFixed(0)} units`},
- gears(o,t){const{g,w,h}=o;g.clearRect(0,0,w,h);const n1=v('g1'),n2=v('g2');const m=Math.min(w/((n1+n2)*1.25),h/(n2*1.15));const r1=n1*m/2,r2=n2*m/2;const cy=h/2,c1=w/2-(r1+r2)/2,c2=c1+r1+r2;
-   gear(g,c1,cy,r1,n1,t,HOT);gear(g,c2,cy,r2,n2,-t*n1/n2+Math.PI/n2,INK);
+ gears(o,t){const{g,w,h}=o;g.clearRect(0,0,w,h);const n1=v('g1'),n2=v('g2');const m=Math.min(w/((n1+n2)*1.3),h/(n2*1.25));const r1=n1*m/2,r2=n2*m/2;const cy=h/2,c1=w/2-(r1+r2)/2,c2=c1+r1+r2;
+   gear(g,c1,cy,r1,n1,t,INK);gear(g,c2,cy,r2,n2,-t*n1/n2+Math.PI/n2,P2);spin(g,c1,cy,r1*1.3,1,t);spin(g,c2,cy,r2*1.18,-1,t*n1/n2);
    document.getElementById('gear-read').textContent=`${(n2/n1).toFixed(2)}× slower, ${(n2/n1).toFixed(2)}× more turning force`}
 };
 const map={hero:'hero','s-lever':'lever','s-stress':'stress','s-beam':'beam','s-spring':'spring','s-gears':'gears'};
