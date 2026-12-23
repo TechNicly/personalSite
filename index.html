@@ -43,6 +43,7 @@ article{position:relative}.test{border:2px solid var(--ink);padding:1rem;margin:
 .part{margin-top:4rem;border-top:6px solid var(--ink);padding-top:1rem}.part span{font-size:13px;font-weight:700}.part h2{font-size:clamp(30px,5vw,46px)}.part p{color:var(--soft);font-size:14px}
 a.wl{text-decoration:none;border-bottom:1.5px dotted currentColor}.back{font-size:12px;color:var(--soft);margin-top:.6rem}.back a{margin-right:.6rem}
 .verdict{font-weight:800;padding:.35rem .7rem;display:inline-block;color:#fff}
+.make{border:2px solid var(--ink);padding:.8rem 1rem;margin:0 0 1.4rem}.make .mk-t{font:800 16px Archivo,system-ui,sans-serif}.make canvas{width:100%;display:block;touch-action:none;cursor:grab}.make .ctl{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:13px}.make label{display:flex;gap:.6rem;align-items:center}.make input[type=range]{width:150px;accent-color:var(--ink);min-height:44px}.make .cap{font-size:12px;color:var(--soft)}
 .uline{font-size:13px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.45rem 0;margin:0 0 1rem}.uline b{margin-right:.5rem}
 .cite{position:absolute;top:1.4rem;right:0;font-size:11px;color:var(--soft);text-align:right;max-width:48%;line-height:1.35}.cite b{color:var(--ink)}
 article .num{font-size:13px;color:var(--hot);font-weight:700}
@@ -958,6 +959,88 @@ function tower(){const cv=document.getElementById('tower');const SW=" .`-:~=+*x%
   draw();if(!reduce)requestAnimationFrame(loop);{let w1=innerWidth;addEventListener('resize',()=>{if(innerWidth===w1)return;w1=innerWidth;st=fit(cv,1.25,110);build();draw()})}}
 tower();
 }
+</script>
+<script>
+/* make one: wireframe 3D models that open each chapter */
+{
+const CS2=getComputedStyle(document.documentElement),K2=n=>CS2.getPropertyValue('--'+n).trim();
+const C={i:K2('ink'),g:K2('part2'),f:K2('force'),d:K2('dist'),s:K2('stress'),m:K2('motion'),t:K2('mat')};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// geometry helpers: every model pushes segments [a,b,color]
+let S=[];const sg=(a,b,c=C.i)=>S.push([a,b,c]);
+const loop=(p,c,open)=>{for(let i=0;i<p.length-(open?1:0);i++)sg(p[i],p[(i+1)%p.length],c)};
+const ring=(cx,cy,cz,r,ax,n=40,c,a0=0)=>{const p=[];for(let i=0;i<n;i++){const t=a0+i/n*Math.PI*2,u=Math.cos(t)*r,v=Math.sin(t)*r;p.push(ax==='x'?[cx,cy+u,cz+v]:ax==='y'?[cx+u,cy,cz+v]:[cx+u,cy+v,cz])}loop(p,c);return p};
+const cyl=(x0,x1,r,c,n=28,ax='x',k=4)=>{const a=ring(ax==='x'?x0:0,ax==='y'?x0:0,ax==='z'?x0:0,r,ax,n,c),b=ring(ax==='x'?x1:0,ax==='y'?x1:0,ax==='z'?x1:0,r,ax,n,c);for(let i=0;i<n;i+=k)sg(a[i],b[i],c)};
+const box=(x0,y0,z0,x1,y1,z1,c)=>{const v=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a,b])=>sg(v[a],v[b],c))};
+const ext=(poly,z0,z1,c,k=1,map=(x,y,z)=>[x,y,z])=>{const A=poly.map(p=>map(p[0],p[1],z0)),B=poly.map(p=>map(p[0],p[1],z1));loop(A,c);loop(B,c);for(let i=0;i<poly.length;i+=k)sg(A[i],B[i],c)};
+const arw=(a,b,c=C.f)=>{sg(a,b,c);const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],L=Math.hypot(...d)||1,u=d.map(x=>x/L);const s=Math.min(.25,L*.3),p=Math.abs(u[1])<.9?[0,1,0]:[1,0,0];
+  const q=[u[1]*p[2]-u[2]*p[1],u[2]*p[0]-u[0]*p[2],u[0]*p[1]-u[1]*p[0]];for(const sgn of[1,-1])sg(b,[b[0]-u[0]*s+q[0]*s*.5*sgn,b[1]-u[1]*s+q[1]*s*.5*sgn,b[2]-u[2]*s+q[2]*s*.5*sgn],c)};
+const gearP=(r,n,a)=>{const p=[],t=r*.16;for(let i=0;i<n*4;i++){const k=i%4,an=a+i/(n*4)*Math.PI*2,rr=(k===1||k===2)?r+t:r-t;p.push([Math.cos(an)*rr,Math.sin(an)*rr])}return p};
+const R=(x,a)=>[x[0]*Math.cos(a)-x[2]*Math.sin(a),x[1],x[0]*Math.sin(a)+x[2]*Math.cos(a)];
+// models: key = chapter data-sec
+const M={
+ 'Sheet metal':{t:'Fold a bracket',c:[['fa','Fold',0,90,90],['fh','Flange height',4,20,10],['fw','Width',8,24,14]],b:(p,T)=>{const a=p.fa*Math.PI/180,h=p.fh/10,w=p.fw/10,l=1.4,th=.06;
+   box(-l,0,-w/2,l,th,w/2,C.i);for(const s of[-1,1]){const x0=s*l,pt=(u,v)=>[x0+s*Math.cos(a)*u,Math.sin(a)*u+v*0,v];const q=[pt(0,-w/2),pt(h,-w/2),pt(h,w/2),pt(0,w/2)];loop(q,C.i);
+     const hc=pt(h*.6,0);const pts=[];for(let i=0;i<20;i++){const t=i/20*Math.PI*2;pts.push([hc[0]+Math.cos(t)*.12*Math.sin(a)*s*-1*0+0,hc[1],hc[2]+Math.sin(t)*.12]);}
+     for(let i=0;i<20;i++){const t=i/20*Math.PI*2,r=.12,u=h*.6+Math.cos(t)*r,v=Math.sin(t)*r;pts[i]=pt(u,v)}loop(pts,C.i)}
+   ring(0,th,0,.15,'y',20,C.i);if(p.fa<89)for(const s of[-1,1])sg([s*l,0,-w/2-.25],[s*l,0,w/2+.25],C.g)}},
+ 'Trusses':{t:'Build a truss bridge',c:[['tp','Panels',3,10,6],['th','Height',4,16,9]],b:p=>{const n=p.tp,h=p.th/10,L=3,w=.8;for(const z of[-w/2,w/2]){for(let i=0;i<n;i++){const x0=-L/2+i*L/n,x1=x0+L/n;sg([x0,0,z],[x1,0,z]);if(i>0&&i<n)sg([x0,h,z],[x1<L/2-1e-6?x1:x1,h,z],i===n-1?C.i:C.i);sg([x0,0,z],[x0,h,z],C.g);sg(i<n/2?[x0,h,z]:[x0,0,z],i<n/2?[x1,0,z]:[x1,h,z],C.g)}sg([L/2,0,z],[L/2,h,z],C.g)}
+   for(let i=0;i<=n;i++){const x=-L/2+i*L/n;sg([x,0,-w/2],[x,0,w/2],C.g);sg([x,h,-w/2],[x,h,w/2],C.g)}arw([0,-.9,0],[0,-.05,0])}},
+ 'Stress':{t:'Pull a rod',c:[['sd','Thickness',2,12,6],['sl','Pull',0,100,50]],b:p=>{const r=p.sd/40,f=p.sl/100;cyl(-1.4,1.4,r,C.s);arw([-1.45,0,0],[-1.45-.3-f*.8,0,0]);arw([1.45,0,0],[1.45+.3+f*.8,0,0])}},
+ 'Materials':{t:'Stretch a test bar',c:[['ms','Stretch',0,100,30]],b:p=>{const e=p.ms/100,L=1+e*.5;for(const s of[-1,1]){box(s*L,-.3,-.08,s*(L+.6),.3,.08,C.t)}const neck=e>.7?(e-.7)*2.2:0;const pts=[],pts2=[];for(let i=0;i<=24;i++){const x=-L+i/24*2*L,u=x/L,wd=.14*(1-neck*Math.exp(-u*u*12));pts.push([x,wd,0]);pts2.push([x,-wd,0])}loop(pts,C.t,1);loop(pts2,C.t,1);for(const q of[pts,pts2])for(let i=0;i<=24;i+=4)sg(q[i],[q[i][0],q[i][1],.08],C.t);sg([-L,.14,0],[-L,.14,.08],C.t);arw([-L-.7,0,0],[-L-1.2,0,0]);arw([L+.7,0,0],[L+1.2,0,0])}},
+ 'Bending':{t:'Load an I-beam',c:[['bd','Depth',4,14,8],['bp','Load',0,100,50]],b:p=>{const H=p.bd/20,Bw=.4,tf=.06,tw=.04,L=3,def=p.bp/100*.9*(8/p.bd)**2;
+   const prof=[[-Bw/2,-H/2],[Bw/2,-H/2],[Bw/2,-H/2+tf],[tw/2,-H/2+tf],[tw/2,H/2-tf],[Bw/2,H/2-tf],[Bw/2,H/2],[-Bw/2,H/2],[-Bw/2,H/2-tf],[-tw/2,H/2-tf],[-tw/2,-H/2+tf],[-Bw/2,-H/2+tf]];
+   const N=12;let prev=null;for(let i=0;i<=N;i++){const x=i/N,yy=-def*x*x*(3-x)/2,P=prof.map(q=>[-L/2+x*L,q[1]+yy,q[0]]);if(i===0||i===N)loop(P,C.i);if(prev)for(const k of[0,1,6,7])sg(prev[k],P[k],C.i);prev=P}
+   box(-L/2-.15,-1,-.5,-L/2,1,.5,C.g);arw([L/2,-def+H/2+.9,0],[L/2,-def+H/2+.05,0])}},
+ 'Shafts':{t:'Turn a stepped shaft',c:[['ss','Step size',10,40,25]],b:(p,T)=>{const a=T*.8,st=p.ss/100;const seg=[[-1.6,-.6,.18],[-.6,.6,.18+st],[.6,1.6,.18]];for(const[x0,x1,r]of seg){const A=ring(x0,0,0,r,'x',28,C.i,a),B=ring(x1,0,0,r,'x',28,C.i,a);for(let i=0;i<28;i+=4)sg(A[i],B[i])}
+   const r=.18+st;sg([-.3,r*Math.cos(a),r*Math.sin(a)],[.3,r*Math.cos(a),r*Math.sin(a)],C.g);const tp=[1.9,.55,0];sg([1.75,.35,0],tp,C.m)}},
+ 'Bolts':{t:'Size a bolt',c:[['bl','Length',8,30,18],['bdm','Diameter',4,12,8]],b:p=>{const L=p.bl/10,r=p.bdm/60;const hex=[];for(let i=0;i<6;i++){const t=i/6*Math.PI*2;hex.push([Math.cos(t)*r*1.8,Math.sin(t)*r*1.8])}ext(hex,0,r*1.3,C.i,1,(x,y,z)=>[x,L/2+z,y]);cyl(-L/2,L/2,r,C.i,24,'y');
+   const h=[];for(let i=0;i<=L*30;i++){const t=i/30*Math.PI*2*4;h.push([Math.cos(t)*r*1.05,-L/2+i/(L*30)*L*.7,Math.sin(t)*r*1.05])}loop(h,C.g,1);arw([0,L/2+r*1.3+.8,0],[0,L/2+r*1.3+.1,0])}},
+ 'Welds':{t:'Weld a T-joint',c:[['ws','Weld size',2,12,6]],b:p=>{const s=p.ws/30;box(-1.2,-.06,-.8,1.2,0,.8,C.i);box(-.06,0,-.8,.06,1.2,.8,C.g);for(const sx of[-1,1]){sg([sx*.06,s,-.8],[sx*(.06+s),0,-.8],C.s);sg([sx*.06,s,.8],[sx*(.06+s),0,.8],C.s);sg([sx*.06,s,-.8],[sx*.06,s,.8],C.s);sg([sx*(.06+s),0,-.8],[sx*(.06+s),0,.8],C.s)}}},
+ 'Springs':{t:'Wind a spring',c:[['kc','Coils',3,14,8],['kq','Squish',0,90,30]],b:p=>{const n=p.kc,Hh=2.2*(1-p.kq/100*.8),r=.5;const pts=[];for(let i=0;i<=n*24;i++){const t=i/24*Math.PI*2;pts.push([Math.cos(t)*r,-1+i/(n*24)*Hh,Math.sin(t)*r])}loop(pts,C.i,1);ring(0,-1,0,.7,'y',30,C.g);ring(0,-1+Hh,0,.7,'y',30,C.g);arw([0,-1+Hh+.9,0],[0,-1+Hh+.05,0])}},
+ 'Bearings':{t:'Spin a bearing',c:[['bb','Balls',5,14,8]],b:(p,T)=>{ring(0,0,0,1,'z',48,C.g);ring(0,0,0,.9,'z',48,C.g);ring(0,0,.25,1,'z',48,C.g);ring(0,0,.25,.9,'z',48,C.g);ring(0,0,0,.45,'z',40,C.i);ring(0,0,0,.55,'z',40,C.i);ring(0,0,.25,.45,'z',40,C.i);ring(0,0,.25,.55,'z',40,C.i);
+   const n=p.bb;for(let i=0;i<n;i++){const t=T*.6+i/n*Math.PI*2;const cx=Math.cos(t)*.725,cy=Math.sin(t)*.725;ring(cx,cy,.125,.15,'z',16,C.i);ring(cx,cy,.125,.15,'x',16,C.i)}}},
+ 'Gears':{t:'Mesh two gears',c:[['g1n','Small gear',8,20,12],['g2n','Big gear',14,40,26]],b:(p,T)=>{const n1=p.g1n,n2=p.g2n,m=.11,r1=n1*m/2,r2=n2*m/2,o=(r1+r2)/2;ext(gearP(r1,n1,T),0,.3,C.i,4,(x,y,z)=>[x-o-(r1-r2)/2+(r1-r2)/2,y,z]);ext(gearP(r2,n2,-T*n1/n2+Math.PI/n2),0,.3,C.g,4,(x,y,z)=>[x-o+r1+r2,y,z]);
+   ring(-o,0,.15,r1*.25,'z',16,C.i)}},
+ 'Belts and brakes':{t:'Run a belt',c:[['br','Pulley ratio',10,40,20],['bc','Center distance',15,35,25]],b:(p,T)=>{const r1=.35,r2=.35*p.br/10,d=p.bc/10;ring(-d/2,0,0,r1,'z',30,C.i,T);ring(-d/2,0,.2,r1,'z',30,C.i,T);ring(d/2,0,0,r2,'z',40,C.g,-T*r1/r2);ring(d/2,0,.2,r2,'z',40,C.g);
+   const a=Math.asin((r2-r1)/d);for(const s of[1,-1])sg([-d/2-r1*Math.sin(a)*1,s*r1*Math.cos(a),.1],[d/2-r2*Math.sin(a),s*r2*Math.cos(a),.1],C.m)}},
+ 'Power transmission':{t:'Build a gear train',c:[['p1','Stage 1 ratio',10,50,30],['p2','Stage 2 ratio',10,50,30]],b:(p,T)=>{const g1=p.p1/10,g2=p.p2/10,m=.09,a=10,b=Math.round(a*g1),c=10,d=Math.round(c*g2);const r=n=>n*m/2;
+   const xa=-1.5,xb=xa+r(a)+r(b);ext(gearP(r(a),a,T),0,.2,C.i,4,(x,y,z)=>[x+xa,y,z]);ext(gearP(r(b),b,-T/g1),0,.2,C.g,4,(x,y,z)=>[x+xb,y,z]);ext(gearP(r(c),c,-T/g1),.25,.45,C.g,4,(x,y,z)=>[x+xb,y,z]);
+   const xd=xb+r(c)+r(d);ext(gearP(r(d),d,T/g1/g2),.25,.45,C.i,4,(x,y,z)=>[x+xd,y,z]);sg([xb,0,-.2],[xb,0,.7],C.i)}},
+ 'Motors':{t:'Spin a brushless motor',c:[['mp','Magnet pairs',2,7,4]],b:(p,T)=>{const n=p.mp*2;ring(0,0,0,1,'z',60,C.g);ring(0,0,.4,1,'z',60,C.g);for(let i=0;i<12;i++){const t=i/12*Math.PI*2;sg([Math.cos(t)*1,Math.sin(t),0],[Math.cos(t)*.62,Math.sin(t)*.62,0],C.g);sg([Math.cos(t)*.62,Math.sin(t)*.62,0],[Math.cos(t)*.62,Math.sin(t)*.62,.4],C.g)}
+   for(let i=0;i<n;i++){const t0=T+i/n*Math.PI*2,t1=t0+Math.PI*2/n*.8;const q=[[Math.cos(t0)*.5,Math.sin(t0)*.5],[Math.cos(t1)*.5,Math.sin(t1)*.5],[Math.cos(t1)*.35,Math.sin(t1)*.35],[Math.cos(t0)*.35,Math.sin(t0)*.35]];ext(q,0,.4,i%2?C.f:C.d,2)}}},
+ 'Fluids':{t:'Squeeze a pipe',c:[['ft','Throat',20,100,50]],b:(p,T)=>{const rt=.45*p.ft/100;const rr=x=>.45-(.45-rt)*Math.exp(-x*x*3);for(let i=0;i<=16;i++){const x=-1.6+i/16*3.2;ring(x,0,0,rr(x),'x',24,C.i)}for(let k=0;k<24;k+=6){const pts=[];for(let i=0;i<=32;i++){const x=-1.6+i/32*3.2,t=k/24*Math.PI*2;pts.push([x,Math.cos(t)*rr(x),Math.sin(t)*rr(x)])}loop(pts,C.i,1)}
+   for(let j=0;j<3;j++){const x=((T*.5/(rt+.1)*.3+j/3)%1)*3.2-1.6;arw([x-.2,0,0],[x+.1,0,0],C.m)}}},
+ 'Thermodynamics':{t:'Push a piston',c:[['tv','Volume',20,100,70]],b:p=>{const h=2*p.tv/100;cyl(-1,1.2,.6,C.g,32,'y',8);ring(0,-1+h,0,.58,'y',32,C.i);ring(0,-1+h+.2,0,.58,'y',32,C.i);for(let i=0;i<32;i+=8){const t=i/32*Math.PI*2;sg([Math.cos(t)*.58,-1+h,Math.sin(t)*.58],[Math.cos(t)*.58,-.8+h,Math.sin(t)*.58],C.i)}sg([0,-.8+h,0],[0,1.6,0],C.i);arw([0,2.2,0],[0,1.65,0])}},
+ 'Circuits':{t:'Wire a loop',c:[['cr','Resistance',1,10,4]],b:(p,T)=>{box(-1.5,-.3,-.2,-1.1,.3,.2,C.i);const z=[];for(let i=0;i<=12;i++)z.push([.6+i/12*.8,(i%2?.12:-.12)*p.cr/5,0]);loop(z,C.g,1);loop([[-1.3,.3,0],[-1.3,.8,0],[1.6,.8,0],[1.6,0,0],[1.4,0,0]],C.i,1);loop([[.6,0,0],[.2,0,0],[.2,-.8,0],[-1.3,-.8,0],[-1.3,-.3,0]],C.i,1);
+   const L=2*2.9+1.6;for(let j=0;j<5;j++){const u=((T*.4/p.cr*4+j/5)%1);const P=u<.25?[-1.3,-.8+u*4*1.6,0]:u<.5?[-1.3+(u-.25)*4*2.9,.8,0]:u<.75?[1.6,.8-(u-.5)*4*1.6,0]:[1.6-(u-.75)*4*2.9,-.8,0];ring(...P,.05,'z',8,C.m)}}},
+ 'Forces':{t:'Push a crate',c:[['fp','Push',0,100,40]],b:p=>{box(-.5,0,-.5,.5,1,.5,C.i);box(-2,-.05,-1,2,0,1,C.g);arw([0,.5,0],[0,-.8,0]);arw([0,0,0],[0,.9,0],C.f);if(p.fp>0)arw([-1.6-p.fp/100,.5,0],[-.55,.5,0])}},
+ 'Dynamics':{t:'Launch a ball',c:[['la','Angle',10,80,45],['lv','Speed',20,100,70]],b:(p,T)=>{const a=p.la*Math.PI/180,v=p.lv/25,g=1;const tf=2*v*Math.sin(a)/g;const pts=[];for(let i=0;i<=40;i++){const t=i/40*tf;pts.push([-2+v*Math.cos(a)*t,v*Math.sin(a)*t-g*t*t/2,0])}loop(pts,C.m,1);box(-2.5,-.05,-.6,2.6,0,.6,C.g);const t=(T*.5%1)*tf;ring(-2+v*Math.cos(a)*t,v*Math.sin(a)*t-g*t*t/2,0,.1,'z',12,C.i);arw([-2,0,0],[-2+Math.cos(a)*.8,Math.sin(a)*.8,0],C.m)}},
+ 'CAD programs':{t:'Sketch, then extrude',c:[['ce','Extrude',0,100,60],['cr2','Corner',0,30,12]],b:p=>{const r=p.cr2/100,w=1.2,h=.8,pts=[];const cs=[[w-r,h-r,0],[-w+r,h-r,1],[-w+r,-h+r,2],[w-r,-h+r,3]];for(const[cx,cy,q]of cs)for(let i=0;i<=6;i++){const t=(q+i/6)*Math.PI/2;pts.push([cx+Math.cos(t)*r,cy+Math.sin(t)*r])}
+   ext(pts,0,p.ce/100*1.2,C.i,7,(x,y,z)=>[x,z,y]);const hole=[];for(let i=0;i<20;i++){const t=i/20*Math.PI*2;hole.push([Math.cos(t)*.25,Math.sin(t)*.25])}ext(hole,0,p.ce/100*1.2,C.g,5,(x,y,z)=>[x,z,y])}},
+ 'DFM':{t:'Fit a pin in a hole',c:[['dg','Clearance',-10,30,8]],b:p=>{const rh=.4,rp=rh-p.dg/400;cyl(-.2,.2,.9,C.g,32,'y',8);cyl(-.2,.2,rh,C.g,32,'y',8);cyl(-1,1,rp,p.dg<0?'#ff3fa4':p.dg<4?'#e8b10c':'#00b4d8',24,'y',6)}},
+ 'State space':{t:'Swing a pendulum',c:[['pa','Start angle',5,170,60]],b:(p,T)=>{const a0=p.pa*Math.PI/180,a=a0*Math.cos(T*1.6);const L=1.6,x=Math.sin(a)*L,y=1-Math.cos(a)*L;box(-.6,1,-.2,.6,1.08,.2,C.g);sg([0,1,0],[x,y,0],C.i);ring(x,y,0,.15,'z',16,C.i);ring(x,y,0,.15,'x',16,C.i)}},
+ 'Fatigue':{t:'Bend a paperclip',c:[['fb','Bend',0,100,50]],b:(p,T)=>{const a=p.fb/100*1.4*Math.sin(T*2);const pts=[];for(let i=0;i<=30;i++){const s=i/30*2.4-1.2;const k=s>0?a:0;pts.push(s>0?[Math.sin(k)*s*0+s*Math.cos(k),s*Math.sin(k),0]:[s,0,0])}loop(pts,C.i,1);ring(0,0,0,.08,'x',12,Math.abs(a)>1?'#ff3fa4':C.s)}},
+ 'Failure':{t:'Pick a safety factor',c:[['sf2','Safety factor',5,40,20]],b:p=>{const n=p.sf2/10,lw=.08*n;box(-.6,0,-.6,.6,.08,.6,C.i);for(const[x,z]of[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]])box(x-lw/2,-1,z-lw/2,x+lw/2,0,z+lw/2,n<1?'#ff3fa4':n<1.5?'#e8b10c':'#00b4d8');box(-.6,.08,-.6,.6,1.1,.6,C.g);arw([0,2,0],[0,1.15,0])}},
+};
+const view={},tm={};
+for(const sec in M){const art=[...document.querySelectorAll('article')].find(a=>a.dataset.sec===sec);if(!art)continue;const mdl=M[sec];const anchor=art.querySelector('.uline')||art.querySelector('h2');
+ const el=document.createElement('div');el.className='make notranslate';el.setAttribute('translate','no');
+ el.innerHTML=`<div class="mk-t">Make one: ${mdl.t}</div><canvas height="260" aria-label="${mdl.t}, a 3D wireframe you can drag to rotate"></canvas><div class="ctl">${mdl.c.map(([id,l,a,b,v])=>`<label>${l} <input type="range" data-k="${id}" min="${a}" max="${b}" value="${v}"></label>`).join('')}</div><div class="cap">Drag to spin it.</div>`;
+ anchor.after(el);const cv=el.querySelector('canvas'),st={yaw:.6,pitch:.42,drag:0,t:0,cv,mdl,el,auto:true};view[sec]=st;
+ let px,py;cv.addEventListener('pointerdown',e=>{st.drag=1;st.auto=false;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!st.drag)return;st.yaw+=(e.clientX-px)*.01;st.pitch=Math.max(-1.3,Math.min(1.3,st.pitch+(e.clientY-py)*.01));px=e.clientX;py=e.clientY;draw3(st)});
+ cv.addEventListener('pointerup',()=>st.drag=0);el.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>draw3(st)));}
+function draw3(st){const{cv,mdl,el}=st;const dpr=Math.min(devicePixelRatio||1,2.5),w=cv.clientWidth,h=260;if(cv.width!==Math.round(w*dpr)){cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+'px'}const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+ const p={};el.querySelectorAll('input').forEach(i=>p[i.dataset.k]=+i.value);S=[];mdl.b(p,st.t);
+ const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch),sc=Math.min(w,h*1.4)/5.2,D=7;
+ const pr=v=>{let x=v[0]*cy-v[2]*sy,z=v[0]*sy+v[2]*cy,y=v[1];const y2=y*cp-z*sp,z2=y*sp+z*cp;const k=D/(D+z2);return[w/2+x*sc*k,h/2-y2*sc*k]};
+ g.lineCap='round';g.lineWidth=1.3;for(const[a,b,c]of S){const A=pr(a),B=pr(b);g.strokeStyle=c;g.beginPath();g.moveTo(...A);g.lineTo(...B);g.stroke()}}
+const vis3=new Set();const io4=new IntersectionObserver(es=>es.forEach(e=>{const s=Object.values(view).find(v=>v.el===e.target);if(!s)return;if(e.isIntersecting){vis3.add(s);draw3(s)}else vis3.delete(s)}));Object.values(view).forEach(v=>{io4.observe(v.el);});
+let l3=performance.now();const tick=n=>{const dt=Math.min(.05,(n-l3)/1000);l3=n;for(const s of vis3){s.t+=dt;if(s.auto&&!RM)s.yaw+=dt*.25;draw3(s)}requestAnimationFrame(tick)};requestAnimationFrame(tick);
+let w3=innerWidth;addEventListener('resize',()=>{if(innerWidth===w3)return;w3=innerWidth;Object.values(view).forEach(draw3)});
+}
+
 </script>
 </body>
 </html>
