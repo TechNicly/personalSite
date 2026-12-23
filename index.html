@@ -182,6 +182,8 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <li>Mat Sci 104</li>
 <li>MAE 105A and 133A, thermodynamics with Professor Ravnesh Amar</li>
 <li>Relativity and electromagnetism</li>
+<li>ECE 100, circuits, with Professor Aydin Babakhani</li>
+<li>P20, programming, with a professor who taught me to code</li>
 </ul>
 <ul class="unc">
 <li>MAE 101 · Statics and Strength of Materials</li>
@@ -434,15 +436,24 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
+<article id="circuits" data-sec="Circuits"><div class="cite">Learned in<br><b>ECE 100 with Professor Aydin Babakhani</b></div><div class="num">20</div><h2>Circuits</h2>
+<div class="uline unc notranslate" translate="no"><b>Units</b>V (volts) · A (amps) · Ω (ohms) · W (watts)</div>
+<p>Circuits are important, and I'm still bad at them. So this is the chapter where I need the most help. If you know circuits, highlight anything here and fix it.</p>
+<div class="unc"><p>Think of water in pipes. Voltage is the pressure pushing it. Current is how much flows. Resistance is how narrow the pipe is. They're tied together by one rule: V = I × R.</p>
+<p>Power is voltage times current: P = V × I. That's the number that decides whether a wire gets warm, a motor spins, or a battery dies by lunch.</p></div>
+<div class="todo">Nicolas and the community: series and parallel, capacitors, a wireframe circuit sim.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+</article>
+
 <div class="part" id="making"><span>Part II</span><h2>Making</h2><p>Only here if you want it. The theory above stands on its own; this is where it meets a workbench. Pick an edition at the top and it adapts to you: prototyping, hardware, code, or Mom.</p></div>
-<article id="c15" data-sec="CAD programs"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">20</div><h2>CAD programs</h2>
+<article id="c15" data-sec="CAD programs"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">21</div><h2>CAD programs</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>whatever the problem uses: check them all</div>
 <p class="unc">CAD is where a machine exists before it exists. You draw the parts, put them together into assemblies, and test them on screen before cutting any metal.</p>
 <div class="todo">Nicolas: SolidWorks is my main kit. Compare it with Onshape, Fusion, FreeCAD and the rest: what each is good at, what it costs, and where AI fits in.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="motors" data-sec="Motors"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">21</div><h2>Motors: brushed and brushless</h2>
+<article id="motors" data-sec="Motors"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">22</div><h2>Motors: brushed and brushless</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>V · A · W · rpm · N·m · Kv (rpm per volt)</div>
 <div class="unc"><p>A motor turns electricity into turning [[Forces|force]]. Every electric motor works the same way underneath: a magnet and a coil push on each other, and something keeps switching the current so they never settle.</p>
 <p><b>Brushed motors</b> do the switching with carbon brushes rubbing on a spinning copper ring. Two wires, connect a battery, it spins. Cheap and simple, but the brushes wear out and spark.</p>
@@ -450,6 +461,15 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <p><b>Kv</b> is how many rpm a brushless motor spins per volt with no load. High Kv is fast and weak; low Kv is slow and strong. Want both? Add [[Gears]].</p></div>
 <div class="ed-note unc" data-for="cs"><span class="who">For computer engineers</span>The controller is the interesting part: firmware reads where the rotor is and times the switching. Bad timing and the motor stutters or cooks.</div><div class="ed-note unc" data-for="hw"><span class="who">For hardware engineers</span>Pick the ESC for the current, not the voltage. Peak amps at stall are what blow the MOSFETs.</div><div class="ed-note unc" data-for="rd"><span class="who">For prototyping and R&amp;D</span>Buy the motor off the shelf, measure it on a cheap test stand, and only then design around it. Datasheets are optimistic.</div><div class="ed-note unc" data-for="mat"><span class="who">For materials scientists</span>Brushless motors live or die by their magnets. Neodymium magnets lose strength when they get hot, so heat is the real limit on power.</div><div class="ed-note unc" data-for="mom"><span class="who">For Mom</span>The thing in your blender and the thing in a drone are cousins. One is just fancier and doesn't make that burning smell.</div>
 <div class="todo">Nicolas: picking a motor, what you learned from battlebots, and a wireframe sim.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+</article>
+
+<article id="software" data-sec="Software"><div class="cite">Learned in<br><b>P20 · professor: Nicolas adds</b></div><div class="num">23</div><h2>Software engineering</h2>
+<div class="uline unc notranslate" translate="no"><b>Units</b>none, but test everything like it has them</div>
+<p>An Iranian professor taught my P20 class at UCLA and helped me learn to code. Now I do almost everything in Python with AI.</p>
+<div class="unc"><p>Code is just instructions a computer follows exactly. Most of it is four ideas: values you store, decisions (if this, do that), loops (do it again), and functions (name a chunk so you can reuse it).</p>
+<p>For engineers, the rule is the same as everywhere else in this book: an AI can write the code fast, but you still have to check it. Run it on a case where you already know the answer before you trust it on one where you don't.</p></div>
+<div class="todo">Nicolas: Python for engineers, version control, how you work with AI, and your professor's name.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
