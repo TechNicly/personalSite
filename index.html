@@ -39,8 +39,10 @@ h3{font-size:18px;font-weight:800;margin:1.6rem 0 .6rem}
 .toc a{display:block;padding:.45rem 0;text-decoration:none;border-bottom:1px solid var(--line)}
 .toc a:hover,.toc a:focus-visible{color:var(--hot)}
 article{border-top:2px solid var(--ink);padding-top:1.4rem;margin-top:3.5rem}
-article{position:relative}@media(max-width:760px){.cite{position:static;max-width:none;text-align:left;margin-bottom:.4rem}}
-.test{border:2px solid var(--ink);padding:1rem;margin:1.4rem 0}.test h4{font:800 16px Archivo,system-ui,sans-serif;margin:0 0 .5rem}.test summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.test ol{padding-left:1.2rem}
+article{position:relative}.test{border:2px solid var(--ink);padding:1rem;margin:1.4rem 0}.test h4{font:800 16px Archivo,system-ui,sans-serif;margin:0 0 .5rem}.test summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.test ol{padding-left:1.2rem}
+.part{margin-top:4rem;border-top:6px solid var(--ink);padding-top:1rem}.part span{font-size:13px;font-weight:700}.part h2{font-size:clamp(30px,5vw,46px)}.part p{color:var(--soft);font-size:14px}
+a.wl{text-decoration:none;border-bottom:1.5px dotted currentColor}.back{font-size:12px;color:var(--soft);margin-top:.6rem}.back a{margin-right:.6rem}
+.verdict{font-weight:800;padding:.35rem .7rem;display:inline-block;color:#fff}
 .uline{font-size:13px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.45rem 0;margin:0 0 1rem}.uline b{margin-right:.5rem}
 .cite{position:absolute;top:1.4rem;right:0;font-size:11px;color:var(--soft);text-align:right;max-width:48%;line-height:1.35}.cite b{color:var(--ink)}
 article .num{font-size:13px;color:var(--hot);font-weight:700}
@@ -97,6 +99,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 .kit li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
 .kit li span:last-child{color:var(--soft);text-align:right}
 @media(max-width:760px){.book .in,.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){article .cite{position:static;max-width:none;text-align:left;margin-bottom:.4rem}}
 </style>
 </head>
 <body>
@@ -149,7 +152,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <section class="band" style="padding-top:0"><div class="in">
   <div class="key" aria-label="Color key"><b>Color key</b>
     <span class="k-force"><i></i>Force</span><span class="k-dist"><i></i>Distance &amp; size</span><span class="k-stress"><i></i>Stress</span><span class="k-motion"><i></i>Motion &amp; speed</span><span class="k-mat"><i></i>Material &amp; stiffness</span>
-    <span style="color:var(--ink)"><i></i>Part</span><span style="color:var(--part2)"><i></i>Second part / assembly</span><span style="color:var(--part2)"><i class="d"></i>Ground, or before it moved</span><span class="k-code"><i></i>Code</span><span style="color:#e5484d"><i class="d"></i>Unconfirmed: drafted with AI, Nicolas still checking</span>
+    <span style="color:var(--ink)"><i></i>Part</span><span style="color:var(--part2)"><i></i>Second part / assembly</span><span style="color:var(--part2)"><i class="d"></i>Ground, or before it moved</span><span class="k-code"><i></i>Code</span><span style="color:#ff3fa4"><i></i>Test: fail</span><span style="color:#c99600"><i></i>Test: holds, outside the target</span><span style="color:#00b4d8"><i></i>Test: pass</span><span style="color:#e5484d"><i class="d"></i>Unconfirmed: drafted with AI, Nicolas still checking</span>
   </div>
 </div></section>
 
@@ -220,12 +223,25 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c2" data-sec="Stress"><div class="cite unc">Learned in<br><b>MAE 101 · Statics and Strength of Materials</b></div><div class="num">3</div><h2>Stress: force spread out</h2>
+<article id="truss" data-sec="Trusses"><div class="cite unc">Learned in<br><b>MAE 101 · Statics and Strength of Materials</b></div><div class="num">3</div><h2>Statics: trusses</h2>
+<div class="uline unc notranslate" translate="no"><b>Units</b>N · kN · m</div>
+<p>Start with the simplest models: the triangle patterns bridges are made of.</p>
+<div class="unc"><p>A truss is straight bars pinned together into triangles. A triangle is the only shape that can't be squashed without bending a bar, so a truss stays rigid with very little material. Every bar is either being pulled (tension) or squeezed (compression). Nothing bends. That's what makes trusses easy to solve: at every joint, the [[Forces|forces]] have to cancel.</p>
+<p>Three classic patterns: the <b>Warren</b> (zig-zag triangles), the <b>Pratt</b> (diagonals that slope toward the middle, in tension), and the <b>Howe</b> (diagonals that slope away, in compression).</p></div>
+<div class="sim notranslate" translate="no"><canvas id="s-truss" height="230" aria-label="A truss bridge with a load"></canvas>
+<div class="ctl"><label>Type <select id="tt" style="font:14px 'Roboto Mono',monospace;min-height:40px"><option value="w">Warren</option><option value="p">Pratt</option><option value="h">Howe</option></select></label><label>Load <input type="range" id="tl" min="0" max="100" value="50"></label><span class="read" id="truss-read"></span></div>
+<div class="cap">Black bars are being squeezed. Gray bars are being pulled. Thicker means more force.</div></div>
+<div class="todo">Nicolas: method of joints with no trig, and your TrussGen story.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+</article>
+
+<article id="c2" data-sec="Stress"><div class="cite unc">Learned in<br><b>MAE 101 · Statics and Strength of Materials</b></div><div class="num">4</div><h2>Stress: force spread out</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>N (newton) · lbf · N·m for a moment</div>
+<p style="font-size:clamp(18px,2.4vw,22px);font-weight:700">Things break because the cross section fails.</p>
 <p style="font-size:clamp(18px,2.4vw,22px);font-weight:700">The Force is within you.</p>
 <p>When I got to college, I hadn't taken physics. I honestly thought forces didn't exist. There's no "force" out there, right? Then I found out you can make things levitate with magnets. What? Then I learned magnetic forces steer particles around a particle accelerator, pushing them to within a hair of the speed of light. That's crazy. Forces are real. You just can't see them.</p>
 <p class="unc">Stress is force divided by the area carrying it. Stand on snow in boots and you sink; stand on it in snowshoes and you don’t. Same weight, more area, less stress.</p>
-<p class="unc">Materials don’t fail because of force. They fail because of stress. That’s why a thin wire snaps under a load a thick rod shrugs off.</p>
+<p class="unc">[[Materials]] don’t fail because of force. They fail because of stress. That’s why a thin wire snaps under a load a thick rod shrugs off.</p>
 <div class="sim notranslate" translate="no"><canvas id="s-stress" height="220" aria-label="A rod under load, colored by stress"></canvas>
 <div class="ctl"><label>Load <input type="range" id="sf" min="1" max="100" value="40"></label><label>Thickness <input type="range" id="sa" min="2" max="30" value="12"></label><span class="read" id="stress-read"></span></div>
 <div class="cap">Halve the thickness of a round rod and its area drops to a quarter, so its stress goes up four times.</div></div>
@@ -233,11 +249,15 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <p>There are a lot of different kinds of forces.</p>
 <div class="unc"><p>The everyday ones: gravity, the push of a surface holding you up, friction, tension in a rope, compression in a column, a spring pushing back, air and water drag, pressure, and magnets.</p>
 <p>Underneath, physics only has four: gravity, electromagnetism, and two that only matter inside atoms. Almost every force you'll touch as an engineer, from friction to a bolt's grip, is electromagnetism between atoms.</p></div>
+<h3>Stress in one dimension</h3>
+<p>You can break stress down into one dimension.</p>
+<div class="unc"><p>In real life, a chunk of material inside a part gets pushed and pulled from every direction at once, plus twisted sideways. Full 3D stress has six numbers at every point: three pushes or pulls, one along each axis, and three sideways shears.</p>
+<p>But pull a rod straight along its length, and only one of those numbers matters: the pull along the rod. Everything else is zero. That's 1D stress, σ = F/A, and it's the version this chapter uses. A huge amount of real engineering is a 3D problem that turns out to be 1D if you look at it the right way, the same trick as [[Units|unitless numbers]].</p></div>
 <div class="todo">Nicolas: units, and why MPa and psi both exist.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="dyn" data-sec="Dynamics"><div class="cite unc">Learned in<br><b>MAE 102 · Dynamics of Particles and Rigid Bodies</b></div><div class="num">4</div><h2>Motion: kinematics and dynamics</h2>
+<article id="dyn" data-sec="Dynamics"><div class="cite unc">Learned in<br><b>MAE 102 · Dynamics of Particles and Rigid Bodies</b></div><div class="num">5</div><h2>Motion: kinematics and dynamics</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>m · m/s · m/s² · rad/s</div>
 <p class="unc"><b>Kinematics</b> describes motion: where something is, how fast it's <span>moving</span>, and how fast that speed is changing. <b>Dynamics</b> asks why: which <span>forces</span> made it move.</p>
 <p class="unc">Speed is distance per second. Acceleration is how much the speed changes each second. Drop anything, a bolt or a bowling ball, and without air in the way it speeds up by 9.81 m/s every second.</p>
@@ -263,49 +283,61 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c3" data-sec="Materials"><div class="cite unc">Learned in<br><b>MAE 101 · Statics and Strength of Materials</b></div><div class="num">5</div><h2>Materials: why steel bends and glass breaks</h2>
+<article id="c3" data-sec="Materials"><div class="cite unc">Learned in<br><b>MAE 101 · Statics and Strength of Materials</b></div><div class="num">6</div><h2>Materials: why steel bends and glass breaks</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>MPa = N/mm² · psi · ksi</div>
 <p class="unc">Pull on any material and it stretches a little, then springs back. Pull harder and some materials stay stretched, bending for good. Pull harder still and they break. Steel bends a lot before it breaks, which is a warning. Glass doesn’t bend at all first. It gives you no warning.</p>
 <div class="todo">Nicolas: stiffness vs strength, and a picture of the stretch-vs-pull curve.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c4" data-sec="Bending"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">6</div><h2>Bending and how far things sag</h2>
+<article id="c4" data-sec="Bending"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">7</div><h2>Bending and how far things sag</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>MPa for strength · GPa for stiffness</div>
 <p class="unc">A shelf, a diving board and an airplane wing are all beams. Push on the end of one and it sags. How much it sags depends on the load, the material, and especially the length: make a diving board twice as long and its tip sags eight times as far under the same person.</p>
 <div class="ed-note unc" data-for="cs"><span class="who">For computer engineers</span>Stress is a load spread over capacity, like requests over servers. Halve the capacity and every unit works twice as hard.</div><div class="ed-note unc" data-for="hw"><span class="who">For hardware engineers</span>Solder joints and PCB vias fail from stress too, mostly from heat cycling: the board and the chip expand by different amounts every time it warms up.</div><div class="ed-note unc" data-for="rd"><span class="who">For R&amp;D researchers</span>Every strength number you look up is an average from someone else's test. If your part matters, test your own material.</div><div class="ed-note unc" data-for="mat"><span class="who">For materials scientists</span>Yield strength depends on grain size, heat treatment and temperature. The handbook number is a starting point, not a property of "steel."</div><div class="ed-note unc" data-for="mom"><span class="who">For Mom</span>It's why your heels sink into the lawn and your sneakers don't. Same you, smaller area.</div>
 <div class="sim notranslate" translate="no"><canvas id="s-beam" height="240" aria-label="A cantilever beam bending under a load"></canvas>
 <div class="ctl"><label>Load <input type="range" id="bp" min="0" max="100" value="40"></label><label>Length <input type="range" id="bl" min="40" max="100" value="70"></label><label>Depth <input type="range" id="bh" min="4" max="20" value="8"></label><span class="read" id="beam-read"></span></div>
 <div class="cap">Sag grows with length × length × length. Make the beam twice as deep and it sags 8 times less.</div></div>
+<h3>What's an I-beam?</h3>
+<div class="unc"><p>Bend a beam and the top gets squeezed while the bottom gets stretched. The middle barely does anything. So engineers move the material to the top and bottom, where it works hardest, and keep just a thin web in the middle to hold them apart. Cut it in half and it looks like the letter I. Same weight, many times stiffer.</p></div>
+<div class="test unc notranslate" translate="no"><h4>Test yourself: design an I-beam</h4>
+<p>A 2 m steel beam sticks out from a wall and has to hold 20 kN (about 2 tonnes) at its tip. The steel yields at 250 MPa. Aim for a safety factor between 2 and 4, as light as you can.</p>
+<canvas id="s-ibeam" height="220" aria-label="I-beam cross-section"></canvas>
+<div class="sim" style="border:0;padding:0;margin:.4rem 0"><div class="ctl">
+<label>Depth <input type="range" id="ih" min="80" max="400" value="200"></label>
+<label>Flange width <input type="range" id="ib" min="40" max="250" value="100"></label>
+<label>Flange thickness <input type="range" id="itf" min="4" max="30" value="10"></label>
+<label>Web thickness <input type="range" id="itw" min="3" max="20" value="6"></label></div></div>
+<p id="ibeam-read" style="margin:.4rem 0 0"></p>
+<p style="font-size:12px;color:var(--soft)"><span style="color:#ff3fa4;font-weight:700">Pink</span>: it breaks. <span style="color:#c99600;font-weight:700">Yellow</span>: it holds, but the safety factor is outside 2 to 4. <span style="color:#00b4d8;font-weight:700">Cyan</span>: it passes.</p></div>
 <div class="todo">Nicolas: why I-beams are shaped like I’s.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c5" data-sec="Failure"><div class="cite unc">Learned in<br><b>MAE 101 · Statics and Strength of Materials</b></div><div class="num">7</div><h2>Failure and the safety factor</h2>
+<article id="c5" data-sec="Failure"><div class="cite unc">Learned in<br><b>MAE 101 · Statics and Strength of Materials</b></div><div class="num">8</div><h2>Failure and the safety factor</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>N · mm · GPa · mm⁴</div>
 <p class="unc">Engineers never design right up to the breaking point. They divide the material’s strength by a safety factor, usually somewhere between 1.5 and 4, and design to that. The factor covers everything you didn’t know: bad material, a surprise load, a calculation mistake, an AI that got the units wrong.</p>
 <div class="todo">Nicolas: how to choose a safety factor.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c6" data-sec="Fatigue"><div class="cite unc">Learned in<br><b>MAE 156A · Advanced Strength of Materials</b></div><div class="num">8</div><h2>Fatigue: why paperclips snap</h2>
+<article id="c6" data-sec="Fatigue"><div class="cite unc">Learned in<br><b>MAE 156A · Advanced Strength of Materials</b></div><div class="num">9</div><h2>Fatigue: why paperclips snap</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>MPa · safety factor has no units</div>
 <p class="unc">Bend a paperclip once and it’s fine. Bend it back and forth twenty times and it snaps, even though no single bend was too much. That’s fatigue, and it breaks more real machines than anything else. Shafts, springs, bolts and wings all live through millions of small loads.</p>
 <div class="todo">Nicolas: cycles, endurance limit, why sharp corners kill parts.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c7" data-sec="Shafts"><div class="cite unc">Learned in<br><b>MAE 156A · Advanced Strength of Materials</b></div><div class="num">9</div><h2>Shafts and keys</h2>
+<article id="c7" data-sec="Shafts"><div class="cite unc">Learned in<br><b>MAE 156A · Advanced Strength of Materials</b></div><div class="num">10</div><h2>Shafts and keys</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>MPa · cycles</div><div class="todo">Nicolas: twisting, keys, and why shafts break at their shoulders.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
-<article id="c8" data-sec="Bolts"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">10</div><h2>Bolts and screws</h2>
+<article id="c8" data-sec="Bolts"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">11</div><h2>Bolts and screws</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>N·m torque · rpm · kW</div><div class="todo">Nicolas: preload, why tight bolts last longer, thread strength.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
-<article id="c9" data-sec="Welds"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">11</div><h2>Welds and joints</h2>
+<article id="c9" data-sec="Welds"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">12</div><h2>Welds and joints</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>N preload · N·m tightening torque · mm thread</div><div class="todo">Nicolas: fillet welds, glue, rivets.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c10" data-sec="Springs"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">12</div><h2>Springs</h2>
+<article id="c10" data-sec="Springs"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">13</div><h2>Springs</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>mm weld size · MPa</div>
 <p class="unc">A spring is a part designed to bend on purpose. Push it twice as hard and it squishes twice as far, up to a point. That straight-line behavior is why springs are everywhere: they turn a force into a distance you can predict.</p>
 <div class="sim notranslate" translate="no"><canvas id="s-spring" height="240" aria-label="A coil spring compressing"></canvas>
@@ -315,11 +347,11 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c11" data-sec="Bearings"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">13</div><h2>Bearings</h2>
+<article id="c11" data-sec="Bearings"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">14</div><h2>Bearings</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>N/mm stiffness · mm</div><div class="todo">Nicolas: balls, rollers, plain bushings, and why bearings have lifetimes.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c12" data-sec="Gears"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">14</div><h2>Gears</h2>
+<article id="c12" data-sec="Gears"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">15</div><h2>Gears</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>N load · rpm · hours of life</div>
 <p class="unc">Two gears trade speed for force. A small gear driving a big one turns it slower but harder. Count the teeth: a 10-tooth gear driving a 30-tooth gear makes it turn three times slower and three times stronger.</p>
 <div class="sim notranslate" translate="no"><canvas id="s-gears" height="260" aria-label="Two meshing gears"></canvas>
@@ -329,21 +361,14 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c13" data-sec="Belts and brakes"><div class="cite unc">Learned in<br><b>MAE 162A · Intro to Mechanisms and Mechanical Systems</b></div><div class="num">15</div><h2>Belts, chains, clutches and brakes</h2>
+<article id="c13" data-sec="Belts and brakes"><div class="cite unc">Learned in<br><b>MAE 162A · Intro to Mechanisms and Mechanical Systems</b></div><div class="num">16</div><h2>Belts, chains, clutches and brakes</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>teeth · mm module · N·m · rpm</div><div class="todo">Nicolas: friction, grip, and why brakes get hot.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c14" data-sec="Checking the machine"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">16</div><h2>Checking the machine’s work</h2>
+<article id="c14" data-sec="Checking the machine"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">17</div><h2>Checking the machine’s work</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>N tension · m/s · kW · °C</div>
 <p class="unc">An AI is a calculator that talks. It never gets tired and it never gets suspicious. You have to be the suspicious one. Before you trust any number, ask three questions: Is it the right size? Are the units right? Would I bet my own hand on it?</p>
 <div class="todo">Nicolas: order-of-magnitude checks, unit checks, and stories of numbers that were wrong.</div>
-<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
-</article>
-
-<article id="c15" data-sec="CAD programs"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">17</div><h2>CAD programs</h2>
-<div class="uline unc notranslate" translate="no"><b>Units</b>whatever the problem uses: check them all</div>
-<p class="unc">CAD is where a machine exists before it exists. You draw the parts, put them together into assemblies, and test them on screen before cutting any metal.</p>
-<div class="todo">Nicolas: SolidWorks is my main kit. Compare it with Onshape, Fusion, FreeCAD and the rest: what each is good at, what it costs, and where AI fits in.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -367,6 +392,25 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <p><b>Where else it shows up:</b> particle accelerators, nuclear power, and electron microscopes, where electrons move fast enough that their mass has to be corrected for.</p></div>
 <p><b>The speed limit.</b> Accelerators push particles to within a hair of the speed of light, but never all the way. That's the one part that makes science fiction science fiction. We can't reach it, not yet, and maybe not ever. <span class="unc" style="display:inline">Relativity says nothing with mass ever can: the closer you get, the more energy each extra bit of speed costs, with no limit.</span></p>
 <div class="todo">Nicolas: your take, and anything from the class worth keeping.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+</article>
+
+<div class="part" id="making"><span>Part II</span><h2>Making</h2><p>Only here if you want it. The theory above stands on its own; this is where it meets a workbench. Pick an edition at the top and it adapts to you: prototyping, hardware, code, or Mom.</p></div>
+<article id="c15" data-sec="CAD programs"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">20</div><h2>CAD programs</h2>
+<div class="uline unc notranslate" translate="no"><b>Units</b>whatever the problem uses: check them all</div>
+<p class="unc">CAD is where a machine exists before it exists. You draw the parts, put them together into assemblies, and test them on screen before cutting any metal.</p>
+<div class="todo">Nicolas: SolidWorks is my main kit. Compare it with Onshape, Fusion, FreeCAD and the rest: what each is good at, what it costs, and where AI fits in.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+</article>
+
+<article id="motors" data-sec="Motors"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">21</div><h2>Motors: brushed and brushless</h2>
+<div class="uline unc notranslate" translate="no"><b>Units</b>V · A · W · rpm · N·m · Kv (rpm per volt)</div>
+<div class="unc"><p>A motor turns electricity into turning [[Forces|force]]. Every electric motor works the same way underneath: a magnet and a coil push on each other, and something keeps switching the current so they never settle.</p>
+<p><b>Brushed motors</b> do the switching with carbon brushes rubbing on a spinning copper ring. Two wires, connect a battery, it spins. Cheap and simple, but the brushes wear out and spark.</p>
+<p><b>Brushless motors</b> flip it around: the magnets spin and the coils sit still. A small controller (an ESC) switches the current electronically. Three wires, more efficient, longer life, and far more power for their size. That's why drones and combat robots use them.</p>
+<p><b>Kv</b> is how many rpm a brushless motor spins per volt with no load. High Kv is fast and weak; low Kv is slow and strong. Want both? Add [[Gears]].</p></div>
+<div class="ed-note unc" data-for="cs"><span class="who">For computer engineers</span>The controller is the interesting part: firmware reads where the rotor is and times the switching. Bad timing and the motor stutters or cooks.</div><div class="ed-note unc" data-for="hw"><span class="who">For hardware engineers</span>Pick the ESC for the current, not the voltage. Peak amps at stall are what blow the MOSFETs.</div><div class="ed-note unc" data-for="rd"><span class="who">For prototyping and R&amp;D</span>Buy the motor off the shelf, measure it on a cheap test stand, and only then design around it. Datasheets are optimistic.</div><div class="ed-note unc" data-for="mat"><span class="who">For materials scientists</span>Brushless motors live or die by their magnets. Neodymium magnets lose strength when they get hot, so heat is the real limit on power.</div><div class="ed-note unc" data-for="mom"><span class="who">For Mom</span>The thing in your blender and the thing in a drone are cousins. One is just fancier and doesn't make that burning smell.</div>
+<div class="todo">Nicolas: picking a motor, what you learned from battlebots, and a wireframe sim.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -504,6 +548,13 @@ document.getElementById('cf').addEventListener('submit',async e=>{e.preventDefau
  try{const r=await fetch('/api/suggest',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
   if(r.ok){m.textContent='Sent. It’s on the roadmap now.';['ct','cw','cd'].forEach(i=>document.getElementById(i).value='');setTimeout(()=>{cd.close();loadRM()},1200)}else m.textContent=j.error||'That didn’t go through. Try again?'}
  catch(err){m.textContent='That didn’t go through. Check your connection.'}b.disabled=false});
+/* [[wikilinks]] and backlinks */
+{const arts=[...document.querySelectorAll('article')],by={};arts.forEach(a=>{by[(a.dataset.sec||'').toLowerCase()]=a;by[a.querySelector('h2').textContent.toLowerCase()]=a});const back={};
+for(const a of arts){const tw=document.createTreeWalker(a,NodeFilter.SHOW_TEXT);const ns=[];while(tw.nextNode())if(tw.currentNode.nodeValue.includes('[['))ns.push(tw.currentNode);
+ for(const n of ns){const f=document.createDocumentFragment();let rest=n.nodeValue,m;const re=/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/;
+  while((m=re.exec(rest))){f.append(rest.slice(0,m.index));const t=by[m[1].toLowerCase()];const el=document.createElement(t?'a':'span');el.textContent=m[2]||m[1];if(t){el.href='#'+t.id;el.className='wl';(back[t.id]=back[t.id]||new Set).add(a)}f.append(el);rest=rest.slice(m.index+m[0].length)}
+  f.append(rest);n.replaceWith(f)}}
+for(const id in back){const t=document.getElementById(id),d=document.createElement('div');d.className='back';d.textContent='Linked from: ';[...back[id]].forEach(a=>{if(a===t)return;const l=document.createElement('a');l.href='#'+a.id;l.textContent=a.querySelector('h2').textContent;d.append(l)});if(d.children.length)t.append(d)}}
 /* key words take their color */
 {const R=[['force',/\b(forces?|pushe?s?|pull(s|ing)?|loads?|weights?|preload)\b/gi],['dist',/\b(distances?|lengths?|long|area|thickness|thick|depth|deep|sags?|sagging|squish(es)?|size)\b/gi],['stress',/\b(stress(es)?|MPa|psi|fatigue)\b/gi],['motion',/\b(speed|turns?|turning|spins?|rotat\w*|slower|faster|moving|motion)\b/gi],['mat',/\b(materials?|stiff(ness|er)?|strength|steel|glass|stretch(es|ed)?)\b/gi]];
  for(const p of document.querySelectorAll('article p')){if(p.closest('.todo'))continue;const tw=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
@@ -604,18 +655,37 @@ const sims={
    g.strokeStyle=P2;g.lineWidth=1.6;g.strokeRect(cx-r-12,top-14,2*r+24,12);arrow(g,cx,top-30-Fo*.35,cx,top-17,F,2.2);
    g.strokeStyle=SOFT;g.setLineDash([4,4]);g.beginPath();g.moveTo(cx+r+18,bot-free);g.lineTo(cx+r+44,bot-free);g.stroke();g.setLineDash([]);if(free-L>4)dim(g,cx+r+36,bot-free,cx+r+36,top,'');
    document.getElementById('spring-read').textContent=L<=minL?'Coils touching: it’s solid now':`Squish: ${(free-L).toFixed(0)} units`},
+ truss(o){const{g,w,h}=o;g.clearRect(0,0,w,h);const T=document.getElementById('tt').value,P=v('tl');const n=6,x0=w*.08,x1=w*.92,yb=h*.72,yt=h*.3,dx=(x1-x0)/n;
+   const B=i=>[x0+i*dx,yb],U=i=>[x0+i*dx,yt],M=i=>[x0+(i+.5)*dx,yt];const bars=[];
+   for(let i=0;i<n;i++)bars.push([B(i),B(i+1),.5,'t']);
+   if(T==='w'){for(let i=0;i<n;i++){bars.push([B(i),M(i),1,'c']);bars.push([M(i),B(i+1),1,'t'])}for(let i=0;i<n-1;i++)bars.push([M(i),M(i+1),1.2,'c'])}
+   else{for(let i=1;i<n;i++)bars.push([B(i),U(i),.6,T==='p'?'c':'t']);for(let i=1;i<n-1;i++)bars.push([U(i),U(i+1),1.2,'c']);bars.push([B(0),U(1),1.3,'c']);bars.push([U(n-1),B(n),1.3,'c']);
+     for(let i=1;i<n-1;i++){const left=i<n/2;const d=T==='p'?(left?[U(i),B(i+1)]:[B(i),U(i+1)]):(left?[B(i),U(i+1)]:[U(i),B(i+1)]);bars.push([d[0],d[1],.8,T==='p'?'t':'c'])}}
+   for(const[a,b,k,ty]of bars){const m=Math.abs(.5-Math.abs(((a[0]+b[0])/2-x0)/(x1-x0)-.5))*2;g.strokeStyle=ty==='c'?INK:P2;g.lineWidth=1+P/100*3.5*k*(.5+m*.5);g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
+   g.strokeStyle=P2;g.lineWidth=1.2;for(const x of[x0,x1]){g.beginPath();g.moveTo(x,yb);g.lineTo(x-10,yb+16);g.lineTo(x+10,yb+16);g.closePath();g.stroke()}ground(g,x0-30,yb+16,x1+30,yb+16);
+   const cx=x0+n/2*dx;arrow(g,cx,yb+20+P*.5,cx,yb+4,F,2.2);
+   document.getElementById('truss-read').textContent=`${P} kN at the middle`},
+ ibeam(o){const{g,w,h}=o;g.clearRect(0,0,w,h);const H=v('ih'),Bw=v('ib'),tf=v('itf'),tw=Math.min(v('itw'),Bw);
+   const I=(Bw*H**3-(Bw-tw)*(H-2*tf)**3)/12,M=20000*2000,sig=M*(H/2)/I,SF=250/sig,area=2*Bw*tf+(H-2*tf)*tw,kg=area*2000*7.85e-6;
+   const col=SF<1?'#ff3fa4':(SF<2||SF>4)?'#e8b10c':'#00b4d8';const sc=Math.min((h-20)/400,(w-20)/260),cx=w/2,cy=h/2;
+   const r=(x,y,ww,hh)=>{g.strokeRect(cx+x*sc,cy+y*sc,ww*sc,hh*sc)};g.strokeStyle=col;g.lineWidth=2;
+   g.beginPath();const pts=[[-Bw/2,-H/2],[Bw/2,-H/2],[Bw/2,-H/2+tf],[tw/2,-H/2+tf],[tw/2,H/2-tf],[Bw/2,H/2-tf],[Bw/2,H/2],[-Bw/2,H/2],[-Bw/2,H/2-tf],[-tw/2,H/2-tf],[-tw/2,-H/2+tf],[-Bw/2,-H/2+tf]];
+   pts.forEach((p,i)=>i?g.lineTo(cx+p[0]*sc,cy+p[1]*sc):g.moveTo(cx+p[0]*sc,cy+p[1]*sc));g.closePath();g.stroke();
+   dim(g,cx+Bw/2*sc+16,cy-H/2*sc,cx+Bw/2*sc+16,cy+H/2*sc,H+' mm');
+   const verdict=SF<1?'It breaks.':SF<2?'It holds, but the safety factor is too low.':SF>4?'It holds, but it’s heavier than it needs to be.':'Pass.';
+   document.getElementById('ibeam-read').innerHTML=`<span class="verdict" style="background:${col}">${verdict}</span> Stress ${Math.round(sig)} MPa · safety factor ${SF.toFixed(2)} · ${kg.toFixed(0)} kg of steel`},
  gears(o,t){const{g,w,h}=o;g.clearRect(0,0,w,h);const n1=v('g1'),n2=v('g2');const m=Math.min(w/((n1+n2)*1.3),h/(n2*1.25));const r1=n1*m/2,r2=n2*m/2;const cy=h/2,c1=w/2-(r1+r2)/2,c2=c1+r1+r2;
    gear(g,c1,cy,r1,n1,t,INK);gear(g,c2,cy,r2,n2,-t*n1/n2+Math.PI/n2,P2);spin(g,c1,cy,r1*1.3,1,t);spin(g,c2,cy,r2*1.18,-1,t*n1/n2);
    document.getElementById('gear-read').textContent=`${(n2/n1).toFixed(2)}× slower, ${(n2/n1).toFixed(2)}× more turning force`}
 };
-const map={hero:'hero','s-lever':'lever','s-stress':'stress','s-beam':'beam','s-spring':'spring','s-gears':'gears'};
+const map={hero:'hero','s-lever':'lever','s-stress':'stress','s-beam':'beam','s-spring':'spring','s-gears':'gears','s-truss':'truss','s-ibeam':'ibeam'};
 const live={};for(const id in map){live[id]=cv(id)}
 const anim=new Set(['hero','s-gears']);let vis=new Set();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target.id):vis.delete(e.target.id)));
 for(const id in map)io.observe(live[id].c);
 const draw=(id,t)=>sims[map[id]](live[id],t||0);
 for(const id in map)draw(id,0);
-document.querySelectorAll('.sim input').forEach(i=>i.addEventListener('input',()=>{const id=i.closest('.sim').querySelector('canvas').id;draw(id,T)}));
+document.querySelectorAll('.sim input,.sim select').forEach(i=>i.addEventListener('input',()=>{const c=i.closest('.sim').querySelector('canvas')||i.closest('.test').querySelector('canvas');draw(c.id,T)}));
 let T=0,last=performance.now();const loop=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;T+=dt;for(const id of anim)if(vis.has(id))draw(id,T);requestAnimationFrame(loop)};
 if(!reduce)requestAnimationFrame(loop);
 let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth===w0)return;w0=innerWidth;for(const id in map){live[id]=cv(id);draw(id,T)}});
