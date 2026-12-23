@@ -127,10 +127,21 @@ th{font-size:11px;color:var(--soft);font-weight:700}
   <p class="meta">Simulated. In the real version this is a live view of the server the ledger runs on, so anyone can watch every change as it happens.</p></div>
   <aside><div class="note" id="notepad"></div></aside>
 </div></section>
-<section class="view" id="v-code"><div class="card"><h2>The code</h2>
-<p>PiCoin? is open source under the MIT License. Take it, fork it, break it, make it better. Everything that runs this page is right here, and the repo is on GitHub: <a href="https://github.com/TechNicly/personalSite/tree/main/picoin" target="_blank" rel="noopener">github.com/TechNicly/personalSite</a>.</p>
-<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0"><button class="up" type="button" id="copycode">Copy the code</button><a class="up" style="display:inline-flex;align-items:center;text-decoration:none" href="https://github.com/TechNicly" target="_blank" rel="noopener">github.com/TechNicly</a></div>
-<pre id="src" style="background:#0d0f14;color:#cfe3d4;padding:14px;overflow:auto;max-height:70vh;font-size:12px;white-space:pre">Loading…</pre></div></section>
+<section class="view" id="v-code"><div class="card">
+<h2>The code</h2>
+<p>PiCoin? is open source under the MIT License. There are two parts, and both are below in full:</p>
+<ol><li><b>The server</b>, <code>picoin.py</code>: one Python file, standard library only. It holds the ledger, mints the pool, runs the payout math and the SUS meter. It's what will run on the Linux box. Run <code>python3 picoin.py demo</code> to see the rules work on a small network, or <code>python3 picoin.py serve</code> to start it.</li>
+<li><b>This page</b>, <code>index.html</code>: the prototype you're using. Right now it runs the same rules inside your browser, so you can try everything before the server goes live.</li></ol>
+<p>Repo: <a href="https://github.com/TechNicly/personalSite/tree/main/picoin" target="_blank" rel="noopener">github.com/TechNicly/personalSite/picoin</a></p>
+<h3 style="margin-top:1.2rem">The parts that matter</h3>
+<p><b>1. The supply curve.</b> <code>monthly_pool(month)</code> returns 10,000 coins in year one, then halves every 12 months. Add up every month forever and it never passes 240,000. That's the whole inflation policy, in one line.</p>
+<p><b>2. Payouts.</b> <code>payouts()</code> adds up each person's upvotes, takes the square root, and shares the pool by those weights. 100 upvotes earns 10 shares, not 100. The root is taken per person, so spreading votes across fake accounts gains nothing. Nobody gets more than 20% of a month, tags split a post's reward after the math, and whatever's left over after the caps simply isn't minted.</p>
+<p><b>3. The ledger.</b> <code>Ledger</code> stores every event in SQLite, and every row carries the SHA-256 hash of the row before it, like a blockchain on one machine. <code>verify()</code> recomputes the whole chain. Change one old number, even on the server, and verification fails. Anyone can call <code>/ledger</code> and check.</p>
+<p><b>4. The SUS meter.</b> <code>sus_scores()</code> gives everyone a 0–100 score with reasons: missing capture data, images too smooth to come from a real camera sensor, the same picture under two names (a 64-bit perceptual fingerprint), posts in sync with another account, clockwork posting, closed upvote loops and copycat voting from a correlation of who boosts whom, tag loops, flags and phone checks. At 60, payouts are held until someone looks.</p>
+<p><b>5. Image checks.</b> <code>image_features()</code> shrinks a photo to 8×8 for its fingerprint and measures pixel-to-pixel noise on a 96×64 copy. Real sensors are noisy; generated or re-rendered images tend not to be. It's a cheap first filter, not the final word.</p>
+<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0 .4rem"><button class="up" type="button" data-src="py" aria-pressed="true">picoin.py</button><button class="up" type="button" data-src="html" aria-pressed="false">index.html</button><button class="up" type="button" id="copycode">Copy</button></div>
+<pre id="src" style="background:#0d0f14;color:#cfe3d4;padding:14px;overflow:auto;max-height:75vh;font-size:12px;white-space:pre">Loading…</pre>
+<p class="meta">MIT License · <a href="/picoin/LICENSE.txt">LICENSE</a> · <a href="https://github.com/TechNicly" target="_blank" rel="noopener">github.com/TechNicly</a></p></div></section>
 </main>
 
 <footer class="wrap meta" style="border-top:1px solid var(--line);padding-block:16px">PiCoin? is a prototype by Nicolas Camacho. It doesn't fully trust itself either. <a href="/">The Engineering Book</a></footer>
@@ -202,7 +213,7 @@ function payouts(){const SS=susScores();const flagged=new Set(Object.keys(SS).fi
  const pay={};for(const k in w){pay[k]=Math.min(P*w[k]/W,P*CAP)}
  // tagged split: share of a person's reward attributable to a post goes partly to the tagged person
  const fin={...pay};for(const k in pay){for(const[p,v]of(per[k]||[])){if(p.tag&&V[k]){const amt=pay[k]*v/V[k]*p.tag.share;fin[k]-=amt;fin[p.tag.who]=(fin[p.tag.who]||0)+amt}}}
- const held={};for(const k of flagged)held[k]=V[k]||0;return{P,V,fin,held,m}}
+ for(const k in fin)fin[k]=Math.min(fin[k],P*CAP);const held={};for(const k of flagged)held[k]=V[k]||0;return{P,V,fin,held,m}}
 // render
 const capBadge=c=>c?.grade==='full'?'<span class="badge b-ok">Verified capture</span>':c?.grade==='partial'?'<span class="badge b-part">Partial capture data</span>':'<span class="badge b-no">No capture data</span>';
 function render(){const{P,V,fin,held,m}=payouts();const SS=susScores();const flagged=new Set(Object.keys(SS).filter(k=>SS[k].score>=HOLD));
@@ -262,7 +273,11 @@ $('#psend').addEventListener('click',()=>{const t=ty.value,text=$('#ptext').valu
 // payout snapshot to ledger once per visit
 analyze().then(()=>{render();scr();const pr=payouts();const stamp=new Date().toDateString();if(load('pi-snap','')!==stamp){for(const k in pr.fin)if(pr.fin[k]>0)log('month-to-date payout',k,pr.fin[k]);save('pi-snap',stamp);commit()}});
 
-fetch(location.pathname).then(r=>r.text()).then(t=>{$('#src').textContent=t;$('#copycode').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(t);ev.target.textContent='Copied'}catch(e){ev.target.textContent='Select the code below'}})}).catch(()=>{$('#src').textContent='Open the GitHub link above to see the code.'});
+const SRC={py:'/picoin/server/picoin.py',html:'/picoin/index.html'},cache={};let cur='py';
+const loadSrc=k=>{cur=k;document.querySelectorAll('[data-src]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===k));if(cache[k]){$('#src').textContent=cache[k];return}$('#src').textContent='Loading…';fetch(SRC[k]).then(r=>r.text()).then(t=>{cache[k]=t;if(cur===k)$('#src').textContent=t}).catch(()=>{$('#src').textContent='Open the GitHub link above to see this file.'})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b)loadSrc(b.dataset.src)});
+$('#copycode').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(cache[cur]||'');ev.target.textContent='Copied'}catch(e){ev.target.textContent='Select the code below'}setTimeout(()=>ev.target.textContent='Copy',1500)});
+loadSrc('py');
 show(location.hash.slice(1)||'feed');
 setInterval(()=>pushLine(`[${new Date().toLocaleTimeString()}] heartbeat · ledger ${S.ledger.length} entries · pool π ${pool(monthIdx()).toLocaleString()}`),6000);
 }
