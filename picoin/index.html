@@ -16,7 +16,7 @@ a{color:inherit}
 button,input,textarea,select{font:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+.tw{color:var(--muted,#666)}</style>
 </head>
 <body>
 
@@ -114,9 +114,9 @@ th{font-size:11px;color:var(--soft);font-weight:700}
   <div class="card"><h2>This month's split</h2><p class="meta">Square root of each person's upvotes, shared out of the pool, capped per person. Flagged accounts are held, not paid.</p><div class="scroll"><table id="split"></table></div></div>
 </section>
 
-<section class="view" id="v-ledger"><div class="card"><h2>The ledger</h2><p class="meta">Every coin, where it came from and where it went. Public, in order, nothing hidden.</p><div class="scroll"><table id="ledger"></table></div></div></section>
+<section class="view" id="v-ledger"><div class="card"><h2>The ledger</h2><p class="meta">Every coin, where it came from and where it went. Public, in order, nothing hidden.</p><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0"><button class="go" type="button" id="verify">Verify the ledger</button><button class="up" type="button" id="tamper">Try tampering</button></div><p class="meta" id="vres" role="status" aria-live="polite"></p><div class="scroll"><table id="ledger"></table></div></div></section>
 
-<section class="view" id="v-sus"><div class="card"><h2>SUS</h2><p class="meta">Everyone is on the SUS page, ranked by their SUS meter, with the reasons. The meter reads the math, not opinions: how random each photo is (real camera sensors leave noise; fakes and AI images are often too smooth), duplicate pictures across accounts, posts that arrive in batches or on a clockwork schedule, and a correlation matrix of who upvotes, tags and shares with whom. At 60 or above, payouts are held until it's checked. Flagged isn't guilty, and anyone can appeal.</p><label style="display:flex;gap:.5rem;align-items:center;font-size:13px;margin:.6rem 0"><input type="checkbox" id="pretend"> Pretend I'm SUS (try the Turnstile check)</label><div id="suslist"></div></div></section>
+<section class="view" id="v-sus"><div class="card"><h2>SUS</h2><p class="meta">Everyone is on the SUS page, ranked by their SUS meter, with the reasons. The meter reads the math, not opinions: how random each photo is (real camera sensors leave noise; fakes and AI images are often too smooth), duplicate pictures across accounts, posts that arrive in batches or on a clockwork schedule, and a correlation matrix of who upvotes, tags and shares with whom. At 60 or above, payouts are held until it's checked. Flagged isn't guilty, and anyone can appeal.</p><p class="meta"><b>Trust</b> is separate from SUS. It starts with a few founding members who are known to be real, and flows to whoever they upvote, and on from there. Low trust never holds anyone; it only means your votes count for less until trusted people upvote your posts. New accounts also earn their full say over 90 days.</p><label style="display:flex;gap:.5rem;align-items:center;font-size:13px;margin:.6rem 0"><input type="checkbox" id="pretend"> Pretend I'm SUS (try the Turnstile check)</label><div id="suslist"></div></div></section>
 
 <style>
 .screen{background:#0d0f14;color:#cfe3d4;font:13px/1.5 "Roboto Mono",monospace;padding:14px;min-height:220px;border:1.5px solid var(--ink);white-space:pre-wrap;overflow:auto;max-height:360px}
@@ -173,7 +173,7 @@ const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){$('#pm
 function art(seed,hue,grain=0){const c=document.createElement('canvas');c.width=640;c.height=400;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,640,400);g.strokeStyle=`hsl(${hue},60%,40%)`;g.lineWidth=1.2;let r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
   for(let i=0;i<60;i++){g.beginPath();const y=40+i*5.5;for(let x=0;x<=640;x+=8){const h=Math.sin(x/90+seed)*30*Math.sin(i/9)+rnd()*4;x?g.lineTo(x,y+h):g.moveTo(x,y+h)}g.stroke()}if(grain){const d=g.getImageData(0,0,640,400);for(let i=0;i<d.data.length;i+=4){const n=(rnd()-.5)*grain;d.data[i]+=n;d.data[i+1]+=n;d.data[i+2]+=n}g.putImageData(d,0,0)}return c.toDataURL('image/jpeg',.8)}
 let S=load('pi-state2',null);
-if(!S){S={me:'you',people:{you:{phone:'this device'},ada:{phone:'Pixel 8'},marco:{phone:'iPhone 15'},lena:{phone:'iPhone 13'},bot_771:{phone:'none'},bot_772:{phone:'none'}},
+if(!S){S={me:'you',people:{you:{phone:'this device',joined:Date.now()-30*864e5},ada:{phone:'Pixel 8',joined:Date.now()-400*864e5},marco:{phone:'iPhone 15',joined:Date.now()-300*864e5},lena:{phone:'iPhone 13',joined:Date.now()-350*864e5},bot_771:{phone:'none',joined:Date.now()-2*864e5},bot_772:{phone:'none',joined:Date.now()-2*864e5}},
  posts:[
   {id:1,type:'photo',by:'ada',text:'Sunrise over the 405, no filter.',img:art(3,210,46),cap:{grade:'full',time:'Dec 21, 2026 6:58 AM',device:'Google Pixel 8',place:'Los Angeles area'},votes:['marco','lena','you'],tag:null,t:Date.now()-8e7},
   {id:2,type:'debate',by:'marco',text:'Brushless motors are always worth it for small robots.',side:{by:'lena',text:'Brushed is cheaper, simpler, and fine for most beginner builds.'},votes:['ada'],sideVotes:['you','ada'],t:Date.now()-5e7},
@@ -183,6 +183,9 @@ if(!S){S={me:'you',people:{you:{phone:'this device'},ada:{phone:'Pixel 8'},marco
  flags:[],cleared:[],curve:'halve-12',cvotes:{ada:'halve-24',marco:'halve-12',lena:'halve-24'},
  ledger:[],nextId:6};save('pi-state2',S)}
 if(!S.curve){S.curve='halve-12';S.cvotes={}}
+// founding members: known to be real people. Trust starts with them and flows along upvotes.
+const FOUNDERS=['ada','lena','marco'];
+{const ages={you:30,ada:400,marco:300,lena:350,bot_771:2,bot_772:2};for(const k in S.people)if(!S.people[k].joined)S.people[k].joined=Date.now()-(ages[k]??0)*864e5;}
 const commit=()=>{save('pi-state2',S);analyze().then(render)};
 
 // ---- SUS engine: everyone gets a meter, with reasons ----
@@ -222,18 +225,32 @@ function susScores(){const ppl=Object.keys(S.people),out={};
   if(!why.length)why.push('nothing unusual so far');out[k]={score:Math.min(100,Math.round(score)),why}}
  return out}
 
-function weights(SS){const w={};for(const k in S.people){const sc=SS[k]?SS[k].score:0;const n=S.posts.filter(p=>p.by===k).length;w[k]=sc>=HOLD?0:(100-sc)/100*(1+Math.log2(1+n))}return w}
+// ---- trust flow (SybilRank): trust only enters through real people's upvotes ----
+function edges(){const out={};for(const k in S.people)out[k]=[];for(const p of S.posts){p.votes.forEach(v=>out[v]&&out[v].push(p.by));(p.sideVotes||[]).forEach(v=>out[v]&&p.side&&out[v].push(p.side.by))}return out}
+function trustScores(steps=30){const out=edges(),ppl=Object.keys(S.people),seeds=FOUNDERS.filter(k=>S.people[k]);let t={};ppl.forEach(k=>t[k]=seeds.includes(k)?1:0);
+ for(let i=0;i<steps;i++){const n={};ppl.forEach(k=>n[k]=seeds.includes(k)?.15:0);for(const v of ppl){const ts=out[v].filter(k=>k in n);if(ts.length&&t[v]){const sh=.85*t[v]/ts.length;ts.forEach(k=>n[k]+=sh)}}t=n}
+ const reached=seeds.flatMap(v=>out[v].map(k=>t[k])).sort((a,b)=>a-b);const mid=reached.length?reached[Math.floor(reached.length/2)]:1;
+ const r={};ppl.forEach(k=>r[k]=mid?Math.min(1,t[k]/mid):0);return r}
+const ageDays=k=>Math.max(0,(Date.now()-(S.people[k].joined||Date.now()))/864e5);
+const ramp=k=>Math.min(1,ageDays(k)/90);
+// independent judgment: past 30% of your upvotes landing on authors nobody trusts yet, your say drops
+function independence(TR){const out=edges(),f={};for(const k in S.people){const a=out[k];if(!a.length){f[k]=1;continue}const lo=a.filter(x=>(TR[x]??0)<.05).length/a.length;f[k]=Math.max(0,1-1.5*Math.max(0,lo-.3))}return f}
+// trust-weighted payouts: full share once a quarter of typical trust reaches you; the rest waits in escrow
+const authorFactor=TR=>{const f={};for(const k in TR)f[k]=Math.min(1,4*TR[k]);return f};
+function weights(SS,TR=trustScores()){const w={},IND=independence(TR);for(const k in S.people){const sc=SS[k]?SS[k].score:0;const n=S.posts.filter(p=>p.by===k).length;w[k]=sc>=HOLD?0:(100-sc)/100*(1+Math.log2(1+n))*ramp(k)*(TR[k]??0)*IND[k]}return w}
+function trustWhy(k,TR,IND){const w=[];if(FOUNDERS.includes(k))w.push('founding member: trust starts here');else if((TR[k]??0)>=.25)w.push('trusted people have upvoted their posts');else if((TR[k]??0)>0)w.push('a little trust has reached them through upvotes; more comes as trusted people upvote their posts');else w.push('no trusted person has upvoted their posts yet, so their votes don\'t count yet (they are not held)');
+ const d=ageDays(k);if(d<90)w.push(`account is ${Math.floor(d)} days old: full say at 90 days`);if(IND[k]<1)w.push('most of their upvotes go to accounts nobody trusts yet, so their say is lower');return w}
 // economy
-function payouts(){const SS=susScores();const flagged=new Set(Object.keys(SS).filter(k=>SS[k].score>=HOLD));const VW=weights(SS),wsum=a=>a.reduce((s,x)=>s+(VW[x]??1),0);const V={},per={};
+function payouts(){const SS=susScores();const TR=trustScores();const flagged=new Set(Object.keys(SS).filter(k=>SS[k].score>=HOLD));const VW=weights(SS,TR),wsum=a=>a.reduce((s,x)=>s+(VW[x]??1),0);const V={},per={};
  for(const p of S.posts){const pv=wsum(p.votes);V[p.by]=(V[p.by]||0)+pv;(per[p.by]=per[p.by]||[]).push([p,pv]);if(p.type==='debate'&&p.side){V[p.side.by]=(V[p.side.by]||0)+wsum(p.sideVotes||[])}}
  const m=monthIdx(),P=pool(m);const w={};let W=0;for(const k in V){if(flagged.has(k)||!V[k])continue;w[k]=Math.sqrt(V[k]);W+=w[k]}
  const pay={};for(const k in w){pay[k]=Math.min(P*w[k]/W,P*CAP)}
  // tagged split: share of a person's reward attributable to a post goes partly to the tagged person
  const fin={...pay};for(const k in pay){for(const[p,v]of(per[k]||[])){if(p.tag&&V[k]){const amt=pay[k]*v/V[k]*p.tag.share;fin[k]-=amt;fin[p.tag.who]=(fin[p.tag.who]||0)+amt}}}
- for(const k in fin)fin[k]=Math.min(fin[k],P*CAP);const held={};for(const k of flagged)held[k]=V[k]||0;return{P,V,fin,held,m}}
+ for(const k in fin)fin[k]=Math.min(fin[k],P*CAP);const AF=authorFactor(TR),esc={};for(const k in fin){const full=fin[k];fin[k]=full*(AF[k]??0);if(full-fin[k]>1e-9)esc[k]=full-fin[k]}const held={};for(const k of flagged)held[k]=V[k]||0;return{P,V,fin,held,m,esc,TR}}
 // render
 const capBadge=c=>c?.grade==='full'?'<span class="badge b-ok">Verified capture</span>':c?.grade==='partial'?'<span class="badge b-part">Partial capture data</span>':'<span class="badge b-no">No capture data</span>';
-function render(){const{P,V,fin,held,m}=payouts();const SS=susScores();const flagged=new Set(Object.keys(SS).filter(k=>SS[k].score>=HOLD));
+function render(){const{P,V,fin,held,m,esc,TR}=payouts();const IND=independence(TR);const SS=susScores();const flagged=new Set(Object.keys(SS).filter(k=>SS[k].score>=HOLD));
  $('#who').textContent=`You're posting as "${S.me}".`;
  $("#feedlist").innerHTML=[...S.posts].sort((a,b)=>b.t-a.t).map(p=>{const mine=p.votes.includes(S.me);const sus=flagged.has(p.by);
   const body=p.type==='debate'?`<p><b>${E(p.text)}</b></p><div class="debate"><div><div class="meta">${E(p.by)} argues</div><p>${E(p.text)}</p><button class="up" data-up="${p.id}" aria-pressed="${mine}">▲ ${p.votes.length}</button></div><div><div class="meta">${E(p.side.by)} argues</div><p>${E(p.side.text)}</p><button class="up" data-side="${p.id}" aria-pressed="${(p.sideVotes||[]).includes(S.me)}">▲ ${(p.sideVotes||[]).length}</button></div></div>`
@@ -246,17 +263,25 @@ function render(){const{P,V,fin,held,m}=payouts();const SS=susScores();const fla
  $('#supply').textContent=`Month ${m+1}. ${CURVES[S.curve][0]}. ${HALF()?`Total ever made approaches π ${P0*HALF()*2}.`:'No cap on total supply.'} Made in the first 8 years: π ${totalSupply.toFixed(1)}.`;
  const VW=weights(SS);const tally={};for(const k in CURVES)tally[k]=0;for(const[who,v]of Object.entries(S.cvotes||{}))tally[v]=(tally[v]||0)+(VW[who]??1);const win=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];
  $('#curvevote').innerHTML=Object.entries(CURVES).map(([k,[name]])=>`<div class="stat"><span>${k===S.curve?'<b>Now:</b> ':''}${name}</span><span><b>${tally[k].toFixed(1)}</b> <button class="up" data-cv="${k}" aria-pressed="${(S.cvotes||{})[S.me]===k}">Vote</button></span></div>`).join('')+`<p class="meta">Leading: ${CURVES[win][0]}. ${win===S.curve?'That\'s already the curve.':''}</p><button class="go" id="approve" type="button" ${win===S.curve?'disabled':''}>Approve as nic</button><p class="meta">In the real version only nic can approve. Here you can try it.</p>`;
- const ppl=Object.keys(S.people);$('#split').innerHTML='<tr><th>Person</th><th>Phone</th><th class="num">Upvotes</th><th class="num">√ upvotes</th><th class="num">Paid</th></tr>'+ppl.map(k=>`<tr><td>${E(k)}${flagged.has(k)?' <span class="badge b-sus">held</span>':''}</td><td>${E(S.people[k].phone)}</td><td class="num">${V[k]||0}</td><td class="num">${Math.sqrt(V[k]||0).toFixed(2)}</td><td class="num">π ${(fin[k]||0).toFixed(1)}</td></tr>`).join('');
+ const ppl=Object.keys(S.people);$('#split').innerHTML='<tr><th>Person</th><th>Phone</th><th class="num">Upvotes</th><th class="num">√ upvotes</th><th class="num">Paid</th><th class="num">Waiting for trust</th></tr>'+ppl.map(k=>`<tr><td>${E(k)}${flagged.has(k)?' <span class="badge b-sus">held</span>':''}</td><td>${E(S.people[k].phone)}</td><td class="num">${(V[k]||0).toFixed(2)}</td><td class="num">${Math.sqrt(V[k]||0).toFixed(2)}</td><td class="num">π ${(fin[k]||0).toFixed(1)}</td><td class="num">${esc[k]?'π '+esc[k].toFixed(1):''}</td></tr>`).join('');
  // ledger
- const rows=[...S.ledger].reverse();$('#ledger').innerHTML='<tr><th>#</th><th>When</th><th>What</th><th>Who</th><th class="num">π</th></tr>'+(rows.map(r=>`<tr><td>${r.n}</td><td>${E(new Date(r.t).toLocaleString())}</td><td>${E(r.what)}</td><td>${E(r.who)}</td><td class="num">${r.amt==null?'':r.amt.toFixed(2)}</td></tr>`).join('')||'<tr><td colspan="5">No entries yet. Post or upvote something.</td></tr>');
+ const rows=[...S.ledger].reverse();$('#ledger').innerHTML='<tr><th>#</th><th>When</th><th>What</th><th>Who</th><th class="num">π</th><th>Hash</th></tr>'+(rows.map(r=>`<tr><td>${r.n}</td><td>${E(new Date(r.t).toLocaleString())}</td><td>${E(r.what)}</td><td>${E(r.who)}</td><td class="num">${r.amt==null?'':r.amt.toFixed(2)}</td><td><code title="${E(r.h||'')}">${E((r.h||'…').slice(0,10))}</code></td></tr>`).join('')||'<tr><td colspan="5">No entries yet. Post or upvote something.</td></tr>');
  // sus
- const VWs=weights(SS);$('#suslist').innerHTML=Object.entries(SS).sort((a,b)=>b[1].score-a[1].score).map(([k,v])=>{const col=v.score>=HOLD?'var(--fail)':v.score>=30?'var(--warn)':'var(--pass)';
-  return `<div class="card"><div class="top"><b>${E(k)}${k===S.me?' (you)':''}</b><span>${v.score>=HOLD?'<span class="badge b-sus">payouts held</span>':''} SUS ${v.score}/100 · vote weight ×${(VWs[k]??0).toFixed(2)}</span></div><div style="height:10px;background:var(--line);margin:.5rem 0"><div style="height:10px;width:${v.score}%;background:${col}"></div></div><ul style="margin:.3rem 0;padding-left:1.2rem;font-size:13px">${v.why.map(w=>`<li>${E(w)}</li>`).join('')}</ul>${v.score>=HOLD&&!S.cleared.includes(k)?`<button class="flag" data-appeal="${E(k)}">Accept appeal</button>`:''}</div>`}).join('');
+ const VWs=weights(SS,TR);$('#suslist').innerHTML=Object.entries(SS).sort((a,b)=>b[1].score-a[1].score).map(([k,v])=>{const col=v.score>=HOLD?'var(--fail)':v.score>=30?'var(--warn)':'var(--pass)';
+  return `<div class="card"><div class="top"><b>${E(k)}${k===S.me?' (you)':''}</b><span>${v.score>=HOLD?'<span class="badge b-sus">payouts held</span>':''} SUS ${v.score}/100 · trust ${Math.round((TR[k]??0)*100)}% · vote weight ×${(VWs[k]??0).toFixed(2)}</span></div><div style="height:10px;background:var(--line);margin:.5rem 0"><div style="height:10px;width:${v.score}%;background:${col}"></div></div><ul style="margin:.3rem 0;padding-left:1.2rem;font-size:13px">${v.why.map(w=>`<li>${E(w)}</li>`).join('')}${trustWhy(k,TR,IND).map(w=>`<li class="tw">Trust: ${E(w)}</li>`).join('')}</ul>${v.score>=HOLD&&!S.cleared.includes(k)?`<button class="flag" data-appeal="${E(k)}">Accept appeal</button>`:''}</div>`}).join('');
  // where it lives
  $('#notepad').textContent=`HERE'S WHERE THE COIN LIVES\n\nserver: one Linux box (for now)\nledger: ${S.ledger.length} entries\npool this month: π ${P.toFixed(2)}\ncurve: ${CURVES[S.curve][0]}\npeople: ${ppl.length}\nheld (SUS): ${Object.keys(held).join(', ')||'none'}\n\nrules:\n- one person, one phone\n- √ upvotes, per person\n- cap ${CAP*100}% of the pool per person
 - community votes the curve, nic approves\n- tags split after the math\n- everything public`;
 }
-const log=(what,who,amt=null)=>{S.ledger.push({n:S.ledger.length+1,t:Date.now(),what,who,amt});};
+// ---- hash-chained ledger: each entry's SHA-256 covers the one before it, so editing any old entry breaks every hash after it ----
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const entryBody=(e,prev)=>JSON.stringify([e.n,e.t,e.what,e.who,e.amt,prev]);
+const sha=async s=>crypto.subtle?hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))):null;
+let chainP=Promise.resolve();
+const hashFrom=i=>{chainP=chainP.then(async()=>{for(let j=i;j<S.ledger.length;j++){const e=S.ledger[j],prev=j?S.ledger[j-1].h:'genesis';if(!e.h){e.prev=prev;e.h=await sha(entryBody(e,prev))}}save('pi-state2',S)});return chainP};
+const log=(what,who,amt=null)=>{S.ledger.push({n:S.ledger.length+1,t:Date.now(),what,who,amt});hashFrom(S.ledger.length-1)};
+async function verifyLedger(L=S.ledger){let prev='genesis';for(const e of L){if(e.prev!==prev)return{ok:false,at:e.n,why:'it no longer points at the entry before it'};const h=await sha(entryBody(e,prev));if(h!==e.h)return{ok:false,at:e.n,why:'its contents changed after it was written'};prev=e.h}return{ok:true,n:L.length,head:prev}}
+hashFrom(0);
 
 // ---- Turnstile: switches on when you get SUS, off once you're mostly cleared ----
 const TS_ON=30,TS_OFF=15,SITEKEY='0x4AAAAAAG9yL177hZqavo28';
@@ -303,6 +328,12 @@ function doPost(){const t=ty.value,text=$('#ptext').value.trim(),msg=$('#pmsg');
  S.posts.push(p);log('post',S.me);pushLine(`[${new Date().toLocaleTimeString()}] POST ${S.me} ${t} #${p.id}`);commit();
  ['#ptext','#popp','#pside','#ptag'].forEach(s=>$(s).value='');$('#pfile').value='';pending=null;$('#exif').textContent='Posted.';msg.textContent='Posted. It\'s in the feed.';setTimeout(()=>show('feed'),600)}
 // payout snapshot to ledger once per visit
+document.addEventListener('click',async e=>{
+ if(e.target.id==='verify'){const o=$('#vres');o.textContent='Checking every hash…';await chainP;const r=await verifyLedger();o.innerHTML=r.ok?`<b style="color:var(--pass)">Verified.</b> All ${r.n} entries chain correctly. Latest hash <code>${E((r.head||'').slice(0,16))}…</code>`:`<b style="color:var(--fail)">Tampering detected at entry #${r.at}:</b> ${E(r.why)}.`}
+ if(e.target.id==='tamper'){const o=$('#vres');await chainP;if(S.ledger.length<2){o.textContent='Post or upvote something first, so there is a history to tamper with.';return}
+  const copy=S.ledger.map(x=>({...x}));const i=Math.floor(copy.length/2);copy[i].who=copy[i].who+' (edited)';const r=await verifyLedger(copy);
+  o.innerHTML=`We secretly changed entry #${copy[i].n} in a copy ("who" → "${E(copy[i].who)}"). <b style="color:var(--fail)">Caught at entry #${r.at}:</b> ${E(r.why)}. Your real ledger wasn't touched.`}
+});
 analyze().then(()=>{render();scr();const pr=payouts();const stamp=new Date().toDateString();if(load('pi-snap','')!==stamp){for(const k in pr.fin)if(pr.fin[k]>0)log('month-to-date payout',k,pr.fin[k]);save('pi-snap',stamp);commit()}});
 
 const SRC={py:'/picoin/server/picoin.py',rt:'/picoin/server/redteam.py',html:'/picoin/index.html'},cache={};let cur='py';
