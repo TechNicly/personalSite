@@ -260,7 +260,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 {
 /* contents */
 const toc=document.getElementById('toc');
-toc.innerHTML=[...document.querySelectorAll('article')].map(a=>`<li><a href="#${a.id}">${a.querySelector('.num').textContent}. ${a.querySelector('h2').textContent}</a></li>`).join('')+'<li><a href="#work">A. Things I built</a></li><li><a href="#writing">B. The Man in the Tower</a></li><li><a href="#about">C. About the author</a></li>';
+toc.innerHTML=[...document.querySelectorAll('article')].map(a=>`<li><a href="#${a.id}">${a.id==='pre'?'':a.querySelector('.num').textContent+'. '}${a.querySelector('h2').textContent}</a></li>`).join('')+'<li><a href="#work">A. Things I built</a></li><li><a href="#writing">B. The Man in the Tower</a></li><li><a href="#about">C. About the author</a></li>';
 
 /* community edits: approved rewrites replace the quoted text */
 fetch('/api/approved').then(r=>r.ok?r.json():[]).then(list=>{
