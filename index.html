@@ -164,6 +164,14 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 
 <main class="band" style="padding-top:0"><div class="col" id="book">
 
+<section id="fordad" style="margin:3rem 0 4rem;text-align:center">
+<style>#fordad img{width:100%;max-width:640px;display:block;margin:0 auto;clip-path:inset(0 0 100% 0);transition:clip-path 3.2s ease-out}#fordad.on img{clip-path:inset(0 0 0 0)}
+#fordad svg.fd{width:min(90%,560px);display:block;margin:1.6rem auto 0;overflow:visible}#fordad svg.fd text{font:800 120px Archivo,system-ui,sans-serif;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 3s ease-in-out 2.4s,fill .8s ease 5.2s}#fordad.on svg.fd text{stroke-dashoffset:0}
+#fordad svg.fd text.b{stroke:var(--part2);transform:translate(5px,5px)}
+@media (prefers-reduced-motion:reduce){#fordad img{clip-path:none;transition:none}#fordad svg.fd text{stroke-dashoffset:0;transition:none}}</style>
+<img src="/dadwire.svg" alt="Wireframe portrait of Nicolas and his dad">
+<svg class="fd" viewBox="0 0 640 150" aria-label="For Dad"><text class="b" x="320" y="125" text-anchor="middle">For Dad</text><text x="320" y="125" text-anchor="middle">For Dad</text></svg>
+</section>
 <article id="pre" class="yap" data-sec="Preface"><div class="num">Preface</div><h2>Preface</h2>
 <p style="font-size:clamp(18px,2.4vw,22px);font-weight:700;line-height:1.5">Wanna become an engineer without becoming the disconnected rocket scientist Elton John wrote about?</p>
 <p>This book is for anyone. Anyone who's ever wondered what engineering actually is, and figured it was some abstract thing only guys in suits, or nerds in and out of college, get to know.</p>
@@ -183,7 +191,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <li>Mat Sci 104</li>
 <li>MAE 105A and 133A, thermodynamics with Professor Ravnesh Amar</li>
 <li>Relativity and electromagnetism</li>
-<li>ECE 100, circuits, with Professor Aydin Babakhani, and every recorded lecture from <span class="unc" style="display:inline">Professor Behzad Razavi</span></li>
+<li>ECE 100, circuits, with Professor Aydin Babakhani, and every recorded lecture from Professor Behzad Razavi</li>
 <li>P20, programming, with a professor who taught me to code</li>
 </ul>
 <ul class="unc">
@@ -414,7 +422,18 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c16" data-sec="Thermodynamics"><div class="cite">Learned in<br><b>MAE 105A and 133A · with Prof. Ravnesh Amar</b></div><div class="num">18</div><h2>Thermodynamics</h2>
+<article id="fluids" data-sec="Fluids"><div class="cite unc">Learned in<br><b>MAE 103 · Elementary Fluid Mechanics</b></div><div class="num">18</div><h2>Fluids</h2>
+<div class="uline unc notranslate" translate="no"><b>Units</b>Pa · kPa · m/s · m³/s · kg/m³ · Reynolds number (no units)</div>
+<div class="unc"><p>A fluid is anything that flows: water, air, oil, even the gas in a jet engine. Pressure pushes it, flow is how much moves, and narrow pipes fight back. Sound familiar? It's the same picture as [[Circuits|circuits]], which is why fluids made circuits click for me.</p>
+<p>Two ideas carry most of it. Bernoulli: where a fluid speeds up, its pressure drops. And the Reynolds number from [[Units]]: small means smooth, slow flow, big means turbulence.</p></div>
+<h3>Fluidics: circuits made of water</h3>
+<p>This is important, and nobody uses it.</p>
+<div class="unc"><p>Fluidics is logic built from flowing air or liquid instead of electricity: jets of air steered by tiny side jets act like switches, and you can build whole logic gates with no electronics at all. It doesn't care about heat, radiation or electrical noise, which is why it was tried in rockets and military hardware in the '60s before chips took over.</p></div>
+<div class="todo">Nicolas: pipes, pumps, drag, and more fluidics. It can show up throughout the book too.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+</article>
+
+<article id="c16" data-sec="Thermodynamics"><div class="cite">Learned in<br><b>MAE 105A and 133A · with Prof. Ravnesh Amar</b></div><div class="num">19</div><h2>Thermodynamics</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>mm or inches, pick one and stay there</div>
 <h3>The map</h3>
 <style>.tmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--ink);border:2px solid var(--ink);margin:1rem 0}.tmap section{background:#fff;padding:1rem}.tmap h4{font:800 17px Archivo,system-ui,sans-serif;margin:0}.tmap .lead{font-size:13px;color:var(--soft);margin:.2rem 0 .7rem}.tmap dl{margin:0}.tmap dt{font-size:12px;color:var(--soft);margin-top:.6rem}.tmap dd{margin:0;font-weight:700;font-size:14px;overflow-wrap:anywhere}</style>
@@ -426,7 +445,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c18" data-sec="Relativity"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">19</div><h2>Relativity: why an engineer should care</h2>
+<article id="c18" data-sec="Relativity"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">20</div><h2>Relativity: why an engineer should care</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>μs · m/s · J</div>
 <p class="yap">I took the class and got an A, and it still felt fake. Clocks slowing down? Mass turning into energy? It sounds out of touch with reality. It isn't. You use it every time you open a map on your phone.</p>
 <div class="unc"><p><b>GPS.</b> The satellites' clocks feel weaker gravity, so they run fast by about 45 microseconds a day. They're also moving fast, which slows them by about 7. Net: about 38 microseconds a day fast. Ignore that and your position drifts by roughly 10 km every day. So engineers set the satellite clocks to tick slightly slow before launch.</p>
@@ -437,9 +456,10 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="circuits" data-sec="Circuits"><div class="cite">Learned in<br><b>ECE 100 with Professor Aydin Babakhani</b></div><div class="num">20</div><h2>Circuits</h2>
+<article id="circuits" data-sec="Circuits"><div class="cite">Learned in<br><b>ECE 100 with Professor Aydin Babakhani</b></div><div class="num">21</div><h2>Circuits</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>V (volts) · A (amps) · Ω (ohms) · W (watts)</div>
-<p class="yap">EE 100 was probably the hardest class I ever took. I watched every single lecture from a famous UCLA professor, <span class="unc" style="display:inline">Behzad Razavi</span>, and took notes on every one. I learned it mostly from him.</p>
+<p class="yap">EE 100 was probably the hardest class I ever took. I watched every single lecture from a famous UCLA professor, Behzad Razavi, the GOAT, and took notes on every one. I learned it mostly from him.</p>
+<p class="yap">Circuits were almost like a series of pipes I couldn't put together in my mind. Then I learned fluids, and somehow it made more sense.</p>
 <p class="yap">Circuits are important, and I'm still bad at them. So this is the chapter where I need the most help. If you know circuits, highlight anything here and fix it.</p>
 <div class="unc"><p>Think of water in pipes. Voltage is the pressure pushing it. Current is how much flows. Resistance is how narrow the pipe is. They're tied together by one rule: V = I × R.</p>
 <p>Power is voltage times current: P = V × I. That's the number that decides whether a wire gets warm, a motor spins, or a battery dies by lunch.</p></div>
@@ -447,7 +467,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="statespace" data-sec="State space"><div class="cite">Learned in<br><b>MAE 107 with Professor Robert M'Closkey</b></div><div class="num">21</div><h2>State space and control</h2>
+<article id="statespace" data-sec="State space"><div class="cite">Learned in<br><b>MAE 107 with Professor Robert M'Closkey</b></div><div class="num">22</div><h2>State space and control</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>whatever each state is measured in: m, m/s, rad, V</div>
 <div class="unc"><p>Describe a machine with a short list of numbers that tells you everything about it right now: an elevator's position and speed, a pendulum's angle and spin. That list is the state. Picture each number as an axis, like x and y on a graph, and the machine is a single point moving through that space. Control is the art of steering that point where you want it.</p></div>
 <p class="yap">A friend of mine, Tyler Veness, wrote the book on this, literally: <a href="https://github.com/calcmogul/controls-engineering-in-frc" target="_blank" rel="noopener"><i>Controls Engineering in the FIRST Robotics Competition</i></a>, graduate-level control theory for high schoolers. It's free.</p>
@@ -456,14 +476,14 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 </article>
 
 <div class="part" id="making"><span>Part II</span><h2>Making</h2><p>Only here if you want it. The theory above stands on its own; this is where it meets a workbench. Pick an edition at the top and it adapts to you: prototyping, hardware, code, or Mom.</p></div>
-<article id="c15" data-sec="CAD programs"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">22</div><h2>CAD programs</h2>
+<article id="c15" data-sec="CAD programs"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">23</div><h2>CAD programs</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>whatever the problem uses: check them all</div>
 <p class="unc">CAD is where a machine exists before it exists. You draw the parts, put them together into assemblies, and test them on screen before cutting any metal.</p>
 <div class="todo">Nicolas: SolidWorks is my main kit. Compare it with Onshape, Fusion, FreeCAD and the rest: what each is good at, what it costs, and where AI fits in.</div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="motors" data-sec="Motors"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">23</div><h2>Motors: brushed and brushless</h2>
+<article id="motors" data-sec="Motors"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">24</div><h2>Motors: brushed and brushless</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>V · A · W · rpm · N·m · Kv (rpm per volt)</div>
 <div class="unc"><p>A motor turns electricity into turning [[Forces|force]]. Every electric motor works the same way underneath: a magnet and a coil push on each other, and something keeps switching the current so they never settle.</p>
 <p><b>Brushed motors</b> do the switching with carbon brushes rubbing on a spinning copper ring. Two wires, connect a battery, it spins. Cheap and simple, but the brushes wear out and spark.</p>
@@ -474,7 +494,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="software" data-sec="Software"><div class="cite">Learned in<br><b>P20 · professor: Nicolas adds</b></div><div class="num">24</div><h2>Software engineering</h2>
+<article id="software" data-sec="Software"><div class="cite">Learned in<br><b>P20 · professor: Nicolas adds</b></div><div class="num">25</div><h2>Software engineering</h2>
 <div class="uline unc notranslate" translate="no"><b>Units</b>none, but test everything like it has them</div>
 <p class="yap">An Iranian professor taught my P20 class at UCLA and helped me learn to code. Now I do almost everything in Python with AI.</p>
 <div class="unc"><p>Code is just instructions a computer follows exactly. Most of it is four ideas: values you store, decisions (if this, do that), loops (do it again), and functions (name a chunk so you can reuse it).</p>
@@ -649,6 +669,8 @@ let on=true;try{on=localStorage.getItem('eb-yap')!=='0'}catch(e){}set(on);b.addE
 /* editions */
 {const st=document.createElement('style');document.head.appendChild(st);const set=k=>{st.textContent=k==='all'?'':`body [data-for~="${k}"]{display:block}`;document.querySelectorAll('.eds button[data-ed]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ed===k));try{localStorage.setItem('eb-ed',k)}catch(e){}};
 document.querySelector('.eds').addEventListener('click',e=>{const b=e.target.closest('button[data-ed]');if(b)set(b.dataset.ed)});let k0='all';try{k0=localStorage.getItem('eb-ed')||'all'}catch(e){}set(k0);}
+/* for dad reveal */
+{const fd=document.getElementById('fordad');const io3=new IntersectionObserver(es=>{if(es[0].isIntersecting){fd.classList.add('on');io3.disconnect()}},{threshold:.25});io3.observe(fd);}
 /* contents */
 const toc=document.getElementById('toc');
 toc.innerHTML=[...document.querySelectorAll('article')].map(a=>`<li><a href="#${a.id}">${a.id==='pre'||a.id==='references'?'':a.querySelector('.num').textContent+'. '}${a.querySelector('h2').textContent}</a></li>`).join('')+'<li><a href="#writing">A. The Man in the Tower</a></li><li><a href="#about">B. About the author</a></li><li><a href="#engine">The engine: GridCalc</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#support">Keep the book going</a></li><li><a href="#terms">Terms and conditions</a></li>';
