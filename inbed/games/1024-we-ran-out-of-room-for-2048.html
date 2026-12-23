@@ -1,0 +1,16 @@
+<style>body{margin:0;background:#000;color:#fff;font:15px monospace;touch-action:none;user-select:none}#b{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px;max-width:360px;margin:auto}#b div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid #fff;font-size:22px}#b div.z{border-color:#333}#m{text-align:center;padding-top:10px}</style>
+<div id=m>swipe or arrows. merge to 1024.</div><div id=b></div><script>
+let B,sc;const b=document.getElementById('b'),m=document.getElementById('m');
+function add(){const e=[];B.forEach((v,i)=>{if(!v)e.push(i)});if(e.length)B[e[Math.floor(Math.random()*e.length)]]=Math.random()<.9?2:4}
+function reset(){B=Array(16).fill(0);sc=0;add();add();draw()}
+function draw(){b.innerHTML=B.map(v=>`<div class="${v?'':'z'}" style="${v>=64?'background:#fff;color:#000':''}">${v||''}</div>`).join('');}
+function slide(r){r=r.filter(x=>x);for(let i=0;i<r.length-1;i++)if(r[i]==r[i+1]){r[i]*=2;sc+=r[i];r.splice(i+1,1)}while(r.length<4)r.push(0);return r}
+function move(d){const o=B.join();for(let k=0;k<4;k++){let idx=[0,1,2,3].map(i=>d=='L'?k*4+i:d=='R'?k*4+3-i:d=='U'?i*4+k:(3-i)*4+k);const r=slide(idx.map(i=>B[i]));idx.forEach((i,j)=>B[i]=r[j])}
+ if(B.join()!=o){add();draw();m.textContent='score '+sc;if(B.includes(1024)){m.textContent='1024. you win. '+sc;window.inbed&&inbed.score(sc)}
+  else if(!can()){m.textContent='stuck. '+sc+' · tap to restart';window.inbed&&inbed.score(sc);dead=true}}}
+let dead=false;function can(){if(B.includes(0))return true;for(let i=0;i<16;i++){if(i%4<3&&B[i]==B[i+1])return true;if(i<12&&B[i]==B[i+4])return true}return false}
+let sx,sy;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24){if(dead){dead=false;reset()}return}move(Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U'))});
+addEventListener('mousedown',e=>{sx=e.clientX;sy=e.clientY});addEventListener('mouseup',e=>{if(e.sourceCapabilities&&e.sourceCapabilities.firesTouchEvents)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24){if(dead){dead=false;reset()}return}move(Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U'))});
+addEventListener('keydown',e=>{const k={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D'}[e.key];if(k){e.preventDefault();move(k)}});reset();
+</script>

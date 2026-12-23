@@ -591,6 +591,60 @@
 ],
 "fmt": "the {adj} {noun}"
 },
+"stacker": {
+"file": "families/stacker.html",
+"tags": [
+"arcade",
+"onebutton"
+],
+"params": {
+"pal": [
+"pal"
+],
+"speed": [
+"f",
+1.5,
+6
+],
+"width": [
+"f",
+0.3,
+0.8
+],
+"ramp": [
+"f",
+0.02,
+0.25
+],
+"rowh": [
+"i",
+14,
+32
+],
+"perfect": [
+"i",
+2,
+12
+]
+},
+"adj": [
+"tall",
+"wobbly",
+"unpermitted",
+"honest",
+"crooked",
+"glass"
+],
+"noun": [
+"tower",
+"stack",
+"parking structure",
+"sandwich",
+"career",
+"crystal palace"
+],
+"fmt": "the {adj} {noun}"
+},
 "simon": {
 "file": "families/simon.html",
 "tags": [

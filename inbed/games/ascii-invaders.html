@@ -1,0 +1,16 @@
+<pre id=o style="margin:0;padding:10px;font:14px/1.1 monospace;color:#9f9;background:#000;height:100vh;box-sizing:border-box;touch-action:none"></pre><script>
+const o=document.getElementById('o'),W=28,H=18;let px,A,B,E,dir,t,sc,dead,wave;
+function reset(){px=14;B=[];E=[];dir=1;t=0;sc=0;dead=false;wave=0;newWave()}
+function newWave(){A=[];wave++;for(let r=0;r<3;r++)for(let c=0;c<7;c++)A.push({x:3+c*3,y:2+r*2})}reset();
+function fire(){if(dead){reset();return}if(B.length<2)B.push({x:px,y:H-2})}
+let tx=null;addEventListener('pointerdown',e=>{tx=e.clientX;const r=o.getBoundingClientRect();px=Math.max(0,Math.min(W-1,Math.floor((e.clientX-r.left-10)/(r.width-20)*W)));fire()});
+addEventListener('pointermove',e=>{if(tx==null)return;const r=o.getBoundingClientRect();px=Math.max(0,Math.min(W-1,Math.floor((e.clientX-r.left-10)/(r.width-20)*W)))});addEventListener('pointerup',()=>tx=null);
+addEventListener('keydown',e=>{if(e.key=='ArrowLeft')px=Math.max(0,px-1);else if(e.key=='ArrowRight')px=Math.min(W-1,px+1);else if(e.key==' '){e.preventDefault();fire()}});
+setInterval(()=>{if(!dead){t++;B.forEach(b=>b.y--);B=B.filter(b=>b.y>=0);E.forEach(b=>b.y++);E=E.filter(b=>b.y<H);
+ if(t%Math.max(3,10-wave)==0){const ex=A.some(a=>a.x+dir<0||a.x+dir>=W);if(ex){A.forEach(a=>a.y++);dir*=-1}else A.forEach(a=>a.x+=dir)}
+ if(A.length&&Math.random()<.05+wave*.01){const a=A[Math.floor(Math.random()*A.length)];E.push({x:a.x,y:a.y+1})}
+ for(const b of B)for(const a of A)if(a.x==b.x&&a.y==b.y){a.d=b.d=1;sc+=10}A=A.filter(a=>!a.d);B=B.filter(b=>!b.d);
+ if(E.some(e=>e.y==H-1&&e.x==px)||A.some(a=>a.y>=H-2)){dead=true;window.inbed&&inbed.score(sc)}if(!A.length)newWave()}
+ const g=[];for(let y=0;y<H;y++)g.push(Array(W).fill(' '));A.forEach(a=>g[a.y][a.x]='W');B.forEach(b=>g[b.y][b.x]='|');E.forEach(e=>g[e.y][e.x]='!');g[H-1][px]='A';
+ o.textContent=' score '+sc+'  wave '+wave+'\n'+g.map(r=>r.join('')).join('\n')+'\n'+(dead?' game over · tap':' drag + tap / arrows + space')},60);
+</script>

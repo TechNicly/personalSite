@@ -1,0 +1,9 @@
+<canvas id=c style="display:block;width:100vw;height:100vh;touch-action:none"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+let px,pw,bx,by,vx,vy,sc,dead;function reset(){px=W/2;pw=Math.min(160,W*.5);bx=W/2;by=H/3;vx=2.5;vy=3;sc=0;dead=false}reset();
+addEventListener('pointerdown',e=>{if(dead)reset();px=e.clientX});addEventListener('pointermove',e=>px=e.clientX);addEventListener('keydown',e=>{if(e.key=='ArrowLeft')px-=30;if(e.key=='ArrowRight')px+=30;if(e.key==' '&&dead)reset()});
+function loop(){if(!dead){bx+=vx;by+=vy;if(bx<8||bx>W-8)vx*=-1;if(by<8)vy*=-1;
+ if(by>H-40&&by<H-28&&Math.abs(bx-px)<pw/2&&vy>0){vy*=-1.04;sc++;pw=Math.max(6,pw*.82)}if(by>H){dead=true;window.inbed&&inbed.score(sc)}}
+ g.fillStyle='#fdfdfd';g.fillRect(0,0,W,H);g.fillStyle='#e00';g.fillRect(px-pw/2,H-34,pw,8);g.fillStyle='#111';g.beginPath();g.arc(bx,by,8,0,7);g.fill();
+ g.font='15px monospace';g.fillText(dead?'you were punished for success. '+sc+' · tap':'every hit shrinks your paddle. '+sc,12,24);requestAnimationFrame(loop)}loop();
+</script>

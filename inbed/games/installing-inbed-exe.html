@@ -1,0 +1,9 @@
+<style>body{margin:0;background:#c0c0c0;font:13px "MS Sans Serif",Tahoma,sans-serif;touch-action:none;user-select:none}.w{margin:30px auto;width:86%;max-width:360px;background:#c0c0c0;border:2px outset #fff;padding:0 0 12px}.t{background:#000080;color:#fff;padding:3px 6px;font-weight:700}.bar{margin:12px;height:22px;border:2px inset #fff;background:#fff}.f{height:100%;background:repeating-linear-gradient(90deg,#000080 0 10px,#fff 10px 12px);width:0}p{margin:8px 12px}button{-webkit-appearance:none;margin:0 12px;padding:6px 16px;border:2px outset #fff;background:#c0c0c0;font:inherit}</style>
+<div class=w><div class=t>installing inbed.exe</div><p id=p>please tap Next to keep it loading.</p><div class=bar><div class=f id=f></div></div><p id=e>0%</p><button id=n>Next &gt;</button></div><script>
+const f=document.getElementById('f'),p=document.getElementById('p'),e=document.getElementById('e'),n=document.getElementById('n');let v=0,taps=0;
+const L=['copying files…','reticulating splines','asking the janitor','ignoring you','almost there','not almost there','defragmenting feelings','removing the progress you made','99% is a state of mind'];
+n.onclick=()=>{taps++;const r=Math.random();if(v>90&&r<.5)v-=Math.random()*40;else if(r<.12)v=Math.max(0,v-25);else v+=Math.random()*9;v=Math.min(100,Math.max(0,v));
+ f.style.width=v+'%';e.textContent=Math.floor(v)+'%';p.textContent=L[Math.floor(Math.random()*L.length)];
+ if(v>=100){p.textContent='installed. it does nothing. '+taps+' taps.';n.textContent='Again';window.inbed&&inbed.score(taps);v=0;taps=0}};
+addEventListener('keydown',k=>{if(k.key==' '||k.key=='Enter'){k.preventDefault();n.click()}});
+</script>

@@ -1,0 +1,10 @@
+<canvas id=c style="display:block;width:100vw;height:100vh;touch-action:none;background:#fff"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+let y,v,O,t,sp,sc,dead,on;const GR=()=>H*.72;function reset(){y=0;v=0;O=[];t=0;sp=4;sc=0;dead=false;on=false}reset();
+function jump(){if(dead){reset();return}on=true;if(y==0)v=11}addEventListener('pointerdown',jump);addEventListener('keydown',e=>{if(e.key==' '||e.key=='ArrowUp'){e.preventDefault();jump()}});
+function loop(){if(on&&!dead){t++;sc=Math.floor(t/6);sp=4+t/600;v-=.6;y=Math.max(0,y+v);if(y==0)v=0;if(t%Math.max(38,90-Math.floor(t/120))==0&&Math.random()<.8)O.push({x:W+20,h:16+Math.random()*28,w:12+Math.random()*16});
+ O.forEach(o=>o.x-=sp);O=O.filter(o=>o.x>-40);for(const o of O)if(o.x<70&&o.x+o.w>50&&y<o.h){dead=true;window.inbed&&inbed.score(sc)}}
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#000';g.fillRect(0,GR(),W,2);for(const o of O)g.fillRect(o.x,GR()-o.h,o.w,o.h);
+ const leg=on&&!dead&&y==0?(t>>2)%2*4:0;g.fillRect(50,GR()-26-y,20,20);g.fillRect(52+leg,GR()-6-y,4,6);g.fillRect(64-leg,GR()-6-y,4,6);
+ g.font='15px monospace';g.fillText(dead?'tripped at '+sc+' · tap':on?String(sc).padStart(5,'0'):'tap to run. tap to jump.',12,24);requestAnimationFrame(loop)}loop();
+</script>

@@ -1,0 +1,8 @@
+<style>body{margin:0;background:#000;color:#fff;font:14px monospace;touch-action:none;user-select:none;text-align:center}#b{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:12px;max-width:330px;margin:auto}#b div{aspect-ratio:1;border:1px solid #fff}#b div.on{background:#fff}</style>
+<p id=m>turn every light off</p><div id=b></div><script>
+let L,moves,lvl=1;const b=document.getElementById('b'),m=document.getElementById('m');
+function flip(i,cnt){[i,i-5,i+5,i%5?i-1:-1,i%5<4?i+1:-1].forEach(j=>{if(j>=0&&j<25)L[j]^=1});if(cnt){moves++;draw();m.textContent='level '+lvl+' · moves '+moves;if(!L.includes(1)){m.textContent='lights out in '+moves+'. level '+(++lvl)+' →';window.inbed&&inbed.score(lvl*100-moves);setTimeout(newg,900)}}}
+function newg(){L=Array(25).fill(0);for(let k=0;k<lvl+3;k++)flip(Math.floor(Math.random()*25),false);if(!L.includes(1))flip(12,false);moves=0;m.textContent='level '+lvl+' · turn every light off';draw()}
+function draw(){b.innerHTML='';L.forEach((v,i)=>{const d=document.createElement('div');if(v)d.className='on';d.onpointerdown=()=>flip(i,true);b.appendChild(d)})}
+let cur=12;addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-5,ArrowDown:5}[e.key];if(d){e.preventDefault();cur=Math.min(24,Math.max(0,cur+d))}else if(e.key==' '){e.preventDefault();flip(cur,true)}});newg();
+</script>

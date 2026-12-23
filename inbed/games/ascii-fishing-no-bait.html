@@ -1,0 +1,15 @@
+<pre id=o style="margin:0;padding:10px;font:14px/1.15 monospace;color:#cfe;background:#04121c;height:100vh;box-sizing:border-box;touch-action:none"></pre><script>
+const o=document.getElementById('o'),W=30,H=14;let F=[],hook=-1,line=0,sc=0,t=0,miss=0,msg='tap to drop the line';
+function spawn(){F.push({x:Math.random()<.5?-4:W+1,y:4+Math.floor(Math.random()*(H-5)),d:0,big:Math.random()<.2});F[F.length-1].d=F[F.length-1].x<0?1:-1}
+function cast(){if(miss>=5){F=[];sc=0;miss=0;msg='tap to drop the line';return}if(hook<0){hook=0;line=1}}
+addEventListener('pointerdown',cast);addEventListener('keydown',e=>{if(e.key==' '||e.key=='ArrowDown'){e.preventDefault();cast()}});
+setInterval(()=>{if(miss>=5)return draw();t++;if(t%9==0&&F.length<5)spawn();if(t%2==0)F.forEach(f=>f.x+=f.d*(f.big?.5:1));
+ F=F.filter(f=>{if(f.x<-5||f.x>W+5){return false}return true});
+ if(hook>=0){if(line>0){hook++;if(hook>=H-1)line=-1}else{hook--;if(hook<0){hook=-1;miss++;msg='nothing. '+(5-miss)+' casts left'}}
+  for(const f of F){if(line>0&&Math.round(f.y)==hook+2&&Math.abs(f.x+1-15)<2){sc+=f.big?5:1;msg=f.big?'BIG ONE':'got one';F=F.filter(q=>q!==f);hook=-1;break}}}
+ if(miss>=5){msg='out of bait. '+sc+' fish · tap';window.inbed&&inbed.score(sc)}draw()},70);
+function draw(){const g=[];for(let y=0;y<H;y++)g.push((y<2?' ':'~').repeat(W).split(''));g[0]=('  fish: '+sc).padEnd(W).split('');
+ g[1][15]='o';if(hook>=0)for(let y=2;y<hook+2&&y<H;y++)g[y][15]='|';if(hook>=0&&hook+2<H)g[hook+2][15]='J';
+ for(const f of F){const s=f.big?(f.d>0?'><###>':'<###><'):(f.d>0?'><>':'<><');for(let i=0;i<s.length;i++){const x=Math.round(f.x)+i;if(x>=0&&x<W&&f.y<H)g[f.y][x]=s[i]}}
+ o.textContent=g.map(r=>r.join('')).join('\n')+'\n\n'+msg}draw();
+</script>

@@ -1,0 +1,9 @@
+<style>body{margin:0;background:#ffde59;font:16px system-ui;touch-action:none;user-select:none}#g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;max-width:420px;margin:auto}.h{aspect-ratio:1;border-radius:50%;background:#7a3b10;display:flex;align-items:center;justify-content:center;font-size:42px;transition:transform .08s}.h.on{background:#ff5e9c;transform:scale(1.06)}#s{text-align:center;padding:10px 0 0;font-weight:700;color:#5a2a00}</style>
+<div id=s>tap to start</div><div id=g></div><script>
+const g=document.getElementById('g'),s=document.getElementById('s');let H=[],sc=0,left=0,up=-1,tm,run=false;
+for(let i=0;i<9;i++){const d=document.createElement('div');d.className='h';d.onpointerdown=e=>{e.stopPropagation();hit(i)};g.appendChild(d);H.push(d)}
+function pop(){if(up>=0){H[up].classList.remove('on');H[up].textContent=''}let n;do n=Math.floor(Math.random()*9);while(n==up);up=n;H[n].classList.add('on');H[n].textContent=Math.random()<.15?'🧹':'🐹';clearTimeout(tm);tm=setTimeout(pop,Math.max(380,900-sc*15))}
+function hit(i){if(!run){start();return}if(i==up){sc+=H[i].textContent=='🧹'?-3:1;H[i].classList.remove('on');H[i].textContent='';up=-1;s.textContent=sc+' · '+left+'s';clearTimeout(tm);tm=setTimeout(pop,200)}}
+function start(){sc=0;left=20;run=true;pop();const iv=setInterval(()=>{left--;s.textContent=sc+' · '+left+'s';if(left<=0){clearInterval(iv);clearTimeout(tm);run=false;if(up>=0){H[up].classList.remove('on');H[up].textContent=''}s.textContent='time. '+sc+' bonks (don\'t hit the mop) · tap a hole';window.inbed&&inbed.score(Math.max(0,sc))}},1000)}
+document.body.onpointerdown=()=>{if(!run)start()};addEventListener('keydown',e=>{const k='789456123'.indexOf(e.key);if(k>=0)hit(k);else if(!run)start()});
+</script>
