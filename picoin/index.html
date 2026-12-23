@@ -71,7 +71,7 @@ main{padding-block:24px 60px}
 <div id="feedlist"></div>
   <aside class="side">
     <div class="card"><h3>This month</h3><div id="side-stats"></div></div>
-    <div class="card"><h3>How it pays</h3><p class="meta">A fixed pool is made each month and halves every year, like Bitcoin. It's split by upvotes, but each person earns by the square root of their upvotes, so 100 upvotes pays 10x, not 100x. One person, one phone. Payouts are capped per person. Tagged people split a post's reward after it's worked out, so tagging never makes the pie bigger.</p></div>
+    <div class="card"><h3>How it pays</h3><p class="meta">30 PiCoin are made each month, split by upvotes and divisible into tiny fractions. The pool slows over time like Bitcoin, on a curve the community votes on and nic approves. It's split by upvotes, but each person earns by the square root of their upvotes, so 100 upvotes pays 10x, not 100x. One person, one phone. Payouts are capped per person. Tagged people split a post's reward after it's worked out, so tagging never makes the pie bigger.</p></div>
   </aside>
 </div></section>
 
@@ -109,7 +109,8 @@ th{font-size:11px;color:var(--soft);font-weight:700}
 .scroll{overflow-x:auto}
 </style>
 <section class="view" id="v-econ">
-  <div class="card"><h2>The supply curve</h2><p class="meta">Monthly pool for the first 8 years. It halves every 12 months, so the total ever made approaches a fixed number. The dark bar is this month.</p><div class="bars" id="bars"></div><div class="meta" id="supply"></div></div>
+  <div class="card"><h2>The supply curve</h2><p class="meta">30 PiCoin a month to start, split by upvotes and divisible down to tiny fractions. The pool for the first 8 years, on the current curve. The dark bar is this month.</p><div class="bars" id="bars"></div><div class="meta" id="supply"></div></div>
+  <div class="card"><h2>Vote on the curve</h2><p class="meta">Democratic supply and demand: everyone votes on how fast new coins slow down, and nic approves the change. Votes and approvals go on the ledger.</p><div id="curvevote"></div></div>
   <div class="card"><h2>This month's split</h2><p class="meta">Square root of each person's upvotes, shared out of the pool, capped per person. Flagged accounts are held, not paid.</p><div class="scroll"><table id="split"></table></div></div>
 </section>
 
@@ -134,7 +135,7 @@ th{font-size:11px;color:var(--soft);font-weight:700}
 <li><b>This page</b>, <code>index.html</code>: the prototype you're using. Right now it runs the same rules inside your browser, so you can try everything before the server goes live.</li></ol>
 <p>Repo: <a href="https://github.com/TechNicly/personalSite/tree/main/picoin" target="_blank" rel="noopener">github.com/TechNicly/personalSite/picoin</a></p>
 <h3 style="margin-top:1.2rem">The parts that matter</h3>
-<p><b>1. The supply curve.</b> <code>monthly_pool(month)</code> returns 10,000 coins in year one, then halves every 12 months. Add up every month forever and it never passes 240,000. That's the whole inflation policy, in one line.</p>
+<p><b>1. The supply curve.</b> <code>monthly_pool(month)</code> mints 30 PiCoin a month, then halves every 12 months. Add up every month forever and it never passes 720. Coins are divisible, so 30 a month can still be split across thousands of people. <code>Curve</code> lets the community vote on the halving speed (every 6, 12 or 24 months, or flat), and the change only takes effect when nic approves it. Both go on the ledger.</p>
 <p><b>2. Payouts.</b> <code>payouts()</code> adds up each person's upvotes, takes the square root, and shares the pool by those weights. 100 upvotes earns 10 shares, not 100. The root is taken per person, so spreading votes across fake accounts gains nothing. Nobody gets more than 20% of a month, tags split a post's reward after the math, and whatever's left over after the caps simply isn't minted.</p>
 <p><b>3. The ledger.</b> <code>Ledger</code> stores every event in SQLite, and every row carries the SHA-256 hash of the row before it, like a blockchain on one machine. <code>verify()</code> recomputes the whole chain. Change one old number, even on the server, and verification fails. Anyone can call <code>/ledger</code> and check.</p>
 <p><b>4. The SUS meter.</b> <code>sus_scores()</code> gives everyone a 0–100 score with reasons: missing capture data, images too smooth to come from a real camera sensor, the same picture under two names (a 64-bit perceptual fingerprint), posts in sync with another account, clockwork posting, closed upvote loops and copycat voting from a correlation of who boosts whom, tag loops, flags and phone checks. At 60, payouts are held until someone looks.</p>
@@ -150,9 +151,9 @@ th{font-size:11px;color:var(--soft);font-weight:700}
 <script>
 {
 const $=s=>document.querySelector(s),E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const P0=10000,HALF=12,CAP=0.2,GENESIS=new Date(2026,11,1);
+const P0=30,CAP=0.2,CURVES={'halve-12':['Halve every 12 months',12],'halve-24':['Halve every 24 months',24],'halve-6':['Halve every 6 months',6],'flat':['Flat 30 a month, forever',0]},GENESIS=new Date(2026,11,1);
 const monthIdx=()=>{const n=new Date();return (n.getFullYear()-GENESIS.getFullYear())*12+n.getMonth()-GENESIS.getMonth()};
-const pool=m=>P0*Math.pow(.5,Math.floor(m/HALF));
+const HALF=()=>CURVES[(S&&S.curve)||'halve-12'][1];const pool=m=>HALF()?P0*Math.pow(.5,Math.floor(m/HALF())):P0;
 // state
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){$('#pmsg').textContent='Your browser storage is full. Delete some posts or use a smaller file.'}};
@@ -166,8 +167,9 @@ if(!S){S={me:'you',people:{you:{phone:'this device'},ada:{phone:'Pixel 8'},marco
   {id:3,type:'writing',by:'lena',text:'Tighten your 3D printer belts. Pluck them like a guitar string. Wavy walls are usually a loose belt, not a bad slicer setting.',votes:['ada','marco'],tag:null,t:Date.now()-3e7},
   {id:4,type:'photo',by:'bot_771',text:'amazing view!!!',img:art(9,330),cap:{grade:'none'},votes:['bot_772'],tag:null,t:Date.now()-2e7},
   {id:5,type:'photo',by:'bot_772',text:'amazing view!!!',img:art(9,330),cap:{grade:'none'},votes:['bot_771'],tag:null,t:Date.now()-2e7+40000}],
- flags:[],cleared:[],
+ flags:[],cleared:[],curve:'halve-12',cvotes:{ada:'halve-24',marco:'halve-12',lena:'halve-24'},
  ledger:[],nextId:6};save('pi-state2',S)}
+if(!S.curve){S.curve='halve-12';S.cvotes={}}
 const commit=()=>{save('pi-state2',S);analyze().then(render)};
 
 // ---- SUS engine: everyone gets a meter, with reasons ----
@@ -223,10 +225,12 @@ function render(){const{P,V,fin,held,m}=payouts();const SS=susScores();const fla
    :`${p.img?`<img src="${p.img}" alt="${E(p.text)}">`:''}<p>${E(p.text)}</p>${p.cap&&p.type!=='writing'?`<div class="meta">${capBadge(p.cap)} ${E([p.cap.time,p.cap.device,p.cap.place].filter(Boolean).join(' · '))}</div>`:''}<div class="acts"><button class="up" data-up="${p.id}" aria-pressed="${mine}">▲ ${p.votes.length}</button>${p.tag?`<span class="meta">with ${E(p.tag.who)} · ${Math.round(p.tag.share*100)}% to them</span>`:''}<button class="flag" data-flag="${E(p.by)}">Flag as SUS</button></div>`;
   return `<article class="card"><div class="top"><span><b>${E(p.by)}</b> · ${E(p.type)}</span>${sus?'<span class="badge b-sus">SUS: payouts held</span>':''}</div>${body}</article>`}).join('')||'<p>Nothing yet.</p>';
  const tot=Object.values(fin).reduce((a,b)=>a+b,0);
- $('#side-stats').innerHTML=`<div class="stat"><span>Pool</span><b>π ${P.toLocaleString()}</b></div><div class="stat"><span>Your share</span><b>π ${(fin[S.me]||0).toFixed(1)}</b></div><div class="stat"><span>Paid out</span><b>π ${tot.toFixed(0)}</b></div><div class="stat"><span>Held (SUS)</span><b>${Object.keys(held).length} accounts</b></div>`;
+ $('#side-stats').innerHTML=`<div class="stat"><span>Pool</span><b>π ${P.toFixed(2)}</b></div><div class="stat"><span>Your share</span><b>π ${(fin[S.me]||0).toFixed(1)}</b></div><div class="stat"><span>Paid out</span><b>π ${tot.toFixed(0)}</b></div><div class="stat"><span>Held (SUS)</span><b>${Object.keys(held).length} accounts</b></div>`;
  // econ
  const max=pool(0);let totalSupply=0;$('#bars').innerHTML=Array.from({length:96},(_,i)=>{totalSupply+=pool(i);return `<div class="${i===m?'now':''}" style="height:${pool(i)/max*100}%" title="Month ${i+1}: π ${pool(i).toFixed(0)}"></div>`}).join('');
- $('#supply').textContent=`Month ${m+1}. Total ever made approaches π ${(P0*HALF*2).toLocaleString()}. Made in the first 8 years: π ${totalSupply.toLocaleString()}.`;
+ $('#supply').textContent=`Month ${m+1}. ${CURVES[S.curve][0]}. ${HALF()?`Total ever made approaches π ${P0*HALF()*2}.`:'No cap on total supply.'} Made in the first 8 years: π ${totalSupply.toFixed(1)}.`;
+ const tally={};for(const k in CURVES)tally[k]=0;for(const v of Object.values(S.cvotes||{}))tally[v]=(tally[v]||0)+1;const win=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];
+ $('#curvevote').innerHTML=Object.entries(CURVES).map(([k,[name]])=>`<div class="stat"><span>${k===S.curve?'<b>Now:</b> ':''}${name}</span><span><b>${tally[k]}</b> <button class="up" data-cv="${k}" aria-pressed="${(S.cvotes||{})[S.me]===k}">Vote</button></span></div>`).join('')+`<p class="meta">Leading: ${CURVES[win][0]}. ${win===S.curve?'That\'s already the curve.':''}</p><button class="go" id="approve" type="button" ${win===S.curve?'disabled':''}>Approve as nic</button><p class="meta">In the real version only nic can approve. Here you can try it.</p>`;
  const ppl=Object.keys(S.people);$('#split').innerHTML='<tr><th>Person</th><th>Phone</th><th class="num">Upvotes</th><th class="num">√ upvotes</th><th class="num">Paid</th></tr>'+ppl.map(k=>`<tr><td>${E(k)}${flagged.has(k)?' <span class="badge b-sus">held</span>':''}</td><td>${E(S.people[k].phone)}</td><td class="num">${V[k]||0}</td><td class="num">${Math.sqrt(V[k]||0).toFixed(2)}</td><td class="num">π ${(fin[k]||0).toFixed(1)}</td></tr>`).join('');
  // ledger
  const rows=[...S.ledger].reverse();$('#ledger').innerHTML='<tr><th>#</th><th>When</th><th>What</th><th>Who</th><th class="num">π</th></tr>'+(rows.map(r=>`<tr><td>${r.n}</td><td>${E(new Date(r.t).toLocaleString())}</td><td>${E(r.what)}</td><td>${E(r.who)}</td><td class="num">${r.amt==null?'':r.amt.toFixed(2)}</td></tr>`).join('')||'<tr><td colspan="5">No entries yet. Post or upvote something.</td></tr>');
@@ -234,7 +238,8 @@ function render(){const{P,V,fin,held,m}=payouts();const SS=susScores();const fla
  $('#suslist').innerHTML=Object.entries(SS).sort((a,b)=>b[1].score-a[1].score).map(([k,v])=>{const col=v.score>=HOLD?'var(--fail)':v.score>=30?'var(--warn)':'var(--pass)';
   return `<div class="card"><div class="top"><b>${E(k)}${k===S.me?' (you)':''}</b><span>${v.score>=HOLD?'<span class="badge b-sus">payouts held</span>':''} SUS ${v.score}/100</span></div><div style="height:10px;background:var(--line);margin:.5rem 0"><div style="height:10px;width:${v.score}%;background:${col}"></div></div><ul style="margin:.3rem 0;padding-left:1.2rem;font-size:13px">${v.why.map(w=>`<li>${E(w)}</li>`).join('')}</ul>${v.score>=HOLD&&!S.cleared.includes(k)?`<button class="flag" data-appeal="${E(k)}">Accept appeal</button>`:''}</div>`}).join('');
  // where it lives
- $('#notepad').textContent=`HERE'S WHERE THE COIN LIVES\n\nserver: one Linux box (for now)\nledger: ${S.ledger.length} entries\npool this month: π ${P.toLocaleString()}\nnext halving: month ${(Math.floor(m/HALF)+1)*HALF+1}\npeople: ${ppl.length}\nheld (SUS): ${Object.keys(held).join(', ')||'none'}\n\nrules:\n- one person, one phone\n- √ upvotes, per person\n- cap ${CAP*100}% of the pool per person\n- tags split after the math\n- everything public`;
+ $('#notepad').textContent=`HERE'S WHERE THE COIN LIVES\n\nserver: one Linux box (for now)\nledger: ${S.ledger.length} entries\npool this month: π ${P.toFixed(2)}\ncurve: ${CURVES[S.curve][0]}\npeople: ${ppl.length}\nheld (SUS): ${Object.keys(held).join(', ')||'none'}\n\nrules:\n- one person, one phone\n- √ upvotes, per person\n- cap ${CAP*100}% of the pool per person
+- community votes the curve, nic approves\n- tags split after the math\n- everything public`;
 }
 const log=(what,who,amt=null)=>{S.ledger.push({n:S.ledger.length+1,t:Date.now(),what,who,amt});};
 // screen sim
@@ -244,7 +249,9 @@ const pushLine=l=>{lines.push(l);scr()};
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;show(b.dataset.v)});
 function show(v){document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}
 addEventListener('hashchange',()=>show(location.hash.slice(1)||'feed'));
-document.addEventListener('click',e=>{const up=e.target.closest('[data-up]'),sd=e.target.closest('[data-side]'),fl=e.target.closest('[data-flag]'),ap=e.target.closest('[data-appeal]');
+document.addEventListener('click',e=>{const cv=e.target.closest('[data-cv]');if(cv){S.cvotes=S.cvotes||{};S.cvotes[S.me]=cv.dataset.cv;log('curve vote',`${S.me}: ${CURVES[cv.dataset.cv][0]}`);pushLine(`[${new Date().toLocaleTimeString()}] CURVE VOTE ${S.me} ${cv.dataset.cv}`);commit();return}
+ if(e.target.id==='approve'){const tally={};for(const v of Object.values(S.cvotes||{}))tally[v]=(tally[v]||0)+1;const win=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];S.curve=win;log('curve approved','nic: '+CURVES[win][0]);pushLine(`[${new Date().toLocaleTimeString()}] CURVE APPROVED ${win}`);commit();return}
+ const up=e.target.closest('[data-up]'),sd=e.target.closest('[data-side]'),fl=e.target.closest('[data-flag]'),ap=e.target.closest('[data-appeal]');
  if(up||sd){const p=S.posts.find(x=>x.id===+(up||sd).dataset[up?'up':'side']);const arr=up?p.votes:(p.sideVotes=p.sideVotes||[]);const owner=up?p.by:p.side.by;
   if(owner===S.me){return}const i=arr.indexOf(S.me);if(i<0){arr.push(S.me);log('upvote',`${S.me} → ${owner}`);pushLine(`[${new Date().toLocaleTimeString()}] UPVOTE ${S.me} -> ${owner} (post ${p.id})`)}else{arr.splice(i,1);log('upvote removed',`${S.me} → ${owner}`);pushLine(`[${new Date().toLocaleTimeString()}] UNVOTE ${S.me} -> ${owner}`)}commit()}
  if(fl){const who=fl.dataset.flag;if(who===S.me||S.flags.some(f=>f.who===who&&f.by===S.me))return;S.flags.push({who,by:S.me});log('flagged',who);pushLine(`[${new Date().toLocaleTimeString()}] SUS ${who} flagged by ${S.me}`);commit()}
