@@ -96,7 +96,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <body>
 
 <section class="band"><div class="in">
-  <div class="home">Nicolas Camacho · maker · mechanical engineering, UCLA · <a href="#roadmap">roadmap</a> · <a href="/crystalpalace/">my novel</a> · <a href="https://github.com/TechNicly">GitHub</a> · <button type="button" id="tr-btn" class="trb" aria-expanded="false" aria-controls="tr">Translate</button></div>
+  <div class="home">Nicolas Camacho · maker · mechanical engineering, UCLA · <a href="#engine">GridCalc</a> · <a href="#roadmap">roadmap</a> · <a href="/crystalpalace/">my novel</a> · <a href="https://github.com/TechNicly">GitHub</a> · <button type="button" id="tr-btn" class="trb" aria-expanded="false" aria-controls="tr">Translate</button></div>
 <style>.trb{font:inherit;color:var(--hot);background:none;border:0;padding:0 .2rem;min-height:32px;cursor:pointer;text-decoration:underline}
 #tr{border:2px solid var(--ink);padding:1rem;margin:1rem 0;max-width:40rem;font-size:14px}#tr[hidden]{display:none}
 #tr select{font:16px "Roboto Mono",monospace;min-height:44px;padding:0 .5rem;border:1.5px solid #bbb;max-width:100%}
@@ -123,6 +123,14 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
     <div><b>Highlight</b>See something wrong, unclear or outdated? Select the text and tap “Flag this.”</div>
     <div><b>Rewrite</b>Say what’s wrong, or write a better version. I read every one, and the good ones go into the book with your name on them.</div>
   </div>
+</div></section>
+
+<section class="band" id="engine" style="padding-top:0"><div class="in">
+<style>#engine .frame{border:2px solid var(--ink);height:min(78vh,720px);width:100%;display:block;background:#fff}#engine .bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;align-items:baseline;margin-bottom:.6rem}.gc{display:inline-block;margin:.2rem 0 1rem;font-size:13px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--ink)}</style>
+<div class="bar"><h2 style="margin:0">The engine: GridCalc</h2><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Open full screen →</a></div>
+<p style="max-width:44rem;margin-top:0">This book runs on GridCalc, an engineering spreadsheet I built. Type equations the way you'd write them, put whole matrices in one cell, plot anything, and run Shigley's machine design, AGMA gear ratings and shafts in your browser. Every chapter links to it, so you can check any number yourself.</p>
+<iframe class="frame" src="https://spreadsheet-app-liart.vercel.app/" title="GridCalc engineering spreadsheet" loading="lazy" allow="clipboard-write; fullscreen"></iframe>
+<p style="font-size:12px;color:var(--soft)">Workbooks save in your browser only. Use Download inside a workbook to keep a copy.</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="in">
@@ -160,6 +168,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <div class="ctl"><label>Left weight <input type="range" id="lw" min="1" max="20" value="10"></label><label>Its distance <input type="range" id="ld" min="1" max="10" value="3"></label><label>Right weight <input type="range" id="rw" min="1" max="20" value="5"></label><span class="read" id="lever-read"></span></div>
 <div class="cap">Balanced when left weight × left distance = right weight × right distance.</div></div>
 <div class="todo">Nicolas: free body diagrams with no trig, just arrows.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
 <article id="c2" data-sec="Stress"><div class="num">2</div><h2>Stress: force spread out</h2>
@@ -169,11 +178,13 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <div class="ctl"><label>Load <input type="range" id="sf" min="1" max="100" value="40"></label><label>Thickness <input type="range" id="sa" min="2" max="30" value="12"></label><span class="read" id="stress-read"></span></div>
 <div class="cap">Halve the thickness of a round rod and its area drops to a quarter, so its stress goes up four times.</div></div>
 <div class="todo">Nicolas: units, and why MPa and psi both exist.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
 <article id="c3" data-sec="Materials"><div class="num">3</div><h2>Materials: why steel bends and glass breaks</h2>
 <p>Pull on any material and it stretches a little, then springs back. Pull harder and some materials stay stretched, bending for good. Pull harder still and they break. Steel bends a lot before it breaks, which is a warning. Glass doesn’t bend at all first. It gives you no warning.</p>
 <div class="todo">Nicolas: stiffness vs strength, and a picture of the stretch-vs-pull curve.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
 <article id="c4" data-sec="Bending"><div class="num">4</div><h2>Bending and how far things sag</h2>
@@ -182,21 +193,27 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <div class="ctl"><label>Load <input type="range" id="bp" min="0" max="100" value="40"></label><label>Length <input type="range" id="bl" min="40" max="100" value="70"></label><label>Depth <input type="range" id="bh" min="4" max="20" value="8"></label><span class="read" id="beam-read"></span></div>
 <div class="cap">Sag grows with length × length × length. Make the beam twice as deep and it sags 8 times less.</div></div>
 <div class="todo">Nicolas: why I-beams are shaped like I’s.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
 <article id="c5" data-sec="Failure"><div class="num">5</div><h2>Failure and the safety factor</h2>
 <p>Engineers never design right up to the breaking point. They divide the material’s strength by a safety factor, usually somewhere between 1.5 and 4, and design to that. The factor covers everything you didn’t know: bad material, a surprise load, a calculation mistake, an AI that got the units wrong.</p>
 <div class="todo">Nicolas: how to choose a safety factor.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
 <article id="c6" data-sec="Fatigue"><div class="num">6</div><h2>Fatigue: why paperclips snap</h2>
 <p>Bend a paperclip once and it’s fine. Bend it back and forth twenty times and it snaps, even though no single bend was too much. That’s fatigue, and it breaks more real machines than anything else. Shafts, springs, bolts and wings all live through millions of small loads.</p>
 <div class="todo">Nicolas: cycles, endurance limit, why sharp corners kill parts.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c7" data-sec="Shafts"><div class="num">7</div><h2>Shafts and keys</h2><div class="todo">Nicolas: twisting, keys, and why shafts break at their shoulders.</div></article>
-<article id="c8" data-sec="Bolts"><div class="num">8</div><h2>Bolts and screws</h2><div class="todo">Nicolas: preload, why tight bolts last longer, thread strength.</div></article>
-<article id="c9" data-sec="Welds"><div class="num">9</div><h2>Welds and joints</h2><div class="todo">Nicolas: fillet welds, glue, rivets.</div></article>
+<article id="c7" data-sec="Shafts"><div class="num">7</div><h2>Shafts and keys</h2><div class="todo">Nicolas: twisting, keys, and why shafts break at their shoulders.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+</article>
+<article id="c8" data-sec="Bolts"><div class="num">8</div><h2>Bolts and screws</h2><div class="todo">Nicolas: preload, why tight bolts last longer, thread strength.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+</article>
+<article id="c9" data-sec="Welds"><div class="num">9</div><h2>Welds and joints</h2><div class="todo">Nicolas: fillet welds, glue, rivets.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+</article>
 
 <article id="c10" data-sec="Springs"><div class="num">10</div><h2>Springs</h2>
 <p>A spring is a part designed to bend on purpose. Push it twice as hard and it squishes twice as far, up to a point. That straight-line behavior is why springs are everywhere: they turn a force into a distance you can predict.</p>
@@ -204,9 +221,11 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <div class="ctl"><label>Force <input type="range" id="kf" min="0" max="100" value="30"></label><label>Stiffness <input type="range" id="kk" min="1" max="10" value="4"></label><span class="read" id="spring-read"></span></div>
 <div class="cap">Squish = force ÷ stiffness, until the coils touch.</div></div>
 <div class="todo">Nicolas: wire size, coil count, and what makes a spring stiffer.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c11" data-sec="Bearings"><div class="num">11</div><h2>Bearings</h2><div class="todo">Nicolas: balls, rollers, plain bushings, and why bearings have lifetimes.</div></article>
+<article id="c11" data-sec="Bearings"><div class="num">11</div><h2>Bearings</h2><div class="todo">Nicolas: balls, rollers, plain bushings, and why bearings have lifetimes.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+</article>
 
 <article id="c12" data-sec="Gears"><div class="num">12</div><h2>Gears</h2>
 <p>Two gears trade speed for force. A small gear driving a big one turns it slower but harder. Count the teeth: a 10-tooth gear driving a 30-tooth gear makes it turn three times slower and three times stronger.</p>
@@ -214,18 +233,22 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 <div class="ctl"><label>Small gear teeth <input type="range" id="g1" min="8" max="24" value="12"></label><label>Big gear teeth <input type="range" id="g2" min="12" max="48" value="30"></label><span class="read" id="gear-read"></span></div>
 <div class="cap">Speed ratio = big teeth ÷ small teeth. Force goes up by the same ratio, minus a little friction.</div></div>
 <div class="todo">Nicolas: tooth shape, gear trains, and gear stress.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
-<article id="c13" data-sec="Belts and brakes"><div class="num">13</div><h2>Belts, chains, clutches and brakes</h2><div class="todo">Nicolas: friction, grip, and why brakes get hot.</div></article>
+<article id="c13" data-sec="Belts and brakes"><div class="num">13</div><h2>Belts, chains, clutches and brakes</h2><div class="todo">Nicolas: friction, grip, and why brakes get hot.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+</article>
 
 <article id="c14" data-sec="Checking the machine"><div class="num">14</div><h2>Checking the machine’s work</h2>
 <p>An AI is a calculator that talks. It never gets tired and it never gets suspicious. You have to be the suspicious one. Before you trust any number, ask three questions: Is it the right size? Are the units right? Would I bet my own hand on it?</p>
 <div class="todo">Nicolas: order-of-magnitude checks, unit checks, and stories of numbers that were wrong.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
 <article id="c15" data-sec="CAD programs"><div class="num">15</div><h2>CAD programs</h2>
 <p>CAD is where a machine exists before it exists. You draw the parts, put them together into assemblies, and test them on screen before cutting any metal.</p>
 <div class="todo">Nicolas: SolidWorks is my main kit. Compare it with Onshape, Fusion, FreeCAD and the rest: what each is good at, what it costs, and where AI fits in.</div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
 </div></main>
@@ -370,7 +393,7 @@ document.getElementById('cf').addEventListener('submit',async e=>{e.preventDefau
    if(!hit)continue;h=h.replace(/\u0001(\w+)\u0002([^\u0003]*)\u0003/g,'<span class="k-$1">$2</span>');const t=document.createElement('template');t.innerHTML=h;n.replaceWith(t.content)}}}
 /* contents */
 const toc=document.getElementById('toc');
-toc.innerHTML=[...document.querySelectorAll('article')].map(a=>`<li><a href="#${a.id}">${a.id==='pre'?'':a.querySelector('.num').textContent+'. '}${a.querySelector('h2').textContent}</a></li>`).join('')+'<li><a href="#writing">A. The Man in the Tower</a></li><li><a href="#about">B. About the author</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#support">Keep the book going</a></li><li><a href="#terms">Terms and conditions</a></li>';
+toc.innerHTML=[...document.querySelectorAll('article')].map(a=>`<li><a href="#${a.id}">${a.id==='pre'?'':a.querySelector('.num').textContent+'. '}${a.querySelector('h2').textContent}</a></li>`).join('')+'<li><a href="#writing">A. The Man in the Tower</a></li><li><a href="#about">B. About the author</a></li><li><a href="#engine">The engine: GridCalc</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#support">Keep the book going</a></li><li><a href="#terms">Terms and conditions</a></li>';
 
 /* community edits: approved rewrites replace the quoted text */
 fetch('/api/approved').then(r=>r.ok?r.json():[]).then(list=>{
