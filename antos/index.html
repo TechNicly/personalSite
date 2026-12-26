@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AntOS</title>
+<meta name="claude:search" content="A retro 16-colour, TempleOS-style toy screen. Scripture about judgement from many religions types itself out in its original language, on a loop, above a pixel ant colony that lives, dies, compresses and respawns in a new colour. Written in WebAssembly assembly, with the source on the page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<style>
+:root{color-scheme:light;--w:#fff;--b:#00a;--k:#000;--y:#ff5;--r:#a00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--w);color:var(--b);font:20px/1.2 VT323,ui-monospace,Menlo,monospace;overflow-x:clip}
+main{max-width:1100px;margin:auto;padding:14px 10px 24px;display:grid;gap:18px}
+section{border:6px double var(--b);padding:16px 12px 12px;position:relative}
+h2{position:absolute;top:-14px;left:12px;margin:0;padding:0 8px;background:var(--b);color:var(--y);font:inherit}
+@media(min-width:820px){main{grid-template-columns:1fr 1fr}.src{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--b);color:var(--w);padding:4px 10px;display:flex;justify-content:space-between;gap:12px;white-space:nowrap}
+h1{font:inherit;margin:0;color:var(--y)}
+</style>
+<header><h1>AntOS</h1><span id="stat">Booting</span></header>
+<main>
+<style>
+#verse{display:flex;flex-direction:column;min-height:330px}
+#faith{color:var(--r);font-size:26px;margin:0}
+#src{margin:0}
+#text{color:var(--k);font:28px/1.5 VT323,"Noto Sans","Noto Sans Hebrew","Noto Naskh Arabic","Noto Sans Devanagari","Noto Sans Gurmukhi","Noto Sans CJK TC",serif;margin:14px 0;flex:1;overflow-wrap:anywhere}
+#text i{font-style:normal;opacity:0}
+#mean{margin:0 0 12px}
+button{font:inherit;min-height:44px;padding:0 14px;background:var(--b);color:var(--w);border:0;border-radius:0;cursor:pointer}
+button:active{background:var(--r)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<section id="verse"><h2>Verse</h2>
+<p id="faith"></p><p id="src"></p><p id="text"></p><p id="mean"></p>
+<div class="row"><button id="next">Next verse</button></div></section>
+<style>
+canvas{display:block;width:100%;aspect-ratio:4/3;background:#000;image-rendering:pixelated;touch-action:manipulation;cursor:crosshair}
+#phase{margin:10px 0}
+</style>
+<section><h2>Colony</h2>
+<canvas id="c" width="160" height="120" role="img" aria-label="Pixel ant colony. Tap to move the food."></canvas>
+<p id="phase">Tap the soil to move the food.</p>
+<div class="row"><button id="smite">Smite colony</button><button id="pause">Pause</button></div></section>
+<style>
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline}
+pre{margin:0;max-height:60vh;overflow:auto;color:var(--k);font-size:17px;line-height:1.15}
+</style>
+<section class="src"><h2>Source</h2>
+<details><summary>Read the assembly (WebAssembly text format)</summary><pre id="wat" tabindex="0">;; ANTOS - hand-written WebAssembly assembly.
+;; The colony, the drawing, the timing and the verses all live here.
+;; The page around it only copies pixels and text to the screen.
+;;
+;; MEMORY MAP
+;;   0x00000  screen   160 x 120 x 4 bytes (RGBA)
+;;   0x14000  trails   160 x 120 x 1 byte
+;;   0x19000  ants     64 x 16 bytes: x, y (24.8 fixed), heading, state
+;;   0x1A000  palette  16 colours x 4 bytes
+;;   0x1A100  heading table, 8 x (dx, dy)
+;;   0x20000  verses   1024 bytes each: faith|source|language|dir|text|meaning
+;;
+;; ANT STATE   0 egg   1 searching   2 carrying   3 dead
+;; PHASE       0 live  1 die         2 compress   3 refine
+
+(module
+  (memory (export "mem") 4)
+
+  (global $seed  (mut i32) (i32.const 2517))  ;; Ezekiel 25:17
+  (global $phase (mut i32) (i32.const 0))
+  (global $pt    (mut i32) (i32.const 0))     ;; ticks in this phase
+  (global $gen   (mut i32) (i32.const 1))
+  (global $hue   (mut i32) (i32.const 2))     ;; 1..6 dark, +8 = bright
+  (global $verse (mut i32) (i32.const 0))
+  (global $vt    (mut i32) (i32.const 0))     ;; ticks on this verse
+  (global $fx    (mut i32) (i32.const 128))   ;; food
+  (global $fy    (mut i32) (i32.const 28))
+
+  ;; ---- helpers ----
+
+  (func $rnd (param $n i32) (result i32)      ;; xorshift, 0..n-1
+    (global.set $seed (i32.xor (global.get $seed) (i32.shl   (global.get $seed) (i32.const 13))))
+    (global.set $seed (i32.xor (global.get $seed) (i32.shr_u (global.get $seed) (i32.const 17))))
+    (global.set $seed (i32.xor (global.get $seed) (i32.shl   (global.get $seed) (i32.const 5))))
+    (i32.rem_u (global.get $seed) (local.get $n)))
+
+  (func $ant (param $i i32) (result i32)
+    (i32.add (i32.const 0x19000) (i32.shl (local.get $i) (i32.const 4))))
+
+  (func $plot (param $x i32) (param $y i32) (param $c i32)
+    (if (i32.or (i32.ge_u (local.get $x) (i32.const 160))
+                (i32.ge_u (local.get $y) (i32.const 120))) (then (return)))
+    (i32.store
+      (i32.shl (i32.add (i32.mul (local.get $y) (i32.const 160)) (local.get $x)) (i32.const 2))
+      (i32.load (i32.add (i32.const 0x1A000) (i32.shl (local.get $c) (i32.const 2))))))
+
+  (func $disc (param $cx i32) (param $cy i32) (param $r i32) (param $c i32)
+    (local $x i32) (local $y i32)
+    (local.set $y (i32.sub (i32.const 0) (local.get $r)))
+    (loop $row
+      (local.set $x (i32.sub (i32.const 0) (local.get $r)))
+      (loop $col
+        (if (i32.le_s
+              (i32.add (i32.mul (local.get $x) (local.get $x)) (i32.mul (local.get $y) (local.get $y)))
+              (i32.mul (local.get $r) (local.get $r)))
+          (then (call $plot (i32.add (local.get $cx) (local.get $x))
+                            (i32.add (local.get $cy) (local.get $y)) (local.get $c))))
+        (local.set $x (i32.add (local.get $x) (i32.const 1)))
+        (br_if $col (i32.le_s (local.get $x) (local.get $r))))
+      (local.set $y (i32.add (local.get $y) (i32.const 1)))
+      (br_if $row (i32.le_s (local.get $y) (local.get $r)))))
+
+  (func $near (param $x i32) (param $y i32) (param $tx i32) (param $ty i32) (result i32)
+    (local.set $x (i32.sub (local.get $x) (local.get $tx)))
+    (local.set $y (i32.sub (local.get $y) (local.get $ty)))
+    (i32.lt_s (i32.add (i32.mul (local.get $x) (local.get $x))
+                       (i32.mul (local.get $y) (local.get $y))) (i32.const 40)))
+
+  ;; heading (0..7) from the signs of dx, dy
+  (func $aim (param $dx i32) (param $dy i32) (result i32)
+    (local $i i32) (local $best i32) (local $score i32) (local $max i32)
+    (local.set $max (i32.const -0x7fffffff))
+    (loop $next
+      (local.set $score (i32.add
+        (i32.mul (local.get $dx) (i32.load (i32.add (i32.const 0x1A100) (i32.shl (local.get $i) (i32.const 3)))))
+        (i32.mul (local.get $dy) (i32.load (i32.add (i32.const 0x1A104) (i32.shl (local.get $i) (i32.const 3)))))))
+      (if (i32.gt_s (local.get $score) (local.get $max))
+        (then (local.set $max (local.get $score)) (local.set $best (local.get $i))))
+      (local.set $i (i32.add (local.get $i) (i32.const 1)))
+      (br_if $next (i32.lt_s (local.get $i) (i32.const 8))))
+    (local.get $best))
+
+  (func $setphase (param $p i32)
+    (global.set $phase (local.get $p))
+    (global.set $pt (i32.const 0)))
+
+  ;; ---- one living ant takes one step ----
+
+  (func $step (param $a i32)
+    (local $x i32) (local $y i32) (local $h i32) (local $s i32) (local $px i32) (local $py i32)
+    (local.set $x (i32.load (local.get $a)))
+    (local.set $y (i32.load offset=4 (local.get $a)))
+    (local.set $h (i32.load offset=8 (local.get $a)))
+    (local.set $s (i32.load offset=12 (local.get $a)))
+    (local.set $px (i32.shr_s (local.get $x) (i32.const 8)))
+    (local.set $py (i32.shr_s (local.get $y) (i32.const 8)))
+
+    ;; wobble now and then
+    (if (i32.eqz (call $rnd (i32.const 9)))
+      (then (local.set $h (i32.and (i32.add (local.get $h) (i32.sub (call $rnd (i32.const 3)) (i32.const 1))) (i32.const 7)))))
+
+    ;; carrying: head home.  searching: sometimes smell the food
+    (if (i32.eq (local.get $s) (i32.const 2))
+      (then
+        (if (i32.eqz (call $rnd (i32.const 6)))
+          (then (local.set $h (call $aim (i32.sub (i32.const 80) (local.get $px)) (i32.sub (i32.const 64) (local.get $py))))))
+        (i32.store8 (i32.add (i32.const 0x14000) (i32.add (i32.mul (local.get $py) (i32.const 160)) (local.get $px))) (i32.const 60))
+        (if (call $near (local.get $px) (local.get $py) (i32.const 80) (i32.const 64))
+          (then (local.set $s (i32.const 1)))))
+      (else
+        (if (i32.eqz (call $rnd (i32.const 24)))
+          (then (local.set $h (call $aim (i32.sub (global.get $fx) (local.get $px)) (i32.sub (global.get $fy) (local.get $py))))))
+        (if (call $near (local.get $px) (local.get $py) (global.get $fx) (global.get $fy))
+          (then (local.set $s (i32.const 2))))))
+
+    ;; move, then bounce off the walls
+    (local.set $x (i32.add (local.get $x) (i32.load (i32.add (i32.const 0x1A100) (i32.shl (local.get $h) (i32.const 3))))))
+    (local.set $y (i32.add (local.get $y) (i32.load (i32.add (i32.const 0x1A104) (i32.shl (local.get $h) (i32.const 3))))))
+    (if (i32.or (i32.or (i32.lt_s (local.get $x) (i32.const 0x300)) (i32.gt_s (local.get $x) (i32.const 0x9C00)))
+                (i32.or (i32.lt_s (local.get $y) (i32.const 0x300)) (i32.gt_s (local.get $y) (i32.const 0x7400))))
+      (then
+        (local.set $x (i32.load (local.get $a)))
+        (local.set $y (i32.load offset=4 (local.get $a)))
+        (local.set $h (call $aim (i32.sub (i32.const 80) (local.get $px)) (i32.sub (i32.const 64) (local.get $py))))))
+
+    (i32.store (local.get $a) (local.get $x))
+    (i32.store offset=4 (local.get $a) (local.get $y))
+    (i32.store offset=8 (local.get $a) (local.get $h))
+    (i32.store offset=12 (local.get $a) (local.get $s)))
+
+  ;; ---- whole colony ----
+
+  (func $colony
+    (local $i i32) (local $a i32) (local $s i32)
+    (loop $next
+      (local.set $a (call $ant (local.get $i)))
+      (local.set $s (i32.load offset=12 (local.get $a)))
+      (block $done
+        ;; LIVE: hatch one egg every 5 ticks
+        (if (i32.and (i32.eqz (local.get $s))
+                     (i32.and (i32.eqz (global.get $phase))
+                              (i32.gt_s (global.get $pt) (i32.mul (local.get $i) (i32.const 5)))))
+          (then
+            (i32.store (local.get $a) (i32.const 0x5000))
+            (i32.store offset=4 (local.get $a) (i32.const 0x4000))
+            (i32.store offset=8 (local.get $a) (call $rnd (i32.const 8)))
+            (i32.store offset=12 (local.get $a) (i32.const 1))
+            (br $done)))
+        ;; DIE: one more ant falls every 2 ticks
+        (if (i32.and (i32.eq (global.get $phase) (i32.const 1))
+                     (i32.gt_s (global.get $pt) (i32.mul (local.get $i) (i32.const 2))))
+          (then (i32.store offset=12 (local.get $a) (i32.const 3)) (br $done)))
+        ;; COMPRESS: pull every body 1/16 of the way to the nest
+        (if (i32.eq (global.get $phase) (i32.const 2))
+          (then
+            (i32.store (local.get $a) (i32.add (i32.load (local.get $a))
+              (i32.shr_s (i32.sub (i32.const 0x5000) (i32.load (local.get $a))) (i32.const 4))))
+            (i32.store offset=4 (local.get $a) (i32.add (i32.load offset=4 (local.get $a))
+              (i32.shr_s (i32.sub (i32.const 0x4000) (i32.load offset=4 (local.get $a))) (i32.const 4))))
+            (br $done)))
+        (if (i32.or (i32.eq (local.get $s) (i32.const 1)) (i32.eq (local.get $s) (i32.const 2)))
+          (then (call $step (local.get $a)))))
+      (local.set $i (i32.add (local.get $i) (i32.const 1)))
+      (br_if $next (i32.lt_s (local.get $i) (i32.const 64)))))
+
+  ;; ---- drawing ----
+
+  (func $draw
+    (local $i i32) (local $a i32) (local $s i32) (local $v i32) (local $x i32) (local $y i32) (local $c i32) (local $r i32)
+
+    ;; soil, with fading trails in the dark colour
+    (loop $px
+      (local.set $v (i32.load8_u (i32.add (i32.const 0x14000) (local.get $i))))
+      (local.set $c (i32.const 0))
+      (if (local.get $v)
+        (then
+          (local.set $c (global.get $hue))
+          (if (i32.eqz (i32.and (global.get $vt) (i32.const 3)))
+            (then (i32.store8 (i32.add (i32.const 0x14000) (local.get $i)) (i32.sub (local.get $v) (i32.const 1)))))))
+      (i32.store (i32.shl (local.get $i) (i32.const 2))
+        (i32.load (i32.add (i32.const 0x1A000) (i32.shl (local.get $c) (i32.const 2)))))
+      (local.set $i (i32.add (local.get $i) (i32.const 1)))
+      (br_if $px (i32.lt_s (local.get $i) (i32.const 19200))))
+
+    ;; nest and food
+    (call $disc (i32.const 80) (i32.const 64) (i32.const 6) (i32.const 6))
+    (call $disc (i32.const 80) (i32.const 64) (i32.const 3) (i32.const 0))
+    (if (i32.eqz (global.get $phase))
+      (then (call $disc (global.get $fx) (global.get $fy) (i32.const 3) (i32.const 15))))
+
+    ;; ants: head and tail pixels follow the heading, legs wiggle
+    (local.set $i (i32.const 0))
+    (if (i32.ne (global.get $phase) (i32.const 3)) (then
+    (loop $next
+      (local.set $a (call $ant (local.get $i)))
+      (local.set $s (i32.load offset=12 (local.get $a)))
+      (if (local.get $s) (then
+        (local.set $x (i32.shr_s (i32.load (local.get $a)) (i32.const 8)))
+        (local.set $y (i32.shr_s (i32.load offset=4 (local.get $a)) (i32.const 8)))
+        (local.set $v (i32.shl (i32.load offset=8 (local.get $a)) (i32.const 3)))
+        (local.set $c (select (i32.const 8) (i32.add (global.get $hue) (i32.const 8)) (i32.eq (local.get $s) (i32.const 3))))
+        ;; unit direction = sign of the heading table entry
+        (local.set $r (i32.load (i32.add (i32.const 0x1A104) (local.get $v))))
+        (local.set $v (i32.load (i32.add (i32.const 0x1A100) (local.get $v))))
+        (local.set $r (i32.sub (i32.gt_s (local.get $r) (i32.const 0)) (i32.lt_s (local.get $r) (i32.const 0))))
+        (local.set $v (i32.sub (i32.gt_s (local.get $v) (i32.const 0)) (i32.lt_s (local.get $v) (i32.const 0))))
+        (call $plot (local.get $x) (local.get $y) (local.get $c))
+        (call $plot (i32.add (local.get $x) (local.get $v)) (i32.add (local.get $y) (local.get $r)) (local.get $c))
+        (call $plot (i32.sub (local.get $x) (local.get $v)) (i32.sub (local.get $y) (local.get $r)) (local.get $c))
+        (if (i32.or (i32.eq (local.get $s) (i32.const 3))
+                    (i32.and (i32.shr_u (i32.add (global.get $vt) (local.get $i)) (i32.const 2)) (i32.const 1)))
+          (then
+            (call $plot (i32.sub (local.get $x) (local.get $r)) (i32.add (local.get $y) (local.get $v)) (local.get $c))
+            (call $plot (i32.add (local.get $x) (local.get $r)) (i32.sub (local.get $y) (local.get $v)) (local.get $c))))
+        ;; a crumb in the jaws
+        (if (i32.eq (local.get $s) (i32.const 2))
+          (then (call $plot (i32.add (local.get $x) (i32.shl (local.get $v) (i32.const 1)))
+                            (i32.add (local.get $y) (i32.shl (local.get $r) (i32.const 1))) (i32.const 15))))))
+      (local.set $i (i32.add (local.get $i) (i32.const 1)))
+      (br_if $next (i32.lt_s (local.get $i) (i32.const 64))))))
+
+    ;; COMPRESS: a grey lump grows.  REFINE: it shrinks and burns clean
+    (if (i32.eq (global.get $phase) (i32.const 2))
+      (then (call $disc (i32.const 80) (i32.const 64) (i32.div_s (global.get $pt) (i32.const 8)) (i32.const 8))))
+    (if (i32.eq (global.get $phase) (i32.const 3))
+      (then
+        (local.set $r (i32.sub (i32.const 15) (i32.div_s (global.get $pt) (i32.const 14))))
+        ;; grey shell -> dark new colour -> bright new colour -> white core
+        (call $disc (i32.const 80) (i32.const 64) (local.get $r) (i32.const 8))
+        (call $disc (i32.const 80) (i32.const 64)
+          (call $min (local.get $r) (i32.div_s (global.get $pt) (i32.const 5))) (call $nexthue))
+        (if (i32.gt_s (global.get $pt) (i32.const 50)) (then
+          (call $disc (i32.const 80) (i32.const 64)
+            (call $min (local.get $r) (i32.div_s (i32.sub (global.get $pt) (i32.const 50)) (i32.const 6)))
+            (i32.add (call $nexthue) (i32.const 8)))))
+        (if (i32.gt_s (global.get $pt) (i32.const 125)) (then
+          (call $disc (i32.const 80) (i32.const 64) (i32.const 2) (i32.const 15)))))))
+
+  (func $min (param $a i32) (param $b i32) (result i32)
+    (select (local.get $a) (local.get $b) (i32.lt_s (local.get $a) (local.get $b))))
+
+  (func $nexthue (result i32)
+    (i32.add (i32.rem_u (global.get $hue) (i32.const 6)) (i32.const 1)))
+
+  ;; ---- respawn: clear the ants, take the refined colour ----
+
+  (func $respawn
+    (local $i i32)
+    (loop $next
+      (i32.store offset=12 (call $ant (local.get $i)) (i32.const 0))
+      (local.set $i (i32.add (local.get $i) (i32.const 1)))
+      (br_if $next (i32.lt_s (local.get $i) (i32.const 64))))
+    (global.set $hue (call $nexthue))
+    (global.set $gen (i32.add (global.get $gen) (i32.const 1)))
+    (global.set $fx (i32.add (i32.const 14) (call $rnd (i32.const 132))))
+    (global.set $fy (i32.add (i32.const 12) (call $rnd (i32.const 24))))
+    (call $setphase (i32.const 0)))
+
+  ;; ---- called 60 times a second ----
+
+  (func (export "tick")
+    (global.set $pt (i32.add (global.get $pt) (i32.const 1)))
+    (global.set $vt (i32.add (global.get $vt) (i32.const 1)))
+    (if (i32.gt_s (global.get $vt) (i32.const 780)) (then (call $next)))
+    (call $colony)
+    (call $draw)
+    (block $ok
+      (br_if $ok (i32.lt_s (global.get $pt)
+        (i32.load (i32.add (i32.const 0x1A180) (i32.shl (global.get $phase) (i32.const 2))))))
+      (if (i32.eq (global.get $phase) (i32.const 3))
+        (then (call $respawn))
+        (else (call $setphase (i32.add (global.get $phase) (i32.const 1)))))))
+
+  (func $next (export "next")
+    (global.set $vt (i32.const 0))
+    (global.set $verse (i32.rem_u (i32.add (global.get $verse) (i32.const 1)) (i32.const 15))))
+
+  (func (export "smite")
+    (if (i32.eqz (global.get $phase)) (then (call $setphase (i32.const 1)))))
+
+  (func (export "feed") (param $x i32) (param $y i32)
+    (global.set $fx (call $min (i32.const 154) (local.get $x)))
+    (global.set $fy (call $min (i32.const 114) (local.get $y))))
+
+  (func (export "verse")  (result i32) (global.get $verse))
+  (func (export "typed")  (result i32) (i32.shr_u (global.get $vt) (i32.const 1)))
+  (func (export "phase")  (result i32) (global.get $phase))
+  (func (export "gen")    (result i32) (global.get $gen))
+  (func (export "colour") (result i32) (i32.add (global.get $hue) (i32.const 8)))
+
+  ;; ---- data ----
+
+  ;; the 16 colours of the PC text screen, R G B A
+  (data (i32.const 0x1A000)
+    "\00\00\00\ff" "\00\00\aa\ff" "\00\aa\00\ff" "\00\aa\aa\ff"
+    "\aa\00\00\ff" "\aa\00\aa\ff" "\aa\55\00\ff" "\aa\aa\aa\ff"
+    "\55\55\55\ff" "\55\55\ff\ff" "\55\ff\55\ff" "\55\ff\ff\ff"
+    "\ff\55\55\ff" "\ff\55\ff\ff" "\ff\ff\55\ff" "\ff\ff\ff\ff")
+
+  ;; headings: E SE S SW W NW N NE, speed about 0.45 pixel per tick
+  (data (i32.const 0x1A100)
+    "\74\00\00\00\00\00\00\00" "\52\00\00\00\52\00\00\00"
+    "\00\00\00\00\74\00\00\00" "\ae\ff\ff\ff\52\00\00\00"
+    "\8c\ff\ff\ff\00\00\00\00" "\ae\ff\ff\ff\ae\ff\ff\ff"
+    "\00\00\00\00\8c\ff\ff\ff" "\52\00\00\00\ae\ff\ff\ff")
+
+  ;; phase lengths in ticks: 900, 150, 120, 150
+  (data (i32.const 0x1A180) "\84\03\00\00" "\96\00\00\00" "\78\00\00\00" "\96\00\00\00")
+
+  (data (i32.const 0x20000) "Judaism|Ezekiel 25:17|Hebrew|rtl|וְעָשִׂיתִי בָם נְקָמוֹת גְּדֹלוֹת בְּתוֹכְחוֹת חֵמָה וְיָדְעוּ כִּי־אֲנִי יְהוָה בְּתִתִּי אֶת־נִקְמָתִי בָּם|I will take great vengeance on them with furious rebukes, and they will know that I am the LORD.")
+  (data (i32.const 0x20400) "Hinduism|Bhagavad Gita 11.32|Sanskrit|ltr|कालोऽस्मि लोकक्षयकृत्प्रवृद्धो लोकान्समाहर्तुमिह प्रवृत्तः ।|I am Time, grown mighty, destroyer of worlds, come here to gather them in.")
+  (data (i32.const 0x20800) "Islam|Quran 85:12|Arabic|rtl|إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ|The grip of your Lord is severe indeed.")
+  (data (i32.const 0x20c00) "Christianity|Romans 12:19|Greek|ltr|Ἐμοὶ ἐκδίκησις, ἐγὼ ἀνταποδώσω, λέγει Κύριος.|Vengeance is mine, I will repay, says the Lord.")
+  (data (i32.const 0x21000) "Buddhism|Dhammapada 127|Pali|ltr|Na antalikkhe na samuddamajjhe, na pabbatānaṃ vivaraṃ pavissa; na vijjatī so jagatippadeso, yatthaṭṭhito mucceyya pāpakammā.|Not in the sky, not in mid-ocean, not in a mountain cave: nowhere on earth can you escape an evil deed.")
+  (data (i32.const 0x21400) "Taoism|Tao Te Ching 73|Classical Chinese|ltr|天網恢恢，疏而不失。|Heaven's net is vast. Its mesh is wide, yet nothing slips through.")
+  (data (i32.const 0x21800) "Sikhism|Japji Sahib, closing salok|Punjabi (Gurmukhi)|ltr|ਚੰਗਿਆਈਆ ਬੁਰਿਆਈਆ ਵਾਚੈ ਧਰਮੁ ਹਦੂਰਿ ॥ ਕਰਮੀ ਆਪੋ ਆਪਣੀ ਕੇ ਨੇੜੈ ਕੇ ਦੂਰਿ ॥|Good deeds and bad are read out before the Judge. By their own acts some are drawn near, some driven far.")
+  (data (i32.const 0x21c00) "Norse religion|Völuspá|Old Norse|ltr|Brœðr munu berjask ok at bönum verðask.|Brothers will fight and be each other's slayers.")
+  (data (i32.const 0x22000) "Bahá'í Faith|Hidden Words, Persian 64|Persian|rtl|ای ظالمان ارض از ظلم دست خود را کوتاه نمائید که قسم یاد نموده‌ام از ظلم احدی نگذرم|Oppressors of the earth, hold back your hands from tyranny. I have sworn to pass over no one's injustice.")
+  (data (i32.const 0x22400) "Jainism|Uttaradhyayana Sutra 4.3|Ardhamagadhi Prakrit|ltr|कडाण कम्माण न मोक्ख अत्थि|From deeds once done there is no escape.")
+  (data (i32.const 0x22800) "Confucianism|Analects 3.13|Classical Chinese|ltr|獲罪於天，無所禱也。|Offend against Heaven, and there is no one left to pray to.")
+  (data (i32.const 0x22c00) "Zoroastrianism|Ashem Vohu, Yasna 27.14|Avestan|ltr|aṣ̌əm vohū vahištəm astī, uštā astī uštā ahmāi hyat̰ aṣ̌āi vahištāi aṣ̌əm|Righteousness is the best good. Joy to the one who is righteous for the sake of righteousness.")
+  (data (i32.const 0x23000) "Shinto|Great Purification liturgy|Japanese|ltr|遺る罪は在らじと 祓へ給ひ清め給ふ事を|That no sin may remain, they purge and they purify.")
+  (data (i32.const 0x23400) "Ancient Egyptian religion|Book of the Dead 125|Egyptian, transliterated|ltr|n jr.j jsft r rmṯ|I have done no wrong against people.")
+  (data (i32.const 0x23800) "Christianity|Ezekiel 25:17, Vulgate|Latin|ltr|Faciamque in eis ultiones magnas, arguens in furore; et scient quia ego Dominus, cum dedero vindictam meam super eos.|I will work great vengeance on them, rebuking in fury, and they will know that I am the Lord.")
+)
+</pre></details></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const bin=Uint8Array.from(atob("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IFlhc25hIDI3LjE0fEF2ZXN0YW58bHRyfGHhuaPMjMmZbSB2b2jFqyB2YWhpxaF0yZltIGFzdMSrLCB1xaF0xIEgYXN0xKsgdcWhdMSBIGFobcSBaSBoeWF0zLAgYeG5o8yMxIFpIHZhaGnFoXTEgWkgYeG5o8yMyZltfFJpZ2h0ZW91c25lc3MgaXMgdGhlIGJlc3QgZ29vZC4gSm95IHRvIHRoZSBvbmUgd2hvIGlzIHJpZ2h0ZW91cyBmb3IgdGhlIHNha2Ugb2YgcmlnaHRlb3VzbmVzcy4AQYDgCAuaAVNoaW50b3xHcmVhdCBQdXJpZmljYXRpb24gbGl0dXJneXxKYXBhbmVzZXxsdHJ86YG644KL572q44Gv5Zyo44KJ44GY44GoIOelk+OBuOe1puOBsua4heOCgee1puOBteS6i+OCknxUaGF0IG5vIHNpbiBtYXkgcmVtYWluLCB0aGV5IHB1cmdlIGFuZCB0aGV5IHB1cmlmeS4AQYDoCAuEAUFuY2llbnQgRWd5cHRpYW4gcmVsaWdpb258Qm9vayBvZiB0aGUgRGVhZCAxMjV8RWd5cHRpYW4sIHRyYW5zbGl0ZXJhdGVkfGx0cnxuIGpyLmoganNmdCByIHJt4bmvfEkgaGF2ZSBkb25lIG5vIHdyb25nIGFnYWluc3QgcGVvcGxlLgBBgPAIC4ECQ2hyaXN0aWFuaXR5fEV6ZWtpZWwgMjU6MTcsIFZ1bGdhdGV8TGF0aW58bHRyfEZhY2lhbXF1ZSBpbiBlaXMgdWx0aW9uZXMgbWFnbmFzLCBhcmd1ZW5zIGluIGZ1cm9yZTsgZXQgc2NpZW50IHF1aWEgZWdvIERvbWludXMsIGN1bSBkZWRlcm8gdmluZGljdGFtIG1lYW0gc3VwZXIgZW9zLnxJIHdpbGwgd29yayBncmVhdCB2ZW5nZWFuY2Ugb24gdGhlbSwgcmVidWtpbmcgaW4gZnVyeSwgYW5kIHRoZXkgd2lsbCBrbm93IHRoYXQgSSBhbSB0aGUgTG9yZC4="),c=>c.charCodeAt(0));
+const PH=['Living. Tap the soil to move the food.','Dying.','Compressing the dead.','Refining into a new colour.'];
+const NAME={9:'blue',10:'green',11:'cyan',12:'red',13:'magenta',14:'yellow'};
+WebAssembly.instantiate(bin).then(({instance:{exports:a}})=>{
+  const g=$('c').getContext('2d');
+  const img=new ImageData(new Uint8ClampedArray(a.mem.buffer,0,76800),160,120);
+  let shown=-1,chars=[],typed=-1,ph='',run=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0,acc=0;
+  const paint=()=>{
+    g.putImageData(img,0,0);
+    if(a.verse()!==shown){
+      shown=a.verse();typed=-1;
+      const b=new Uint8Array(a.mem.buffer,0x20000+shown*1024,1024);
+      const [faith,src,lang,dir,text,mean]=new TextDecoder().decode(b.slice(0,b.indexOf(0))).split('|');
+      $('faith').textContent=faith;$('src').textContent=src+', '+lang;$('mean').textContent=mean;
+      $('text').dir=dir;chars=[...text];
+    }
+    const n=run?Math.min(a.typed(),chars.length):chars.length;
+    if(n!==typed){typed=n;const rest=document.createElement('i');rest.textContent=chars.slice(n).join('');$('text').replaceChildren(chars.slice(0,n).join(''),rest)}
+    const s=PH[a.phase()];if(s!==ph)$('phase').textContent=ph=s;
+    $('stat').textContent='Generation '+a.gen()+', '+NAME[a.colour()];
+  };
+  const loop=t=>{
+    acc=Math.min(acc+t-last,100);last=t;
+    if(run){while(acc>=16.6){a.tick();acc-=16.6}paint()}
+    requestAnimationFrame(loop);
+  };
+  const label=()=>$('pause').textContent=run?'Pause':'Run';
+  $('next').onclick=()=>{a.next();paint()};
+  $('smite').onclick=()=>{a.smite();run=true;label()};
+  $('pause').onclick=()=>{run=!run;label();paint()};
+  $('c').onpointerdown=e=>{const r=$('c').getBoundingClientRect();a.feed(Math.max(5,(e.clientX-r.left)/r.width*160),Math.max(5,(e.clientY-r.top)/r.height*120))};
+  a.tick();label();paint();requestAnimationFrame(loop);
+}).catch(e=>{$('stat').textContent='Could not start: '+e.message});
+}
+</script>
+</body>
+</html>

@@ -105,15 +105,6 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 </style>
 </head>
 <body>
-<div id="gate" role="dialog" aria-modal="true" aria-label="Enter passcode" style="position:fixed;inset:0;z-index:100;background:#fff;display:grid;place-items:center;padding:16px">
-<form id="gatef" style="text-align:center;max-width:340px;width:100%"><h2 style="margin:0 0 .4rem">Work in progress</h2><p style="font-size:14px;color:#666;margin:0 0 1rem">The Engineering Book isn't ready yet. Enter the passcode.</p>
-<input id="gatep" inputmode="numeric" autocomplete="off" aria-label="Passcode" style="font:20px 'Roboto Mono',monospace;text-align:center;padding:.6rem;width:100%;border:2px solid #141414;letter-spacing:.3em">
-<button type="submit" style="margin-top:.8rem;min-height:44px;width:100%;border:2px solid #141414;background:#141414;color:#fff;font:700 15px 'Roboto Mono',monospace;cursor:pointer">Enter</button>
-<p id="gatem" style="font-size:13px;color:#ff3fa4;min-height:1.4em" role="status"></p>
-<p style="font-size:12px;color:#666">Looking for the novel? <a href="/crystalpalace/">The Man in the Tower</a> · <a href="/inbed/">inbed.</a></p></form></div>
-<script>{let ok=false;try{ok=localStorage.getItem('eb-gate')==='1'}catch(e){}const g=document.getElementById('gate');if(ok)g.remove();else{document.documentElement.style.overflow='hidden';
-document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault();if(document.getElementById('gatep').value.trim()==='1337'){try{localStorage.setItem('eb-gate','1')}catch(err){}document.documentElement.style.overflow='';g.remove()}else document.getElementById('gatem').textContent='Nope.'});document.getElementById('gatep').focus()}}</script>
-
 <section class="band"><div class="in">
   <div class="home">Nicolas Camacho · maker · mechanical engineering, UCLA · <a href="#engine">GridCalc</a> · <a href="#roadmap">roadmap</a> · <a href="/crystalpalace/">my novel</a> · <a href="https://github.com/TechNicly">GitHub</a> · <button type="button" id="tr-btn" class="trb" aria-expanded="false" aria-controls="tr">Translate</button></div>
 <style>.trb{font:inherit;color:var(--hot);background:none;border:0;padding:0 .2rem;min-height:32px;cursor:pointer;text-decoration:underline}
@@ -386,6 +377,7 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <div class="ctl"><label>Type <select id="tt" style="font:14px 'Roboto Mono',monospace;min-height:40px"><option value="w">Warren</option><option value="p">Pratt</option><option value="h">Howe</option></select></label><label>Load <input type="range" id="tl" min="0" max="100" value="50"></label><span class="read" id="truss-read"></span></div>
 <div class="cap">Black bars are being squeezed. Gray bars are being pulled. Thicker means more force.</div></div>
 <div class="todo">Nicolas: method of joints with no trig, and your TrussGen story.</div>
+<div class="unc notranslate" translate="no"><div data-gc="truss"></div></div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -409,6 +401,7 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <p><b>Three dimensions:</b> a real chunk of material inside a part gets pushed and pulled from every direction at once, plus twisted sideways. That takes six numbers at every point: a push or pull along each of the three directions, and three sideways shears. Most of the time engineers find the one direction that matters and drop back down to σ = F/A, the same trick as [[Units|unitless numbers]].</p></div>
 
 <div class="todo">Nicolas: units, and why MPa and psi both exist.</div>
+<div class="unc notranslate" translate="no"><div data-gc="c2"></div></div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -441,6 +434,7 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <li>The iceberg was far heavier than the ship, so in a head-on hit almost all of that energy would have gone into crushing steel. She hit it a glancing blow, so only part of it did, but even a fraction was enough to open the hull.</li></ol>
 </details></div>
 <div class="todo">Nicolas: projectiles, momentum, collisions, rotation, a wireframe sim, and more tests. Every chapter gets its own unit test.</div>
+<div class="unc notranslate" translate="no"><div data-gc="dyn"></div></div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -461,6 +455,7 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <p>And here's the geometry: in BCC the atoms touch along the box's long diagonal, so 4 × radius = side × √3. In FCC they touch along a face diagonal, so 4 × radius = side × √2. The same √2 and √3 from the [[Units|important numbers]]. FCC packs 74% of its space with atoms, BCC 68%, simple cubic 52%.</p></div>
 <p><b>Play with real crystals:</b> <a href="https://nanohub.org/resources/crystalviewer" target="_blank" rel="noopener">Crystal Viewer on nanoHUB</a>, a free tool from Purdue where you can build lattices and slide Miller planes through them, and <a href="https://www.doitpoms.ac.uk/tlplib/miller_indices/" target="_blank" rel="noopener">DoITPoMS</a> from Cambridge for the lattice-plane tutorials.</p>
 <div class="todo">Nicolas: stiffness vs strength, and a picture of the stretch-vs-pull curve.</div>
+<div class="unc notranslate" translate="no"><div data-gc="c3"></div></div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -486,6 +481,7 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <p id="ibeam-read" style="margin:.4rem 0 0"></p>
 <p style="font-size:12px;color:var(--soft)"><span style="color:#ff3fa4;font-weight:700">Pink</span>: it breaks. <span style="color:#c99600;font-weight:700">Yellow</span>: it holds, but the safety factor is outside 2 to 4. <span style="color:#00b4d8;font-weight:700">Cyan</span>: it passes.</p></div>
 <div class="todo">Nicolas: why I-beams are shaped like I’s.</div>
+<div class="unc notranslate" translate="no"><div data-gc="c4"></div></div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -495,6 +491,7 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <div class="unc" style="margin-bottom:1rem"><p>Elevator cables are a good example: codes require their strength to be roughly 8 to 12 times the heaviest load they'll carry, depending on the elevator's speed.</p></div>
 <p class="unc">Engineers never design right up to the breaking point. They divide the material’s strength by a safety factor, usually somewhere between 1.5 and 4, and design to that. The factor covers everything you didn’t know: bad material, a surprise load, a calculation mistake, an AI that got the units wrong.</p>
 <div class="todo">Nicolas: how to choose a safety factor.</div>
+<div class="unc notranslate" translate="no"><div data-gc="c5"></div></div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -512,17 +509,21 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <div class="ctl"><label>Steady stress σm <input type="range" id="gm" min="0" max="600" value="150"></label><label>Swinging stress σa <input type="range" id="ga" min="0" max="400" value="120"></label><span class="read" id="goodman-read"></span></div>
 <div class="cap">Steel with Sut = 600 MPa, Se = 250 MPa after corrections. Pink: fails. Yellow: survives, safety factor under 2. Cyan: safety factor of 2 or more.</div></div>
 <div class="todo">Nicolas: cycles, endurance limit, why sharp corners kill parts.</div>
+<div class="unc notranslate" translate="no"><div data-gc="c6"></div></div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
 <article id="c7" data-sec="Shafts"><div class="cite unc">Learned in<br><b>MAE 156A · Advanced Strength of Materials</b></div><div class="num">12</div><h2>Shafts and keys</h2>
-<div class="uline unc notranslate" translate="no"><b>Units</b>MPa · cycles</div><div class="todo">Nicolas: twisting, keys, and why shafts break at their shoulders.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+<div class="uline unc notranslate" translate="no"><b>Units</b>MPa · cycles</div><div class="todo">Nicolas: twisting, keys, and why shafts break at their shoulders.</div><div class="unc notranslate" translate="no"><div data-gc="c7"></div></div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 <article id="c8" data-sec="Bolts"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">13</div><h2>Bolts and screws</h2>
-<div class="uline unc notranslate" translate="no"><b>Units</b>N·m torque · rpm · kW</div><div class="todo">Nicolas: preload, why tight bolts last longer, thread strength.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+<div class="uline unc notranslate" translate="no"><b>Units</b>N·m torque · rpm · kW</div><div class="todo">Nicolas: preload, why tight bolts last longer, thread strength.</div><div class="unc notranslate" translate="no"><div data-gc="c8"></div></div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 <article id="c9" data-sec="Welds"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">14</div><h2>Welds and joints</h2>
-<div class="uline unc notranslate" translate="no"><b>Units</b>N preload · N·m tightening torque · mm thread</div><div class="todo">Nicolas: fillet welds, glue, rivets.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+<div class="uline unc notranslate" translate="no"><b>Units</b>N preload · N·m tightening torque · mm thread</div><div class="todo">Nicolas: fillet welds, glue, rivets.</div><div class="unc notranslate" translate="no"><div data-gc="c9"></div></div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
 <article id="c10" data-sec="Springs"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">15</div><h2>Springs</h2>
@@ -532,6 +533,7 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <div class="ctl"><label>Force <input type="range" id="kf" min="0" max="100" value="30"></label><label>Stiffness <input type="range" id="kk" min="1" max="10" value="4"></label><span class="read" id="spring-read"></span></div>
 <div class="cap">Squish = force ÷ stiffness, until the coils touch.</div></div>
 <div class="todo">Nicolas: wire size, coil count, and what makes a spring stiffer.</div>
+<div class="unc notranslate" translate="no"><div data-gc="c10"></div></div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -543,6 +545,7 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <p><b>Damping</b> eats the energy each bounce: shocks in a car, rubber mounts under a motor. And <b>isolation</b> is the trick from the old rocket-board problem in [[References|Cannon's book]]: mount the delicate electronics on soft springs so the shaking can't get through.</p>
 <p>A famous example that's often told wrong: the Tacoma Narrows Bridge didn't fall from simple resonance. Wind made it twist in a self-feeding motion called flutter, a cousin of resonance that engineers now test every long bridge for.</p></div>
 <div class="todo">Nicolas: check all of this once you take the class, and add a test.</div>
+<div class="unc notranslate" translate="no"><div data-gc="vib"></div></div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -552,7 +555,8 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <p>At the other end: unbranded bearings with no maker's name, from marketplaces, at a fraction of the price. Some are fine. Many have loose tolerances, cheap steel and thin grease, and they fail early and without warning.</p></div>
 <h3>How to spot fake bearings</h3>
 <div class="unc"><p>Counterfeit big-brand bearings are a real industry. Warning signs: a price far below the distributor's, blurry or misspelled printing on the box, markings that look stamped or printed instead of crisply etched, and sellers who aren't authorized distributors. When it matters, buy from the brand's authorized distributors, and use the brand's own verification tools: SKF, for one, has an app to check if a bearing is genuine.</p></div>
-<div class="todo">Nicolas: balls, rollers, plain bushings, and why bearings have lifetimes.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+<div class="todo">Nicolas: balls, rollers, plain bushings, and why bearings have lifetimes.</div><div class="unc notranslate" translate="no"><div data-gc="c11"></div></div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
 <article id="c12" data-sec="Gears"><div class="cite">Learned in<br><b>UCLA class: Nicolas adds</b></div><div class="num">18</div><h2>Gears</h2>
@@ -562,6 +566,7 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <div class="ctl"><label>Small gear teeth <input type="range" id="g1" min="8" max="24" value="12"></label><label>Big gear teeth <input type="range" id="g2" min="12" max="48" value="30"></label><span class="read" id="gear-read"></span></div>
 <div class="cap">Speed ratio = big teeth ÷ small teeth. Force goes up by the same ratio, minus a little friction.</div></div>
 <div class="todo">Nicolas: tooth shape, gear trains, and gear stress.</div>
+<div class="unc notranslate" translate="no"><div data-gc="c12"></div></div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -570,7 +575,8 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <p>Belts matter more than people think, especially on 3D printers and CNC machines.</p>
 <div class="unc"><p>A loose belt stretches and slips a little every time the motor reverses, so the machine thinks it moved 10 mm when it really moved 9.8. On a 3D printer that shows up as wavy walls, layer shift and circles that come out oval. On a CNC it's a ruined part. Too tight is bad too: it overloads the motor bearings and wears the belt.</p>
 <p>The quick check: pluck it like a guitar string. A tight-enough belt gives a low, clear note, not a floppy thud. Many printer makers publish the target frequency, and there are phone apps that listen and tell you. Same pair on both axes, and recheck after the first few weeks; new belts stretch.</p></div>
-<div class="todo">Nicolas: friction, grip, and why brakes get hot.</div><a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
+<div class="todo">Nicolas: friction, grip, and why brakes get hot.</div><div class="unc notranslate" translate="no"><div data-gc="c13"></div></div>
+<a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
 <article id="power" data-sec="Power transmission"><div class="cite unc">Learned in<br><b>MAE 162A · Intro to Mechanisms and Mechanical Systems</b></div><div class="num">20</div><h2>Power transmission: powertrains and gear trains</h2>
@@ -587,6 +593,7 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <p>The rule: decide where it breaks, and make that the cheapest, easiest part to replace.</p></div>
 <p>GridCalc has a whole gear trains workbook for this: involute spur gears, AGMA gear stress, and STEP export so you can drop the gears straight into CAD.</p>
 <div class="todo">Nicolas: your battlebot drivetrain, and a GridCalc gear-train embed.</div>
+<div class="unc notranslate" translate="no"><div data-gc="power"></div></div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Open the gear trains workbook in GridCalc →</a>
 </article>
 
@@ -594,6 +601,7 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <div class="uline unc notranslate" translate="no"><b>Units</b>N tension · m/s · kW · °C</div>
 <p class="unc">An AI is a calculator that talks. It never gets tired and it never gets suspicious. You have to be the suspicious one. Before you trust any number, ask three questions: Is it the right size? Are the units right? Would I bet my own hand on it?</p>
 <div class="todo">Nicolas: order-of-magnitude checks, unit checks, and stories of numbers that were wrong.</div>
+<div class="unc notranslate" translate="no"><div data-gc="c14"></div></div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -631,6 +639,7 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <div class="unc"><p>Heat moves three ways, always from hot to cold. <b>Conduction:</b> through a solid, atom to atom. A metal spoon in hot soup burns your fingers and a wooden one doesn't, because steel conducts heat roughly a hundred times better than wood. <b>Convection:</b> carried away by moving air or liquid, which is why blowing on soup cools it. <b>Radiation:</b> straight through space as light you can't see, which is how the sun warms you and how a campfire heats your face from across the circle.</p>
 <p>The one equation worth knowing: heat flow = conductivity × area × temperature difference ÷ thickness. Want less heat through a wall? Thicker, or a worse conductor. Want more heat out of a computer chip? More area: that's why heat sinks have fins.</p></div>
 <div class="todo">Nicolas: fins, insulation, cooling your builds, and the it's-easier-looking-back story if you want to tell it.</div>
+<div class="unc notranslate" translate="no"><div data-gc="heat"></div></div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -655,6 +664,7 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <p>Power is voltage times current: P = V × I. That's the number that decides whether a wire gets warm, a motor spins, or a battery dies by lunch.</p></div>
 <div class="unc"><p><b>Fuses.</b> A fuse is a thin wire designed to melt when too much current flows, cutting the circuit before the wires overheat or something catches fire. A circuit breaker does the same job but can be reset. Mechanical engineers have the same trick: see [[Power transmission|mechanical fuses]].</p></div>
 <div class="todo">Nicolas and the community: series and parallel, capacitors, a wireframe circuit sim.</div>
+<div class="unc notranslate" translate="no"><div data-gc-pad="12/330|330*470/(330+470)|1/(2*pi()*1000*1e-6)|abs(100+1i*50)"></div></div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -663,6 +673,7 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <div class="unc"><p>Describe a machine with a short list of numbers that tells you everything about it right now: an elevator's position and speed, a pendulum's angle and spin. That list is the state. Picture each number as an axis, like x and y on a graph, and the machine is a single point moving through that space. Control is the art of steering that point where you want it.</p></div>
 <p class="yap">A friend of mine, Tyler Veness, wrote the book on this, literally: <a href="https://github.com/calcmogul/controls-engineering-in-frc" target="_blank" rel="noopener"><i>Controls Engineering in the FIRST Robotics Competition</i></a>, graduate-level control theory for high schoolers. It's free.</p>
 <div class="todo">Nicolas: a wireframe sim, and where state space shows up in your builds.</div>
+<div class="unc notranslate" translate="no"><div data-gc-pad="eig([0 1; -2 -3])|rank([0 1; 1 -3])|det([0 1; -2 -3])"></div></div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -700,6 +711,7 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <div class="unc"><p>Most engineering in the real world happens in a spreadsheet. Excel, Google Sheets, or [[The engine: GridCalc|GridCalc]], the engineering spreadsheet this book runs on.</p>
 <p>The habits that matter: inputs in one place, clearly labeled with units. Formulas that point at cells, never typed-in numbers. One calculation per cell so you can check each step. And a sanity check at the end: does the answer have the right units and the right size?</p></div>
 <div class="todo">Nicolas: Excel basics, GridCalc vs Excel, and a worked example.</div>
+<div class="unc notranslate" translate="no"><div data-gc-pad="20000*2/(200*100*10)|inv([2 1; 1 3])*[5; 10]|sqrt(3^2+4^2)"></div></div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -709,6 +721,7 @@ document.getElementById('gatef').addEventListener('submit',e=>{e.preventDefault(
 <div class="unc"><p><b>Every part is a little wrong.</b> A 10 mm bushing might really be anywhere from 9.98 to 10.02 mm. A laser-cut hole has its own spread. A press fit only works if the smallest hole is still smaller than the biggest pin, by the right amount. Add up every part's worst case and that's a tolerance stack.</p>
 <p><b>Design for manufacturing (DFM)</b> means drawing parts the shop can actually make: tool-sized corners, standard hole sizes, tolerances only as tight as they need to be (every extra decimal costs money). <b>Design for assembly (DFA)</b> means parts that go together one way, fast, without fiddling: fewer screws, self-locating features, nothing that can go in upside down.</p></div>
 <div class="todo">Nicolas: fits (press, slip, clearance), tolerance stacks with a GridCalc sheet, and the DFM tools in SolidWorks.</div>
+<div class="unc notranslate" translate="no"><div data-gc="dfm"></div></div>
 <a class="gc" href="https://spreadsheet-app-liart.vercel.app/" target="_blank" rel="noopener">Check it in GridCalc →</a>
 </article>
 
@@ -1220,5 +1233,6 @@ let w3=innerWidth;addEventListener('resize',()=>{if(innerWidth===w3)return;w3=in
 }
 
 </script>
+<script src="/gridcalc/book.js"></script>
 </body>
 </html>
